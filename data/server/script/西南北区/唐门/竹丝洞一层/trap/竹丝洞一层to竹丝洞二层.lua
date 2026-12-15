@@ -1,52 +1,18 @@
---Î÷ÄÏ±±Çø ÖñË¿¶´Ò»²ãtoÖñË¿¶´¶þ²ã
---Trap ID£ºÎ÷ÄÏ±±Çø 7
+ï»¿--è¥¿å—åŒ—åŒº ç«¹ä¸æ´žä¸€å±‚toç«¹ä¸æ´žäºŒå±‚
+--Trap IDï¼šè¥¿å—åŒ—åŒº 7
+-- Update: Dan_Deng(2003-08-13)
 
 function main(sel)
-
-UTask_tm = GetTask(2);
-
-if (UTask_tm == 0) then				--²»ÊÇÌÆÃÅµÜ×Ó
-	SetPos(1603, 3210)
-	Say("Äã²»ÊÇÌÆÃÅµÜ×Ó£¬²»ÄÜ½øÈëÖñË¿¶´µÚ¶þ²ã¡£", 0)
-end;
-
-if (UTask_tm > 0) and (UTask_tm < 62) then	--ÌÆÃÅµÜ×Ó£¬Î´µ½³öÊ¦ÈÎÎñ
-	SetPos(1603, 3210)
-	Say("ÄãÄ¿Ç°ÎÞ·¨½øÈëÖñË¿¶´µÚ¶þ²ã¡£", 0)
-end;
-
-if (UTask_tm == 62) then			--ÌÆÃÅµÜ×Ó£¬½Óµ½³öÊ¦ÈÎÎñ£¬Ã»ÓÐÔ¿³×
-	if ( HaveItem("Ô¿³×¶þ") == 1) then	--Ô¿³×¶ªµôºóÖØÐÂ´ò¹Ö£¬µ«ÊÇÓÖ¼ñÆðÁËÒÔÇ°µÄÔ¿³×
-		DelItem("Ô¿³×¶þ")
+	UTask_tm = GetTask(2);
+	if ((UTask_tm == 60*256+20) and (HaveItem(99) == 1)) then			--ä»»åŠ¡ä¸­å¹¶ä¸”æœ‰é’¥åŒ™
+		DelItem(99)
+		SetFightState(1)
 		NewWorld(27, 1522, 3205)
-		SetTask(2, 65)
-	else	
-		SetPos(1603, 3210)
-		Say("ÄãÃ»ÓÐ½øÈëÖñË¿¶´µÚ¶þ²ãµÄÔ¿³×¡£", 0)
-	end	
-end;
-
-if (UTask_tm == 64) then			--ÌÆÃÅµÜ×Ó£¬½Óµ½³öÊ¦ÈÎÎñ£¬ÄÃµ½Ô¿³×
-	if ( HaveItem("Ô¿³×¶þ") == 1) then
-		DelItem("Ô¿³×¶þ")
+		SetTask(2, 60*256+40)
+	elseif (UTask_tm > 60*256+20) and (GetFaction() == "tangmen") then		-- è¿‡äº†è¿™ä¸€æ­¥çš„æœ¬é—¨å¼Ÿå­å¯ä»¥è‡ªç”±ç»ƒçº§
+		SetFightState(1)
 		NewWorld(27, 1522, 3205)
-		SetTask(2, 65)
-	else		
-		SetPos(1603, 3210)
-		Say("ÄãµÄÔ¿³×µôÁË£¬Ã»ÓÐÔ¿³×½ø²»ÁËµÚ¶þ²ã¡£", 2, "ÎÒÕÒÕÒ/find", "ÖØÐÂÔÙ´ò/redo")	
+	else
+		Talk(1,"","KhÃ´ng cÃ³ chÃ¬a khÃ³a, báº¡n khÃ´ng thá»ƒ vÃ o táº§ng 2 TrÃºc TÆ¡ Ä‘á»™ng.")
 	end
-end;	
-	
-if (UTask_tm > 64) then					
-	NewWorld(27, 1522, 3205)
-end;
-
-end;
-
-
-function find()
-end;
-
-function redo()
-SetTask(2, 62)
 end;

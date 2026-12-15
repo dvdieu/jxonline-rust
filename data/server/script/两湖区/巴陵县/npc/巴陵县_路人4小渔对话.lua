@@ -1,99 +1,52 @@
---Á½ºşÇø °ÍÁêÏØ Â·ÈË4Ğ¡Óæ¶Ô»°
---°ÍÁêÏØĞÂÊÖÈÎÎñ£ºĞ¡ÓæµÄµùµù
+ï»¿--ä¸¤æ¹–åŒº å·´é™µå¿ è·¯äºº4å°æ¸”å¯¹è¯
+--å·´é™µå¿æ–°æ‰‹ä»»åŠ¡ï¼šå°æ¸”çš„çˆ¹çˆ¹
 --suyu
--------------------------------------------
+-- Update: Dan_Deng(2003-08-09)
+-- Update: Dan_Deng(2003-09-09) ä¿®æ”¹è£…å¤‡å±æ€§ç”Ÿæˆæ–¹å¼
+
+Include("\\script\\global\\itemhead.lua")
+
 function main()
-
-UTask_world18 = GetTask(46);
-
-if ((GetCamp() == 0) and (UTask_world18 <= 2)) then
-	UTaskMain()
-else
-	Default()
-end;	
-	
-end;
-
--------------------------------------------
-
-function UTaskMain()
-
-if(UTask_world18 == 0) then
-	UTask_world18_0()
-end;
-
-if(UTask_world18 == 1) then
-	UTask_world18_1()
-end;
-
-if(UTask_world18 == 2) then
-	UTask_world18_2()
-end;
-
-end;
-
--------------------------------------------
-function Default()
-
-i = random(0,1)
-
-if (i == 0) then
-	Say("Ğ¡Óæ£ºÎÒµùµùÊÇ¶´Í¥ºşµÄÓæÃñ£¬Ã¿Ìì¶¼Òªµ½ºşÉÏÈ¥ÈöÍø²¶Óã£¬Èç¹ûÓöµ½ÁË¹Î·çÏÂÓê£¬ÓĞÊ±»áºÃ¼¸Ìì¶¼»Ø²»ÁË¼ÒÄØ¡£",0)
-	return
-end;
-
-if (i == 1) then
-	Say("Ğ¡Óæ£ºµùºÜÌÛÎÒ£¬¿ÉÊÇËûÀÏËµÈç¹ûÎÒÊÇÄĞº¢×Ó¾ÍºÃÁË£¬ÄÇÑùÎÒ¾Í¿ÉÒÔ°ïËû²¶ÓãÁË¡£",0)
-end;
-
-end;
-
--------------------------------------------
-function UTask_world18_0()
-
-	Say("Ğ¡Óæ£ºÎØÎØ¡­¡­ÎÒµù×òÌì´òÓãÓöÉÏ´ó·çÓê£¬±»ÁÜ²¡ÁË£¬ÏÖÔÚ»¹·¢ÉÕÄØ¡£µùµÄ²¡»¹Ã»ºÃ£¬ÓÖ²»ÄÜ´òÓã£¬ÎÒÃÇ³ÔÊ²Ã´°¡¡£ÄãÄÜ°ïÎÒÈ¥ÇóÇóÎâÉñÒ½Ã´£¿ÎâÉñÒ½ÊÇ¸ö´óºÃÈË£¬ËûÒ»¶¨»á°ïÎÒÃÇµÄ¡£",2,"°ïÃ¦/yes","²»°ï/no")
-
-end;
-
--------------------------------------------
-function UTask_world18_1()
-
-	Say("Ğ¡Óæ£ºÎâÉñÒ½µÄ¼Ò¾Í×¡ÔÚÏØÄÏÃÅ±ß¡£",0)
-
-end;
-
--------------------------------------------
-function UTask_world18_2()
-
-if(HaveItem("èÁèËÍè") == 1) then
-	Say("Ğ¡Óæ£º°¡£¡Õâ¾ÍÊÇèÁèËÍè£¿ÕâÏÂ×ÓµùµùµÄ²¡ºÜ¿ì¾Í»áºÃÆğÀ´µÄ¡£ÄãÕæÊÇ¸ö´óºÃÈË£¬ÕâË«Ğ¬ÊÇÎÒÄï×öµÄ£¬ÄãÒ»¶¨ÒªÊÕÏÂÑ½¡£",0)
-	DelItem("èÁèËÍè")
-	
-	if(GetSex() == 0) then
-		AddItem(0, 5, 0, 1, 0, 0)
-	else
-		AddItem(0, 5, 2, 1, 0, 0)
+	UTask_world18 = GetTask(46);
+	if (UTask_world18 == 0) then		-- ä»»åŠ¡å¯åŠ¨
+		Say("Hu!!hu! Bá»‘ chÃ¡u hÃ´m qua Ä‘i Ä‘Ã¡nh cÃ¡ gáº·p pháº£i mÆ°a lá»›n, bÃ¢y giá» lÃ¢m bá»‡nh rá»“i, bÃ¢y giá» cÃ²n lÃªn cÆ¡n sá»‘t ná»¯a. Bá»‘ khÃ´ng khá»i bá»‡nh, khÃ´ng thá»ƒ Ä‘i Ä‘Ã¡nh cÃ¡, chÃºng chÃ¡u biáº¿t Äƒn cÃ¡i gÃ¬? CÃ´/chÃº cÃ³ thá»ƒ giÃºp chÃ¡u Ä‘áº¿n cáº§u cá»©u NgÃ´ tháº§n y khÃ´ng? Ã”ng áº¥y lÃ  má»™t ngÆ°á»i tá»‘t, cháº¯c cháº¯n sáº½ giÃºp!",2,"GiÃºp /yes","KhÃ´ng giÃºp /no")
+	elseif(UTask_world18 == 1) then		-- ä»»åŠ¡å®Œæˆ
+		if(HaveItem(180) == 1) then
+			Talk(1,"","á»“! ÄÃ¢y lÃ  thuá»‘c Tá»³ BÃ  hoÃ n Æ°?NhÆ° váº­y bá»‡nh tÃ¬nh cá»§a bá»‘ chÃ¡u nháº¥t Ä‘á»‹nh sáº½ khá»i. CÃ´/chÃº tháº­t lÃ  má»™t ngÆ°á»i tá»‘t, CÃ´/chÃº hÃ£y nháº­n láº¥y Ä‘Ã´i giÃ y nÃ y, cá»§a máº¹ chÃ¡u lÃ m Ä‘áº¥y. ")
+			DelItem(180)
+			SetTask(46, 2)
+			AddNote("ÄÆ°a Tá»³ BÃ  hoÃ n cá»§a Tiá»ƒu NgÆ°, hoÃ n thÃ nh nhiá»‡m vá»¥. ")
+			Msg2Player("ÄÆ°a Tá»³ BÃ  hoÃ n cá»§a Tiá»ƒu NgÆ°, hoÃ n thÃ nh nhiá»‡m vá»¥. ")
+			p1,p2,p3,p4,p5,p6 = RndItemProp(6,10)
+			if(GetSex() == 0) then
+				AddItem(0, 5, 0, 1, random(0,4), GetLucky(), p1,p2,p3,p4,p5,p6)
+				Msg2Player("Láº¥y Ä‘Æ°á»£c Ä‘Ã´i giÃ y cá» ")
+			else
+				AddItem(0, 5, 2, 1, random(0,4), GetLucky(), p1,p2,p3,p4,p5,p6)
+				Msg2Player("Láº¥y Ä‘Æ°á»£c Ä‘Ã´i giÃ y thÃªu. ")
+			end
+			AddRepute(5)		-- åŠ å£°æœ›6ç‚¹
+			Msg2Player("Danh vá»ng cá»§a báº¡n tÄƒng thÃªm 5 Ä‘iá»ƒm")
+		else
+			SetTask(46, 1)
+			Talk(1,"","CÃ´/chÃº váº«n chÆ°a tÃ¬m Ä‘Æ°á»£c thuá»‘c Tá»³ BÃ  hoÃ n Æ°?Bá»‡nh tÃ¬nh cá»§a bá»‘ chÃ¡u biáº¿t tÃ­nh sao bÃ¢y giá», huhuhuâ€¦â€¦")
+		end
+	else							-- éä»»åŠ¡çŠ¶æ€
+		if (random(0,1) == 0) then
+			Talk(1,"","Bá»‘ chÃ¡u lÃ  ngÆ° dÃ¢n trÃªn Äá»™ng ÄÃ¬nh há»“,má»—i ngÃ y Ä‘á»u pháº£i ra há»“ Ä‘Ã¡nh cÃ¡, náº¿u hÃ´m nÃ o gáº·p sÃ³ng to giÃ³ lá»›n, cÃ³ khi Ä‘áº¿n máº¥y ngÃ y liá»n khÃ´ng thá»ƒ vá» nhÃ . ")
+		else
+			Talk(1,"","ChÃ¡u ráº¥t lo cho bá»‘, náº¿u chÃ¡u lÃ  con trai thÃ¬ tá»‘t quÃ¡, lÃºc Ä‘Ã³ chÃ¡u sáº½ giÃºp bá»‘ Ä‘Ã¡nh cÃ¡. ")
+		end
 	end
-	
-	SetTask(46, 3)
-else
-	SetTask(46, 1)
-	Say("Ğ¡Óæ£º»¹Ã»ÓĞÕÒµ½èÁèËÍèÃ´£¿µùµùµÄ²¡¿ÉÔõÃ´°ìÑ½£¬ÎØÎØÎØ¡­¡­",0)
-end
-
 end;
 
--------------------------------------------
 function yes()
-
-Say("Ğ¡Óæ£ºÎÒ¼ÇµÃÒÔÇ°Ìı´ó·òËµµÃÒªèÁèËÍè²Å¿ÉÒÔÖÎºÃ¸ßÉÕ£¬¿ÉÊÇÎÒÃÇÇîÈËÄÄ¶ùÂòµÃÆğ°¡¡£",0)
-SetTask(46, 1)
-
+	Talk(1,"","ChÃ¡u nhá»› lÃºc trÆ°á»›c cÃ³ nghe Ä‘áº¡i phu nÃ³i uá»‘ng thuá»‘c Tá»³ BÃ  hoÃ n sáº½ háº¿t sá»‘t, nhÆ°ng nhÃ  chÃºng chÃ¡u nghÃ¨o quÃ¡ khÃ´ng thá»ƒ mua Ä‘Æ°á»£c. ")
+	SetTask(46, 1)
+	Msg2Player("Tiáº¿p nháº­n nhiá»‡m vá»¥: Bá»‘ cá»§a Tiá»ƒu NgÆ° bá»‹ bá»‡nh, giÃºp Ã´ng áº¥y mua Tá»³ BÃ  hoÃ n Ä‘á»ƒ chá»¯a bá»‡nh. ")
+	AddNote("Tiáº¿p nháº­n nhiá»‡m vá»¥: Bá»‘ cá»§a Tiá»ƒu NgÆ° bá»‹ bá»‡nh, giÃºp Ã´ng áº¥y mua Tá»³ BÃ  hoÃ n Ä‘á»ƒ chá»¯a bá»‡nh. ")
 end;
 
--------------------------------------------
 function no()
-	Say("Ğ¡Óæ£ºÎÒÒªÔÚÕâÀï¼ÌĞøµÈºÃĞÄÈË¡£", 0)
+	Talk(1,"","ChÃ¡u pháº£i á»Ÿ Ä‘Ã¢y tiáº¿p tá»¥c chá» nhá»¯ng ngÆ°á»i háº£o tÃ¢m. ")
 end;
-
--------------------------------------------

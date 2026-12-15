@@ -1,8 +1,7 @@
---Á½ºşÇø ÇàÂİµºÉ½¶´toÇàÂİµº
---TrapID£ºÁ½ºşÇø 8
+ï»¿--ä¸¤æ¹–åŒº é’èºå²›å±±æ´toé’èºå²›
+--TrapIDï¼šä¸¤æ¹–åŒº 8
 
 function main(sel)
-
-NewWorld(68, 1545, 2972);
-
+	SetFightState(1)
+	NewWorld(68, 1545, 2972);
 end;

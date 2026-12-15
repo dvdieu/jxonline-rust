@@ -1,89 +1,50 @@
---Á½ºşÇø °ÍÁêÏØ Â·ÈË9°¢·¼¶Ô»°
---°ÍÁêÏØĞÂÊÖÈÎÎñ£º°¢·¼µÄ¼Ş×±
+ï»¿--ä¸¤æ¹–åŒº å·´é™µå¿ è·¯äºº9é˜¿èŠ³å¯¹è¯
+--å·´é™µå¿æ–°æ‰‹ä»»åŠ¡ï¼šé˜¿èŠ³çš„å«å¦†
 --suyu
--------------------------------------------
+-- Update: Dan_Deng(2003-08-09)
+-- Update: Dan_Deng(2003-09-09) ä¿®æ”¹è£…å¤‡å±æ€§ç”Ÿæˆæ–¹å¼
+
+Include("\\script\\global\\itemhead.lua")
+
 function main()
-
-UTask_world20 = GetTask(48);
-
-if ((GetCamp() == 0) and (UTask_world20 <= 2)) then
-	UTaskMain()
-else
-	Default()
-end;	
-	
-end;
-
--------------------------------------------
-function UTaskMain()
-
-if(UTask_world20 == 0) then
-	UTask_world20_0()
-end;
-
-if(UTask_world20 == 1) then
-	UTask_world20_1()
-end;
-
-if(UTask_world20 == 2) then
-	UTask_world20_2()
-end;
-
-end;
-
--------------------------------------------
-function Default()
-
-i = random(0,1)
-
-if (i == 0) then
-	Say("°¢·¼£ºÓæÃñµÄÅ®¶ù£¬×îºóÖ»ÄÜ¼Ş¸øÓæÃñ£¬×öÒ»¸öÓæÃñµÄÆŞ×Ó¡£",0)
-	return
-end;
-
-if (i == 1) then
-	Say("°¢·¼£ºµùÄïÒÑ¾­¸øÎÒ°²ÅÅÁË»éÊÂ£¬ËäÈ»ÎÒ²»Ô¸×öÒ»¸öÓæ¸¾£¬µ«ÊÇÒ²Ã»ÓĞ°ì·¨£¬¸¸Ä¸Ö®Ãü²»ÄÜÎ¥°¡¡£",0)
-end;
-
-end;
-
--------------------------------------------
-function UTask_world20_0()
-	Say("°¢·¼£ºµùÄïÒÑ¾­¸øÎÒ°²ÅÅºÃ»éÊÂÁË£¬¿ÉÊÇÎÒÃÇ¼ÒÇîµÃÁ¬Ò»¸öÏóÑùµÄ¼Ş×±¶¼ÄÃ²»³öÀ´£¬°¦£¬ÎŞÂÛÈçºÎ£¬Ò»¸öÏóÑùµÄÊ×ÊÎ×ÜµÃÓĞ°¡¡£×î½üÏØÀïÀ´ÁËÒ»ÅúÍâµØÉÌÈË£¬ÄãÄÜ°ïÎÒÈ¥¿´¿´ÓĞÃ»ÓĞ±ãÒËµÄÊ×ÊÎÃ´£¿", 2, "°ïÃ¦/yes", "²»°ï/no")
-end;
-
--------------------------------------------
-function UTask_world20_1()
-	Say("°¢·¼£ºÄÇĞ©ÉÌÈË¾ÍÔÚÏØÀïÃæ£¬Âé·³Äã°ïÎÒÎÊÎÊ¡£",0)
-end;
-
--------------------------------------------
-function UTask_world20_2()
-	if(HaveItem("¶ú»·") == 1) then
-		Say("°¢·¼£º°¡£¡Õâ¶Ô¶ú»·ÕæÊÇÌ«Æ¯ÁÁÁË£¬¿É×Ü²»ÄÜÈÃÄã°×»¨Ç®Ñ½£¬Õâ¶¥Ã±×ÓÊÇÎÒ×Ô¼º×öµÄ£¬Äã¾ÍÊÕÏÂ°É¡£",0)
-		DelItem("¶ú»·")
-		
-		if(GetSex() == 0) then
-			AddItem(0, 7, 6, 1, 0, 0)
+	UTask_world20 = GetTask(48);
+	if ((UTask_world20 == 0) and (GetLevel() >= 2)) then		-- ä»»åŠ¡å¯åŠ¨
+		Say("Bá»‘ máº¹ Ä‘Ã£ sáº¯p xáº¿p hÃ´n sá»± cho em,nhÆ°ng nhÃ  em nghÃ¨o quÃ¡, Ä‘áº¿n má»™t mÃ³n cá»§a há»“i mÃ´n cho ra dÃ¡ng cÅ©ng khÃ´ng cÃ³! Gáº§n Ä‘Ã¢y trong tráº¥n xuáº¥t hiá»‡n má»™t ngÆ°á»i thÆ°Æ¡ng nhÃ¢n tá»« phÆ°Æ¡ng xa Ä‘áº¿n, anh/chá»‹ cÃ³ thá»ƒ há»i giÃºp em xem cÃ³ mÃ³n nÃ o giÃ¡ ráº» má»™t chÃºt khÃ´ng?", 2, "GiÃºp /yes", "KhÃ´ng giÃºp /no")
+	elseif(UTask_world20 == 1) then
+		if(HaveItem(181) == 1) then
+			DelItem(181)
+			SetTask(48, 3)			-- ä»»åŠ¡æš‚æ—¶æ”¹ä¸ºä¸å¯é‡å¤å®Œæˆ
+			Talk(1,"","A! ÄÃ´i bÃ´ng tai nÃ y Ä‘áº¹p quÃ¡,cÃ³ láº½ Ä‘Ã£ tá»‘n cá»§a anh/chá»‹ khÃ´ng Ã­t tiá»n! ÄÃ¢y lÃ  Ä‘Ã´i giÃ y em tá»± lÃ m, táº·ng cho anh/chá»‹!")
+			AddNote("ÄÆ°a Ä‘Ã´i bÃ´ng tai cho A phÆ°Æ¡ng, hoÃ n thÃ nh nhiá»‡m vá»¥. ")
+			Msg2Player("ÄÆ°a Ä‘Ã´i bÃ´ng tai cho A phÆ°Æ¡ng, hoÃ n thÃ nh nhiá»‡m vá»¥. ")
+			p1,p2,p3,p4,p5,p6 = RndItemProp(6,10)
+			if(GetSex() == 0) then
+				AddItem(0, 7, 6, 1, random(0,4), GetLucky(), p1,p2,p3,p4,p5,p6)
+				Msg2Player("Nháº­n Ä‘Æ°á»£c má»™t chiáº¿c khÄƒn ")
+			else
+				AddItem(0, 7, 8, 1, random(0,4), GetLucky(), p1,p2,p3,p4,p5,p6)
+				Msg2Player("Nháº­n Ä‘Æ°á»£c má»™t chiáº¿c trÃ¢m ")
+			end
+			AddRepute(6)		-- åŠ å£°æœ›6ç‚¹
+			Msg2Player("Thanh tháº¿ giang há»“ cá»§a báº¡n Ä‘Æ°á»£c gia tÄƒng 6 Ä‘iá»ƒm. ")
 		else
-			AddItem(0, 7, 4, 1, 0, 0)
+			Talk(1,"","NgÆ°á»i thÆ°Æ¡ng nhÃ¢n Ä‘Ã³ á»Ÿ trong thá»‹ tráº¥n, lÃ m phiá»n anh/chá»‹ há»i giÃºp vá»›i. ")
 		end
-		
-		SetTask(48, 0)
-	else
-		SetTask(48, 0)
-		Msg2Player("ÈÎÎñÊ§°Ü£¡")
+	else				-- éä»»åŠ¡å¯¹è¯
+		if (random(0,1) == 0) then
+			Talk(1,"","Con gÃ¡i cá»§a ngÆ° dÃ¢n, cuá»‘i cÃ¹ng cÅ©ng gáº£ vÃ o nhÃ  ngÆ° dÃ¢n, lÃ m vá»£ cá»§a ngÆ° dÃ¢n. ")
+		else
+			Talk(1,"","Bá»‘ máº¹ Ä‘Ã£ sáº¯p xáº¿p hÃ´n sá»± cho em, nhÆ°ng em khÃ´ng muá»‘n lÃ m vá»£ má»™t ngÆ° dÃ¢n, nhÆ°ng khÃ´ng cÃ²n cÃ¡ch nÃ o khÃ¡c, lá»i cá»§a cha máº¹ khÃ´ng thá»ƒ cÃ£i láº¡i. ")
+		end
 	end
 end;
 
--------------------------------------------
 function yes()
-	Say("°¢·¼£ºÄÇĞ©ÉÌÈË¾ÍÔÚÏØÀïÃæ£¬Âé·³Äã°ïÎÒÎÊÎÊ¡£",0)
+	Talk(1,"","NgÆ°á»i thÆ°Æ¡ng nhÃ¢n Ä‘Ã³ á»Ÿ trong thá»‹ tráº¥n, lÃ m phiá»n anh/chá»‹ há»i giÃºp vá»›i. ")
 	SetTask(48, 1)
+	Msg2Player("Nháº­n nhiá»‡m vá»¥: A phÆ°Æ¡ng nhá» báº¡n Ä‘i xem thá»­, xem cÃ³ mÃ³n trang sá»©c nÃ o giÃ¡ ráº» lÃ m cá»§a há»“i mÃ´n Ä‘Æ°á»£c khÃ´ng ")
+	AddNote("Nháº­n nhiá»‡m vá»¥: A phÆ°Æ¡ng nhá» báº¡n Ä‘i xem thá»­, xem cÃ³ mÃ³n trang sá»©c nÃ o giÃ¡ ráº» lÃ m cá»§a há»“i mÃ´n Ä‘Æ°á»£c khÃ´ng ")
 end;
 
--------------------------------------------
 function no()
 end;
-
--------------------------------------------

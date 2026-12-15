@@ -1,8 +1,9 @@
---ÖĞÔ­ÄÏÇø Îäµ±ÅÉto»ğÀÇ¶´ÃÔ¹¬
---Trap ID£ºÖĞÔ­ÄÏÇø 54
+ï»¿--ä¸­åŸå—åŒº æ­¦å½“æ´¾toç«ç‹¼æ´è¿·å®«
+--Trap IDï¼šä¸­åŸå—åŒº 54
 
 function main(sel)
 
+SetFightState(1);
 NewWorld(83, 1584, 3248);
 
 AddTermini(149)

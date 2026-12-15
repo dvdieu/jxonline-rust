@@ -56,7 +56,7 @@ pub fn map_dir(files: &Files, world: i32) -> Option<PathBuf> {
     let line = text.lines().find(|l| l.trim().starts_with(&want))?;
     let rel = line.trim()[want.len()..].trim().replace('\\', "/");
     let dir = files.root.join("maps").join(rel);
-    dir.is_dir().then_some(dir)
+    (dir.is_dir() || files.pak_count() > 0).then_some(dir)
 }
 
 fn region_file(dir: &Path, rx: i32, ry: i32) -> PathBuf {
@@ -259,7 +259,10 @@ struct Prepared {
 }
 
 fn prepare(files: &Files, path: &Path) -> Option<Prepared> {
-    let bytes = std::fs::read(path).ok()?; // holes in the bounding rect are normal
+    let bytes = std::fs::read(path).ok().or_else(|| {
+        let rel = path.strip_prefix(&files.root).ok()?;
+        files.read(&rel.to_string_lossy())
+    })?; // holes in the bounding rect are normal
     let pixels = render_region(files, &bytes)?;
     let covers = cover_objects(&bytes)
         .into_iter()
@@ -425,15 +428,21 @@ pub fn stream(
     }
     view.pending.retain(|k, _| !far(k));
 
-    // collect finished regions
+    // collect finished regions (cap per-frame GPU uploads to avoid frame hitches in dense areas)
+    const MAX_SPAWN_PER_FRAME: usize = 2;
+    let mut spawned_this_frame = 0usize;
     let done: Vec<_> = view.pending.keys().cloned().collect();
     for k in done {
+        if spawned_this_frame >= MAX_SPAWN_PER_FRAME {
+            break;
+        }
         let Some(result) = view.pending.get_mut(&k).and_then(|t| block_on(future::poll_once(t))) else {
             continue;
         };
         view.pending.remove(&k);
         if let Some(p) = result {
             spawn_prepared(&mut commands, &mut images, &mut view, k, p);
+            spawned_this_frame += 1;
         } else {
             view.missing.insert(k);
         }

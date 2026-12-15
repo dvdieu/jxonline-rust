@@ -1,38 +1,35 @@
---description: Á½ºşÇø °ÍÁêÏØ Ò©µêÀÏ°å¶Ô»° ÌìÍõ°ï40¼¶ÈÎÎñ
+ï»¿--description: ä¸¤æ¹–åŒº å·´é™µå¿ è¯åº—è€æ¿å¯¹è¯ï¼ˆå¤©ç‹å¸®40çº§ä»»åŠ¡ã€æ–°æ‰‹ä»»åŠ¡å°æ¸”çˆ¹çˆ¹çš„ç—…ï¼‰
 --author: yuanlan	
 --date: 2003/4/26
-
-
+-- Update: Dan_Deng(2003-08-10)
+Include("\\script\\task\\newtask\\education\\jiaoyutasknpc.lua")
+Include("\\script\\task\\newtask\\newtask_head.lua")
 function main(sel)
-
-UTask_tw = GetTask(3);
-UTask_world18 = GetTask(46);
-
-if (UTask_tw == 42) then 							
-Talk(7, "", "Íæ¼Ò£ºÔÚÏÂÊÇÌìÍõ°ïµÜ×Ó£¬ÓĞÒ»Í¬ÃÅÉíÖĞ³àÁ´Éß¶¾£¬ÇëÉñÒ½Ö¸µã½âÒ©£¡", "ÎâÉñÒ½£º³àÁ´Éß¶¾£¡Õâ¿É±È½ÏÂé·³°¡¡­¡­Âé·³ÊÇÂé·³£¬È´Ò²²»ÊÇÃ»ÓĞ°ì·¨£¬ÆäÊµ³àÁ´Éß¶¾µÄÄÑ½âÖ®´¦ÔÚÓÚ½âÒ©µÄÒ©Òı¡­¡­", "Íæ¼Ò£º²»ÖªĞèÒªÊ²Ã´Ò©Òı£¿", "ÎâÉñÒ½£ºÕâ¿ÉÊÇÎÒÎâ¼ÒµÄ¶À´«ÃØ·½Å¶£¬¿´ÔÚÄãÊÇÌìÍõ°ïĞÖµÜµÄ·İÉÏ£¬ÎÒ¾Í¸æËßÄã°É£¬Ò©ÒıÊÇ<color=Red>»ğòáòæµÄÁÛÆ¬<color>ºÍ<color=Red>ÂÌÃ«¹ê<color>¿ÇÉÏµÄÃ«¡£ÕÒµ½ÕâÁ½Ñù¶«Î÷£¬ÄãµÄÍ¬ÃÅ¾ÍÓĞ¾ÈÁË¡£", "Íæ¼Ò£º²»ÖªºÎ´¦¿ÉÒÔÑ°µ½ÕâÁ½ÖÖÒ©Òı£¿", "ÎâÉñÒ½£ºÌıËµ<color=Red>ÎäÁêÉ½·üÁ÷¶´<color>ÀïÓĞ<color=Red>»ğòáòæ<color>£¬ÖÁÓÚ<color=Red>ÂÌÃ«¹ê<color>¾ÍÊÇ¿ÉÓö²»¿ÉÇóÁË£¬¹ıÈ¥µ¹ÊÇÓĞÈËÔÚ<color=Red>ÌìÍõµº<color>ÉÏ¼ûµ½¹ı¡£", "Íæ¼Ò£º¶àĞ»ÉñÒ½Ö¸µã£¡") 
-SetTask(3, 45)
-return
-end;		
-
-if (UTask_tw == 45) then 
-Say("ÎâÉñÒ½£º<color=Red>ÎäÁêÉ½·üÁ÷¶´<color>ÀïÓĞ<color=Red>»ğòáòæ<color>£¬ÖÁÓÚ<color=Red>ÂÌÃ«¹ê<color>£¬¹ıÈ¥ÓĞÈËÔÚ<color=Red>ÌìÍõµº<color>ÉÏ¼ûµ½¹ı£¬Ö»ÒªÕÒµ½<color=Red>»ğòáòæµÄÁÛÆ¬<color>ºÍ<color=Red>ÂÌÃ«¹ê<color>¿ÇÉÏµÄÃ«×÷Ò©Òı£¬ÄãµÄÍ¬ÃÅ¾ÍÓĞ¾ÈÁË¡£Òª²»Òª¿´¿´±ğµÄÒ©£¿", 2, "½»Ò×/yes", "²»½»Ò×/no")
-return		
+	UTask_tw = GetTask(3)
+	UTask_world18 = GetTask(46)
+	if (UTask_tw == 40*256+20) then						-- å¤©ç‹40çº§ä»»åŠ¡
+		Talk(5, "L40_tw_talk2", "Táº¡i háº¡ lÃ  Ä‘á»‡ tá»­ ThiÃªn VÆ°Æ¡ng bang, cÃ³ má»™t Ä‘á»“ng mÃ´n bá»‹ trÃºng ná»c ráº¯n XÃ­ch Liá»‡m. Xin tháº§n y cho thuá»‘c giáº£i!", "Ráº¯n XÃ­ch Liá»‡m Ã ? Tháº­t lÃ  nguy hiá»ƒm quÃ¡!..Ta cÃ³ thá»ƒ cá»©u, cÃ¡i khÃ³ lÃ  pháº£i tÃ¬m Ä‘Æ°á»£c dÆ°á»£c liá»‡u Ä‘á»ƒ phá»‘i thuá»‘c!", "KhÃ´ng biáº¿t pháº£i cáº§n nhá»¯ng dÆ°á»£c liá»‡u gÃ¬?", "ÄÃ¢y lÃ  bÃ­ quyáº¿t gia truyá»n, nhÆ°ng ngÆ°Æ¡i lÃ  Ä‘á»‡ tá»­ ThiÃªn VÆ°Æ¡ng nÃªn ta nÃ³i cho nghe! Cáº§n cÃ³ <color=Red>da tháº±n láº±n Ä‘á»<color> vÃ  <color=Red>Lá»¥c Thá»§ Quy<color>. TÃ¬m Ä‘Æ°á»£c hai thá»© nÃ y thÃ¬ Ä‘á»“ng mÃ´n cá»§a ngÆ°Æ¡i sáº½ Ä‘Æ°á»£c cá»©u", "KhÃ´ng biáº¿t cÃ³ thá»ƒ tÃ¬m hai thá»© nÃ y á»Ÿ Ä‘Ã¢u?")
+	elseif(UTask_world18 == 1) then				-- æ–°æ‰‹æ‘å°æ¸”ä»»åŠ¡
+		Talk(1,"","Háº£?Bá»‘ cá»§a Tiá»ƒu NgÆ° bá»‡nh Ã ? NgÆ°Æ¡i Ä‘áº¿n cháº­m rá»“i! Ta vá»«a bÃ¡n viÃªn Tá»³ BÃ  hoÃ n cuá»‘i cÃ¹ng cho Ä‘á»‡ tá»­ ThiÃªn VÆ°Æ¡ng. Hay lÃ  ngÆ°Æ¡i há»i thá»­ Ã´ng ta xem")
+		Msg2Player("Chá»§ dÆ°á»£c Ä‘iáº¿m cho biáº¿t Tá»³ BÃ  hoÃ n Ä‘Ã£ bÃ¡n háº¿t. Báº¡n hÃ£y Ä‘i há»i thá»­ Ä‘á»‡ tá»­ ThiÃªn VÆ°Æ¡ng Bang. ")
+		AddNote("Tá»³ BÃ  hoÃ n Ä‘Ã£ bÃ¡n háº¿t. Báº¡n hÃ£y Ä‘i há»i thá»­ Ä‘á»‡ tá»­ ThiÃªn VÆ°Æ¡ng Bang. ")
+	elseif (UTask_tw == 40*256+50) then
+		Say("Nghe nÃ³i trong <color=Red>Phá»¥c LÆ°u Ä‘á»™ng<color> cÃ³ <color=Red>Tháº±n lÃ n Ä‘á»<color> vÃ <color=Red>Lá»¥c Thá»§ Quy<color>, cÃ³ ngÆ°á»i trÃªn <color=Red>ThiÃªn VÆ°Æ¡ng Ä‘áº£o<color> Ä‘Ã£ nhÃ¬n tháº¥y. Chá»‰ cáº§n tÃ¬m Ä‘Æ°á»£c nÃ³ thÃ¬ Ä‘á»“ng mÃ´n sáº½ Ä‘Æ°á»£c cá»©u", 2, "Ta mua Ã­t thuá»‘c trÆ°á»›c Ä‘Ã£/yes", "Ta pháº£i láº­p tá»©c Ä‘i tÃ¬m thuá»‘c dáº«n/no")
+	else							-- éä»»åŠ¡çŠ¶æ€
+		Say("Bá»•n tiá»‡m Ä‘á»u lÃ  tháº§n dÆ°á»£c! CÃ³ bá»‡nh sáº½ khá»i bá»‡nh, khÃ´ng bá»‡nh sáº½ khá»e, giÃ¡ cáº£ pháº£i chÄƒng. Mua má»™t Ã­t chá»©?", 3, "Giao dá»‹ch/yes", "Ta Ä‘áº¿n nháº­n nhiá»‡m vá»¥ SÆ¡ nháº­p/yboss","KhÃ´ng giao dá»‹ch/no");
+	end
 end;
 
-if(UTask_world18 == 1) then
-Say("ÎâÉñÒ½£ºàŞ£¿Ğ¡ÓæµÄµùµù²¡µ¹ÁË£¿ÄãÀ´µÄ¿ÉÕæ²»ÇÉ£¬¸Õ½üµÄÒ»ÅúèÁèËÍèÈ«Âô¸øÌìÍõ°ïÁË¡£Òª²»£¬ÄãÈ¥ÎÊÎÊ´åÀïÌìÍõ°ïµÄµÜ×Ó£¿",0)
-return
+function L40_tw_talk2()
+	Talk(2,"","Nghe nÃ³i trong <color=Red>Phá»¥c LÆ°u Ä‘á»™ng<color> cÃ³ <color=Red>Tháº±n lÃ n Ä‘á»<color> vÃ <color=Red>Lá»¥c Thá»§ Quy<color>, cÃ³ ngÆ°á»i trÃªn <color=Red>ThiÃªn VÆ°Æ¡ng Ä‘áº£o<color> Ä‘Ã£ nhÃ¬n tháº¥y", "Äa táº¡ NgÃ´ tháº§n y!")
+	SetTask(3, 40*256+50)								-- å¤©ç‹40çº§ä»»åŠ¡
+	AddNote("NgÃ´ tháº§n y táº¡i Ba LÄƒng huyá»‡n cho biáº¿t: muá»‘n giáº£i ná»c ráº¯n cáº§n cÃ³ da tháº±n láº±n Ä‘á» vÃ  Lá»¥c Thá»§ Quy")
+	Msg2Player("Muá»‘n trá»‹ Ä‘Æ°á»£c ná»c cá»§a Äá»™c xÃ , cáº§n pháº£i cÃ³ da Tháº±n láº±n Ä‘á» vÃ  Lá»¥c Thá»§ Quy.")
 end;
-
-Say("ÎâÉñÒ½£ºÎÒÕâÀï¶¼ÊÇÉÏºÃµÄÒ©²Ä£¬ÓĞ²¡ÖÎ²¡£¬ÎŞ²¡Ç¿Éí£¬»õÕæ¼ÛÊµ£¬Èç¼Ù°ü»»£¬ÒªÂòµãÊ²Ã´Ò©£¿", 2, "½»Ò×/yes", "²»½»Ò×/no");
-
-end;
-
 
 function yes()
-Sale(39);  			--µ¯³ö½»Ò×¿ò
+	Sale(39);  			--å¼¹å‡ºäº¤æ˜“æ¡†
 end;
-
 
 function no()
 end;

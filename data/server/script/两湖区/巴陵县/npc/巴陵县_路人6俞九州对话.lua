@@ -1,23 +1,39 @@
---Á½ºşÇø °ÍÁêÏØ Â·ÈË6Óá¾ÅÖİ¶Ô»°
+ï»¿--ä¸¤æ¹–åŒº å·´é™µå¿ è·¯äºº6ä¿ä¹å·å¯¹è¯
+Include("\\script\\misc\\eventsys\\eventsys.lua")
+Include("\\script\\dailogsys\\dailog.lua")
 
-function main(sel)
+function main()
+	local nNpcIndex = GetLastDiagNpc()
+	local szNpcName = GetNpcName(nNpcIndex)
+	if NpcName2Replace then
+		szNpcName = NpcName2Replace(szNpcName)
+	end
+	local tbDailog = DailogClass:new(szNpcName)
+	EventSys:GetType("AddNpcOption"):OnEvent(szNpcName,tbDailog , nNpcIndex)
+	if getn(tbDailog.tbOptionList) > 0 then
+		tbDailog:AddOptEntry("Ta Ä‘áº¿n tÃ¬m Ã´ng cÃ³ viá»‡c khÃ¡c", old_main)
+		tbDailog:Show()
+	else
+		old_main()
+	end
+end
+function old_main()
+	i = random(0,2)
 
-i = random(0,2)
+	if (i == 0) then
+		Say("NgÃ y trÆ°á»›c Äáº¡i ThÃ¡nh ThiÃªn VÆ°Æ¡ng khá»Ÿi binh táº¡i Äá»™ng ÄÃ¬nh há»“,tháº¿ thiÃªn hÃ nh Ä‘áº¡o, diá»‡t báº¡o cá»©u chÃºng sinh,Ä‘Æ°á»£c dÃ¢n yÃªu máº¿n, lÃ m triá»u Ä‘Ã¬nh ráº¥t lo sá»£, phÃ¡i binh tiÃªu diá»‡t. ThiÃªn VÆ°Æ¡ng quÃ¢n Ã­t Ä‘á»‹ch Ä‘Ã´ng, bá»‹ báº¯t sau Ä‘Ã³ Ä‘Ã£ hy sinh ",0)
+		return
+	end
 
-if (i == 0) then
-Say("Óá¾ÅÖİ£ºÎôÈÕ´óÊ¥ÌìÍõÑîçÛÔÚ¶´Í¥ºşÆğ±ø£¬ÌæÌìĞĞµÀ¡¢³úÇ¿·öÈõ£¬ÉîµÃÃñĞÄ£¬½á¹ûÒıÆğ³¯Í¢¿Ö»Å£¬ÅÉ±ø½ËÃğ£¬ÌìÍõ¹Ñ²»µĞÖÚ£¬±»·ıºó²ÒÔâÉ±º¦¡£",0)
-return
-end;
+	if (i == 1) then
+		Say("Khi ThiÃªn VÆ°Æ¡ng bá»‹ giáº¿t, DÆ°Æ¡ng cÃ´ng tá»­ cá»§a ngÃ i Ä‘ang táº¡i ngoáº¡i há»c nghá»‡, khÃ´ng thá»ƒ vá» nhÃ¬n máº·t. Khi quay láº¡i Äá»™ng ÄÃ¬nh Há»“, táº­p há»£p anh em nghÄ©a quÃ¢n, láº­p ra ThiÃªn VÆ°Æ¡ng Bang. ",0)
+		return
+	end
 
-if (i == 1) then
-Say("Óá¾ÅÖİ£ºÌìÍõÓöº¦Ê±£¬ËûµÄÉÙ¹«×ÓÕıÔÚÍâÑ§ÒÕ£¬Òò´ËĞÒÃâÓöÄÑ¡£Ëû»Øµ½¶´Í¥ºşºó£¬ÖØĞÂ¾Û¼¯É¢ÂäËÄ´¦µÄÒå¾üµÜĞÖ£¬×éÖ¯ÁËÌìÍõ°ï¡£",0)
-return
-end;
-
-if (i == 2) then
-Say("Óá¾ÅÖİ£ºÑî¹«×ÓÎäÒÕ¸ßÇ¿£¬µ¨Ê¶¹ıÈË£¬ÌìÍõ°ïÔÚËûµÄ´øÁìÏÂ£¬ÈÕ½¥ĞËÊ¢£¬ÉîµÃÎÒÃÇÀÏ°ÙĞÕµÄÓµ´÷¡£²»¹ıÎÒ´ÓÀ´Ã»ÓĞ¼û¹ıÑî¹«×ÓµÄÕæÃæÄ¿£¬¾İËµÊÇ¸öÓ¢¿¡ÉÙÄêà¸¡£",0)
-return
-end;
+	if (i == 2) then
+		Say("DÆ°Æ¡ng cÃ´ng tá»­ vÃµ nghá»‡ cao cÆ°á»ng, tÃ i trÃ­ hÆ¡n ngÆ°á»i, ThiÃªn VÆ°Æ¡ng Bang dÆ°á»›i bÃ n tay lÃ£nh Ä‘áº¡o cá»§a anh ta, ngÃ y cÃ ng phÃ¡t triá»ƒn, ráº¥t Ä‘Æ°á»£c lÃ²ng cá»§a lÃ£o bÃ¡ tÃ¡nh. NhÆ°ng tá»« trÆ°á»›c Ä‘áº¿n giá» ta chÆ°a tá»«ng Ä‘Æ°á»£c tháº¥y máº·t táº­t cá»§a DÆ°Æ¡ng cÃ´ng tá»­,nghe nÃ³i Ä‘Ã³ lÃ  má»™t thiáº¿u niÃªn khÃ´i ngÃ´ tuáº¥n tÃº. ",0)
+		return
+	end;
 
 end;
 

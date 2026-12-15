@@ -1,21 +1,25 @@
---Á½ºşÇø °ÍÁêÏØ Â·ÈË7·½¿ÉÎª¶Ô»°
-
+ï»¿--ä¸¤æ¹–åŒº å·´é™µå¿ è·¯äºº7æ–¹å¯ä¸ºå¯¹è¯
+Include ("\\script\\event\\springfestival08\\allbrother\\findnpctask.lua")
 function main(sel)
+	if allbrother_0801_CheckIsDialog(200) == 1 then
+		allbrother_0801_FindNpcTaskDialog(200)
+		return 0;
+	end
 
 i = random(0,2)
 
 if (i == 0) then
-Say("·½¿ÉÎª£ºÎÒÃÇ°ÍÁêÏØÊÇ¸öĞ¡µØ·½£¬µ«ÊÇÀÏ°ÙĞÕµÄÈÕ×Ó¹ıµÃµ¹Ò²°²ÀÖ¡£",0)
+Say("Ba LÄƒng huyá»‡n cá»§a chÃºng ta lÃ  má»™t vÃ¹ng Ä‘áº¥t nhá», nhÆ°ng cuá»™c sá»‘ng cá»§a má»i ngÆ°á»i ráº¥t an bÃ¬nh. ",0)
 return
 end;
 
 if (i == 1) then
-Say("·½¿ÉÎª£ºÌìÍõ°ï¾ÍÊÇÎÒÃÇµÄÇàÌì£¬Èç¹ûÃ»ÓĞËûÃÇÌæÌìĞĞµÀ£¬ÄÇĞ©Ì°¹ÙÎÛÀô»¹²»ÖªÒªÔõÃ´Ñ¹Õ¥ÎÒÃÇÀÏ°ÙĞÕÄØ£¡",0)
+Say("ThiÃªn VÆ°Æ¡ng Bang chÃ­nh lÃ  cá»©u cÃ¡nh cá»§a chÃºng ta, náº¿u khÃ´ng cÃ³ há» tháº¿ thiÃªn hÃ nh Ä‘áº¡o, chÃºng ta háº³n Ä‘Ã£ bá»‹ bá»n tham quan nhÅ©ng nhiá»…u rá»“i!",0)
 return
 end;
 
 if (i == 2) then
-Say("·½¿ÉÎª£ºÔÚÀÏ°ÙĞÕÑÛÀï£¬ÌìÍõ°ïÀï¸ö¸ö¶¼ÊÇ´óÓ¢ĞÛ£¬ÕæºÃºº£¡ÎÒÃÇÕâÀïµÄÄêÇáĞ¡»ï×Ó¶¼Ïë¼ÓÈëÌìÍõ°ïÄØ£¡",0)
+Say("Trong máº¯t cá»§a bÃ¡ch tÃ­nh, ThiÃªn VÆ°Æ¡ng Bang Ä‘á»u lÃ  nhá»¯ng vá»‹ anh hÃ¹ng háº£o hÃ¡n! Thanh thiáº¿u niÃªn trong huyá»‡n Ä‘á»u mong muá»‘n gia nháº­p ThiÃªn VÆ°Æ¡ng bang!",0)
 end;
 
 end;

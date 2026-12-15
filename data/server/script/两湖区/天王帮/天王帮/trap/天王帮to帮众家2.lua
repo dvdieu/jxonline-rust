@@ -1,7 +1,7 @@
---Á½ºşÇø ÌìÍõ°ïto°ïÖÚ¼Ò1
+ï»¿--ä¸¤æ¹–åŒº å¤©ç‹å¸®toå¸®ä¼—å®¶1
 
 function main(sel)
 
-NewWorld(64, x, y);
+-- NewWorld(64, x, y);
 
 end;

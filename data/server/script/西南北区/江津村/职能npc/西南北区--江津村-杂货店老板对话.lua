@@ -1,14 +1,16 @@
---Î÷ÄÏ±±Çø ½­½ò´å ÔÓ»õµêÀÏ°å¶Ô»°
+ï»¿--è¥¿å—åŒ—åŒº æ±Ÿæ´¥æ‘ æ‚è´§åº—è€æ¿å¯¹è¯
+Include("\\script\\task\\newtask\\education\\jiaoyutasknpc.lua")
+Include("\\script\\task\\newtask\\newtask_head.lua")
+Include("\\script\\global\\global_zahuodian.lua");
 
 function main(sel)
-
-Say("ÔÓ»õµêÀÏ°å£ºĞ¡µêµÄ»õÆëÈ«×ÅÄØ£¬ÄãÏëÂòµãÊ²Ã´£¿ÏÈ¿´¿´°É£¡", 2, "½»Ò×/yes", "²»½»Ò×/no");
-
+	local buttons = store_sel_village_extend();
+		Say("HÃ ng cháº¥t Ä‘áº§y trong tiá»ƒu Ä‘iáº¿m, KhÃ¡ch quan muá»‘n mua gÃ¬ nÃ o? HÃ£y vÃ o xem thá»­ Ä‘i!",getn(buttons), buttons);
 end;
 
 
 function yes()
-Sale(23);   			--µ¯³ö½»Ò×¿ò
+Sale(23);   			--å¼¹å‡ºäº¤æ˜“æ¡†
 end;
 
 

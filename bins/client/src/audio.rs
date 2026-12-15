@@ -60,6 +60,7 @@ impl UiSound {
 pub enum GameSound {
     LevelUp = 9,
     LearnSkill = 10,
+    UseItem = 13,
 }
 
 #[derive(Default)]
@@ -134,7 +135,11 @@ impl AudioTables {
                 }
             }
             if let Some(sec) = sections.iter().find(|s| s.name.eq_ignore_ascii_case("Game")) {
-                for (key, kind) in [("9", GameSound::LevelUp), ("10", GameSound::LearnSkill)] {
+                for (key, kind) in [
+                    ("9", GameSound::LevelUp),
+                    ("10", GameSound::LearnSkill),
+                    ("13", GameSound::UseItem),
+                ] {
                     if let Some(raw) = sec.str(key) {
                         if let Some(vpath) = normalize_sound_path(raw) {
                             out.game_sounds.insert(kind, vpath);
@@ -1110,7 +1115,7 @@ impl Audio {
         let count = self.tables.title_music.len();
         let chosen = (0..count)
             .map(|off| &self.tables.title_music[(nanos + off) % count])
-            .find(|p| self.files.find(p).is_some())
+            .find(|p| self.files.exists(p))
             .cloned();
         if let Some(vpath) = chosen {
             self.current_music = Some(key(&vpath));
@@ -1171,12 +1176,58 @@ impl Audio {
         }
     }
 
+    pub fn play_horse_action(&self, running: bool, sex: i32) {
+        let vpath = match (sex != 0, running) {
+            (false, true) => r"\Sound\sound_m14.wav",
+            (false, false) => r"\Sound\sound_m13.wav",
+            (true, true) => r"\Sound\sound_m33.wav",
+            (true, false) => r"\Sound\sound_m32.wav",
+        };
+        let _ = self.tx.send(AudioCmd::PlaySfx {
+            vpath: vpath.to_string(),
+            volume: 0.78,
+            tag: Some("player_step"),
+        });
+    }
+
     pub fn stop_player_action(&self) {
         let _ = self.tx.send(AudioCmd::StopTag("player_step"));
     }
 
     pub fn play_player_oneshot(&self, action: PlayerAction) {
-        if let Some(vpath) = self.tables.player_sounds.get(&action) {
+        self.play_player_oneshot_for(action, 0, false);
+    }
+
+    pub fn play_player_oneshot_for(&self, action: PlayerAction, sex: i32, mounted: bool) {
+        let override_wav = match (sex != 0, mounted, action) {
+            (false, true, PlayerAction::Attack | PlayerAction::Attack2) => Some(r"\Sound\sound_m15.wav"),
+            (false, true, PlayerAction::Magic) => Some(r"\Sound\sound_m17.wav"),
+            (false, true, PlayerAction::Hurt) => Some(r"\Sound\sound_m18.wav"),
+            (false, true, PlayerAction::Dead) => Some(r"\Sound\sound_m19.wav"),
+            (true, true, PlayerAction::Attack | PlayerAction::Attack2) => Some(r"\Sound\sound_m34.wav"),
+            (true, true, PlayerAction::Magic) => Some(r"\Sound\sound_m36.wav"),
+            (true, true, PlayerAction::Hurt) => Some(r"\Sound\sound_m37.wav"),
+            (true, true, PlayerAction::Dead) => Some(r"\Sound\sound_m38.wav"),
+            (true, false, PlayerAction::Attack | PlayerAction::Attack2) => Some(r"\Sound\sound_m34.wav"),
+            (true, false, PlayerAction::Magic) => Some(r"\Sound\sound_m36.wav"),
+            (true, false, PlayerAction::Hurt) => Some(r"\Sound\sound_m37.wav"),
+            (true, false, PlayerAction::Dead) => Some(r"\Sound\sound_m38.wav"),
+            _ => None,
+        };
+        if let Some(vpath) = override_wav {
+            let _ = self.tx.send(AudioCmd::PlaySfx {
+                vpath: vpath.to_string(),
+                volume: 0.85,
+                tag: None,
+            });
+            return;
+        }
+        let lookup_act = if action == PlayerAction::Attack2 {
+            PlayerAction::Attack
+        } else {
+            action
+        };
+        if let Some(vpath) = self.tables.player_sounds.get(&lookup_act) {
             let _ = self.tx.send(AudioCmd::PlaySfx {
                 vpath: vpath.clone(),
                 volume: 0.85,
@@ -1193,6 +1244,33 @@ impl Audio {
                 tag: None,
             });
         }
+    }
+
+    pub fn play_skill_sfx(&self, vpath: &str) {
+        let vpath = vpath.trim();
+        if vpath.is_empty() || vpath == "0" {
+            return;
+        }
+        if self.files.exists(vpath) {
+            let _ = self.tx.send(AudioCmd::PlaySfx {
+                vpath: vpath.to_string(),
+                volume: 0.78,
+                tag: None,
+            });
+        }
+    }
+
+    pub fn play_select_voice(&self, vpath: &str) {
+        let _ = self.tx.send(AudioCmd::StopTag("select_voice"));
+        let _ = self.tx.send(AudioCmd::PlaySfx {
+            vpath: vpath.to_string(),
+            volume: 0.9,
+            tag: Some("select_voice"),
+        });
+    }
+
+    pub fn stop_select_voice(&self) {
+        let _ = self.tx.send(AudioCmd::StopTag("select_voice"));
     }
 
     pub fn toggle_mute(&mut self) {

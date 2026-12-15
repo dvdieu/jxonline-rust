@@ -1,10 +1,8 @@
---Á½ºşÇø ÇàÂİµºtoÇàÂİµºÉ½¶´
---TrapID£ºÁ½ºşÇø 7
+ï»¿--ä¸¤æ¹–åŒº é’èºå²›toé’èºå²›å±±æ´
+--TrapIDï¼šä¸¤æ¹–åŒº 7
 
 function main(sel)
-
-NewWorld(69, 1600, 3207);
-
-AddTermini(76)
-
+	SetFightState(1)
+	NewWorld(69, 1600, 3207);
+	AddTermini(76)
 end;

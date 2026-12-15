@@ -1,23 +1,15 @@
---Á½ºşÇø °ÍÁêÏØ Ìú½³¶Ô»°
+ï»¿--ä¸¤æ¹–åŒº å·´é™µå¿ é“åŒ å¯¹è¯
+--update:zhaowenyi(2005-02-20)å¢åŠ ç´«è‰²åŠé»„é‡‘è£…å¤‡é“¸é€ 
+
+Include("\\script\\global\\global_tiejiang.lua")
+
+TIEJIANG_DIALOG = "<dec><npc>Viá»‡c buÃ´n bÃ¡n á»Ÿ Ä‘Ã¢y ráº¥t thuáº­n lá»£i, Ä‘áº¿n ngay cáº£ cÃ¡c huynh Ä‘á»‡ cá»§a ThiÃªn VÆ°Æ¡ng Bang thÆ°á»ng Ä‘áº¿n Ä‘Ã¢y nhá» ta cháº¿ táº¡o binh khÃ­."
 
 function main(sel)
-
-Say("Ìú½³£ºÎÒÕâÀïµÄÉúÒâºì»ğµÃºÜ£¬¾ÍÁ¬ÌìÍõ°ïµÄµÜĞÖÃÇÒ²¾­³£À´ÎÒÕâÀï´òÖÆ±øÆ÷µÄ¡£", 2, "½»Ò×/yes", "²»½»Ò×/no");
-
+	tiejiang_village()
 end;
 
 
 function yes()
-Sale(37);  			--µ¯³ö½»Ò×¿ò
+Sale(37);  			--å¼¹å‡ºäº¤æ˜“æ¡†
 end;
-
-
-function no()
-end;
-
-
-
-
-
-
-

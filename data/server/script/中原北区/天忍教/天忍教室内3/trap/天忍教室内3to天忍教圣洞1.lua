@@ -1,67 +1,20 @@
---description: ÖĞÔ­±±Çø ÌìÈÌ½ÌÊÒÄÚ3toÌìÈÌ½ÌÊ¥¶´1 ÌìÈÌ½Ì³öÊ¦ÈÎÎñ
+ï»¿--description: ä¸­åŸåŒ—åŒº å¤©å¿æ•™å®¤å†…3toå¤©å¿æ•™åœ£æ´1 å¤©å¿æ•™å‡ºå¸ˆä»»åŠ¡
 --author: yuanlan	
 --date: 2003/5/20
---Trap ID£ºÖĞÔ­±±Çø 5
-
+--Trap IDï¼šä¸­åŸåŒ—åŒº 5
+-- Update: Dan_Deng(2003-08-14)
 
 function main(sel)
-
-UTask_tr = GetTask(4);
-
-if (UTask_tr <= 60) then
-	Msg2Player("ÕâÀïÊÇÌìÈÌ½ÌÊ¥¶´£¬Î´µÃÁîÕß²»µÃ½øÈë¡£")
-	SetPos(1749, 3081)						--ÉèÖÃ×ß³öTrapµã
-end	
-
-if (UTask_tr > 60) and (UTask_tr < 65) then
-	Msg2Player("Ã»ÓĞÎå°Ñ¶Ï½££¬ÎŞ·¨½øÈëÊ¥¶´¡£")
-	SetPos(1749, 3081)						--ÉèÖÃ×ß³öTrapµã
-end	
-
-if (UTask_tr == 65) then
-	if (HaveItem("¶Ï½£¡°ÑÚÈÕ¡±") == 1 and HaveItem("¶Ï½£¡°¶ÏË®¡±") == 1 and HaveItem("¶Ï½£¡°×ªÆÇ¡±") == 1 and HaveItem("¶Ï½£¡°È¥Ğ°¡±") == 1 and HaveItem("¶Ï½£¡°Ãğ»ê¡±") == 1) then 
-		DelItem("¶Ï½£¡°ÑÚÈÕ¡±")
-		DelItem("¶Ï½£¡°¶ÏË®¡±")
-		DelItem("¶Ï½£¡°×ªÆÇ¡±")
-		DelItem("¶Ï½£¡°È¥Ğ°¡±")
-		DelItem("¶Ï½£¡°Ãğ»ê¡±")
+	UTask_tr = GetTask(4);
+--	if (GetFaction() ~= "tianren") then
+	if (UTask_tr >= 60*256+50) and (GetFaction() == "tianren") then
 		NewWorld(51, 1666, 3291)
-		SetFightState(1)						--Íæ¼Ò×ª»»³ÉÕ½¶·×´Ì¬
-		SetTask(4, 66)
+		SetFightState(1)						--ç©å®¶è½¬æ¢æˆæˆ˜æ–—çŠ¶æ€
+	elseif (UTask_tr > 60*256) and (UTask_tr < 60*256+50) then
+		Talk(1,"","Báº¡n chÆ°a Ä‘Æ°a 5 thanh Ä‘oáº£n kiáº¿m cho HoÃ n Nhan HÃ¹ng Liá»‡t, chÆ°a thá»ƒ vÃ o ThÃ¡nh Ä‘á»™ng.")
+		SetPos(1749, 3081)						--è®¾ç½®èµ°å‡ºTrapç‚¹
 	else
-		SetPos(1749, 3081)						--ÉèÖÃ×ß³öTrapµã
-		if (HaveItem("¶Ï½£¡°ÑÚÈÕ¡±") == 0) then
-			Msg2Player("Ã»ÓĞ¶Ï½£¡°ÑÚÈÕ¡±£¬ÎŞ·¨½øÈëÊ¥¶´£¬ÖØĞÂÑ°ÕÒ¶Ï½£¡°ÑÚÈÕ¡±¡£")
-			SetTask(4, 62)
-			SetTask(24, 0)
-		end	
-		if (HaveItem("¶Ï½£¡°¶ÏË®¡±") == 0) then
-			Msg2Player("Ã»ÓĞ¶Ï½£¡°¶ÏË®¡±£¬ÎŞ·¨½øÈëÊ¥¶´£¬ÖØĞÂÑ°ÕÒ¶Ï½£¡°¶ÏË®¡±¡£")
-			SetTask(4, 62)
-			SetTask(25, 0)
-		end
-		if (HaveItem("¶Ï½£¡°×ªÆÇ¡±") == 0) then
-			Msg2Player("Ã»ÓĞ¶Ï½£¡°×ªÆÇ¡±£¬ÎŞ·¨½øÈëÊ¥¶´£¬ÖØĞÂÑ°ÕÒ¶Ï½£¡°×ªÆÇ¡±¡£")
-			SetTask(4, 62)
-			SetTask(26, 0)
-		end
-		if (HaveItem("¶Ï½£¡°È¥Ğ°¡±") == 0) then
-			Msg2Player("Ã»ÓĞ¶Ï½£¡°È¥Ğ°¡±£¬ÎŞ·¨½øÈëÊ¥¶´£¬ÖØĞÂÑ°ÕÒ¶Ï½£¡°È¥Ğ°¡±¡£")
-			SetTask(4, 62)
-			SetTask(27, 0)
-		end		
-		if (HaveItem("¶Ï½£¡°Ãğ»ê¡±") == 0) then
-			Msg2Player("Ã»ÓĞ¶Ï½£¡°Ãğ»ê¡±£¬ÎŞ·¨½øÈëÊ¥¶´£¬ÖØĞÂÑ°ÕÒ¶Ï½£¡°Ãğ»ê¡±¡£")
-			SetTask(4, 62)
-			SetTask(28, 0)
-		end
-	return	
-	end	
-end	
-
-if (UTask_tr > 65) then
-	NewWorld(51, 1666, 3291)
-	SetFightState(1)						--Íæ¼Ò×ª»»³ÉÕ½¶·×´Ì¬
-end	
-
+		Talk(1,"","ÄÃ¢y lÃ  ThÃ¡nh Ä‘á»™ng ThiÃªn Nháº«n giÃ¡o, nhá»¯ng ngÆ°á»i Ä‘Ã£ vÃ o khÃ´ng thá»ƒ trá»Ÿ ra.")
+		SetPos(1749, 3081)						--è®¾ç½®èµ°å‡ºTrapç‚¹
+	end
 end;

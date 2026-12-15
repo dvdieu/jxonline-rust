@@ -1,63 +1,34 @@
---Î÷ÄÏ±±Çø ½­½ò´å Â·ÈË4ÌìÌì¶Ô»°
---½­½ò´åĞÂÊÖÈÎÎñ£º»¢×ÓµÄµ¯¹­
+ï»¿--è¥¿å—åŒ—åŒº æ±Ÿæ´¥æ‘ è·¯äºº4å¤©å¤©å¯¹è¯
+--æ±Ÿæ´¥æ‘æ–°æ‰‹ä»»åŠ¡ï¼šè™å­çš„å¼¹å¼“
 --suyu
--------------------------------------------
-function UTaskMain()
+-- Update: Dan_Deng(2003-08-11)
+Include("\\script\\misc\\eventsys\\eventsys.lua")
+Include("\\script\\dailogsys\\dailog.lua")
 
-if(UTask_world18 == 0) then
-	UTask_world18_0()
+function main()
+	local nNpcIndex = GetLastDiagNpc()
+	local szNpcName = GetNpcName(nNpcIndex)
+	if NpcName2Replace then
+		szNpcName = NpcName2Replace(szNpcName)
+	end
+	local tbDailog = DailogClass:new(szNpcName)
+	EventSys:GetType("AddNpcOption"):OnEvent(szNpcName,tbDailog , nNpcIndex)
+	if getn(tbDailog.tbOptionList) > 0 then
+		tbDailog:AddOptEntry("Ta Ä‘áº¿n tÃ¬m Ã´ng cÃ³ viá»‡c khÃ¡c", old_main)
+		tbDailog:Show()
+	else
+		old_main()
+	end
+end
+function old_main()
+	UTask_world18 = GetTask(46);
+	if(UTask_world8 == 1) then
+		Talk(1,"","Há»• tá»­ ca nÃ³i Ä‘á»£i khi huynh áº¥y cÃ³ nÃ¡, sáº½ dáº«n chÃ¡u Ä‘i báº¯n chim, tháº­t thÃ­ch quÃ¡!")
+	elseif(UTask_world18 == 2) then
+		Talk(1,"","NÃ¡ cá»§a Há»• Tá»­ ca chÆ°a lÃ m xong sao?")
+	elseif(UTask_world18 >= 10) then
+		Talk(1,"","Hay láº¯m, lÃ¡t ná»¯a Há»• Tá»­ Ca sáº½ Ä‘áº¿n tÃ¬m chÃ¡u!")
+	else
+		Talk(1,"","Há»• Tá»­ ca luÃ´n gáº¡t gáº«m chÃ¡u! ChÃ¡u pháº£i mÃ©c máº¹ huynh áº¥y!")
+	end
 end;
-
-if(UTask_world8 == 1) then
-	UTask_world18_1()
-end;
-
-if(UTask_world18 == 2) then
-	UTask_world18_2()
-end;
-
-if(UTask_world18 == 3) then
-	UTask_world18_3()
-end;
-
-end;
-
--------------------------------------------
-function Default()
-	Say("ÌìÌì£º»¢×Ó¸çÀÏÊÇÆÛ¸ºÎÒ£¬ÎÒÒª¸æËßËûÄïÈ¥£¡",0)
-end;
-
--------------------------------------------
-function UTask_world18_0()
-	Say("ÌìÌì£º»¢×Ó¸çÀÏÊÇÆÛ¸ºÎÒ£¬ÎÒÒª¸æËßËûÄïÈ¥£¡",0)
-end;
-
--------------------------------------------
-function UTask_world18_1()
-	Say("ÌìÌì£º»¢×Ó¸çËµµÈËûÓĞÁËµ¯¹­¾Í´øÎÒÈ¥´òÄñ£¬¿ÉÉñÆøÄØ£¡",0)
-end;
-
--------------------------------------------
-function UTask_world18_2()
-	Say("ÌìÌì£º»¢×Ó¸çµÄµ¯¹­»¹Ã»ÓĞ×öºÃÃ´£¿",0)
-end;
-
--------------------------------------------
-function UTask_world18_3()
-	Say("ÌìÌì£ºÌ«ºÃÁË£¬Ò»»á¶ù»¢×Ó¸ç¾Í¸ÃÀ´ÕÒÎÒÁË¡£",0)
-end;
-
--------------------------------------------
-function main(sel)
-
-UTask_world18 = GetTask(46);
-
-if ((GetCamp() == 0) and (UTask_world18 <= 3)) then
-	UTaskMain()
-else
-	Default()
-end;	
-	
-end;
-
--------------------------------------------

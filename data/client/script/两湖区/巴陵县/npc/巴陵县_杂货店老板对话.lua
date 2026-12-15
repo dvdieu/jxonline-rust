@@ -1,45 +1,43 @@
---Á½ºşÇø °ÍÁêÏØ ÔÓ»õµêÀÏ°å¶Ô»°
-
+ï»¿--ä¸¤æ¹–åŒº å·´é™µå¿ æ‚è´§åº—è€æ¿å¯¹è¯ã€€å¤©ç‹40çº§ä»»åŠ¡
+-- Update: Dan_Deng(2003-08-16)
+Include("\\script\\task\\newtask\\education\\jiaoyutasknpc.lua")
+Include("\\script\\task\\newtask\\newtask_head.lua")
+Include("\\script\\global\\global_zahuodian.lua");
+Include("\\script\\activitysys\\g_activity.lua")
+Include("\\script\\dailogsys\\g_dialog.lua")
+Include("\\script\\activitysys\\npcfunlib.lua")
+Include("\\script\\activitysys\\playerfunlib.lua")
 function main(sel)
-
-UTask_tw = GetTask(3);
-UTask_twsub02 = GetTask(14);
-
-if (UTask_tw == 45) then 		--ÌìÍõ°ï40¼¶ÈÎÎñ
-	if (UTask_twsub02 == 2) then 
-		Say("ÔÓ»õµêÀÏ°å£ºÎÒÒÔÇ°ÊÇ×ö»õÀÉµ£µÄ£¬»ıÔÜÁËÒ»µã±¾Ç®Ö®ºó£¬¾ÍÔÚ´ËµØ°²¶¨ÏÂÀ´£¬¿ªÁËÕâ¼äĞ¡Ğ¡µÄÔÓ»õµê¡£", 3, "ÓĞÁ«×ÓÂôÂğ£¿/lotus", "½»Ò×/yes", "²»½»Ò×/no")
-	else			
-		Say("ÔÓ»õµêÀÏ°å£ºÎÒÒÔÇ°ÊÇ×ö»õÀÉµ£µÄ£¬»ıÔÜÁËÒ»µã±¾Ç®Ö®ºó£¬¾ÍÔÚ´ËµØ°²¶¨ÏÂÀ´£¬¿ªÁËÕâ¼äĞ¡Ğ¡µÄÔÓ»õµê¡£", 2, "½»Ò×/yes", "²»½»Ò×/no")
+	local nNpcIdx = GetLastDiagNpc()
+	local dwNpcId = GetNpcId(nNpcIdx)
+	local szNpcName = GetNpcName(nNpcIdx)
+	local tbDailog = DailogClass:new(szNpcName)
+	G_ACTIVITY:OnMessage("ClickNpc", tbDailog)
+	tbDailog.szTitleMsg = "<npc>TrÆ°á»›c Ä‘Ã¢y ta lÃ  ngÆ°á»i bÃ¡n hÃ ng rong, tÃ­ch cÃ³p Ä‘Æ°á»£c Ã­t vá»‘n, má»Ÿ tiá»‡m táº¡p hÃ³a nhá» nÃ y"
+	if (GetTask(3) == 40*256+50) and (GetTask(14) == 5) and (HaveItem(148) == 0) then 		--å¤©ç‹å¸®40çº§ä»»åŠ¡
+		tbDailog:AddOptEntry("CÃ³ bÃ¡n háº¡t sen khÃ´ng?", lotus)
 	end
-return			
+	tbDailog:AddOptEntry("Giao dá»‹ch", yes)
+                 tbDailog:AddOptEntry("Ta Ä‘áº¿n nháº­n nhiá»‡m vá»¥ SÆ¡ Nháº­p", zboss)
+	tbDailog:AddOptEntry("KhÃ´ng giao dá»‹ch", no)
+	tbDailog:Show()
 end
-
-Say("ÔÓ»õµêÀÏ°å£ºÎÒÒÔÇ°ÊÇ×ö»õÀÉµ£µÄ£¬»ıÔÜÁËÒ»µã±¾Ç®Ö®ºó£¬¾ÍÔÚ´ËµØ°²¶¨ÏÂÀ´£¬¿ªÁËÕâ¼äĞ¡Ğ¡µÄÔÓ»õµê¡£", 2, "½»Ò×/yes", "²»½»Ò×/no")
-
-end;
-
 
 function lotus()
-Say("ÔÓ»õµêÀÏ°å£ºÁ«×Ó¿ÉÊÇÔÛÃÇÕâÀïµÄÌØ²ú°¡£¬µ±È»ÓĞÀ²£¬Ö»ÒªÊ®Á½Òø×Ó¡£", 2, "Âò/yes1", "²»Âò/no1");
+	Say("Háº¡t sen chÃ­nh lÃ  Ä‘áº·c sáº£n cá»§a bá»•n tiá»‡m, dÄ© nhiÃªn lÃ  cÃ³, chá»‰ cÃ³ 500 lÆ°á»£ng thÃ´i", 2, "Mua/yes1", "KhÃ´ng mua/no")
 end;
-
 
 function yes1()
-if (GetCash() >= 10) then
-	Pay(10)
-	AddEventItem("Á«×Ó")
-	Msg2Player("Âòµ½Á«×Ó¡£")
-	SetTask(14, 3)	
-else
-	Say("ÔÓ»õµêÀÏ°å£ºµÈ´æ¹»ÁËÒø×ÓÔÙÀ´Âò°É£¬ÏÈ¿´¿´ÆäËüµÄ¶«Î÷¡£", 2, "½»Ò×/yes", "²»½»Ò×/no")		
-end
+	if (GetCash() >= 500) then
+		Pay(500)
+		AddEventItem(148)
+		Msg2Player("Mua Ä‘Æ°á»£c háº¡t sen")
+--		SetTask(14, 3)	
+		AddNote("Mua Ä‘Æ°á»£c háº¡t sen táº¡i tiá»‡m táº¡p hÃ³a Ba LÄƒng huyá»‡n ")
+	else
+		Say("CÃ³ Ä‘á»§ tiá»n rá»“i hÃ£y Ä‘áº¿n mua Ä‘i, hÃ£y xem nhá»¯ng mÃ³n hÃ ng khÃ¡c trÆ°á»›c Ä‘i.", 2, "Giao dá»‹ch/yes", "KhÃ´ng giao dá»‹ch/no")
+	end
 end;
-
-
-function no1()
-Say("ÔÓ»õµêÀÏ°å£ºÒª²»Òª¿´¿´±ğµÄ¶«Î÷£¿", 2, "½»Ò×/yes", "²»½»Ò×/no");
-end;
-
 
 function yes()
 Sale(38);  			

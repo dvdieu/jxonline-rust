@@ -1,9 +1,13 @@
+mod bishop_link;
 mod boot;
 mod combat;
 mod item;
 mod listen;
 mod lua_vm;
+mod map_spawns;
+mod pak_overlay;
 mod player;
+mod quest_guide;
 mod region;
 mod world;
 
@@ -23,6 +27,28 @@ fn main() -> ExitCode {
         .next()
         .and_then(|text| text.parse().ok())
         .unwrap_or(6666);
+    let goddess_raw = args
+        .next()
+        .or_else(|| env::var("JX_GODDESS_ADDR").ok())
+        .unwrap_or_else(|| "127.0.0.1:5001".to_string());
+    let goddess_addr = (!matches!(
+        goddess_raw.trim().to_ascii_lowercase().as_str(),
+        "" | "none" | "off"
+    ))
+    .then_some(goddess_raw);
+    let bishop_raw = args
+        .next()
+        .or_else(|| env::var("JX_BISHOP_ADDR").ok())
+        .unwrap_or_else(|| "127.0.0.1:5632".to_string());
+    let bishop_addr = (!matches!(
+        bishop_raw.trim().to_ascii_lowercase().as_str(),
+        "" | "none" | "off"
+    ))
+    .then_some(bishop_raw);
+    let public_host = env::var("JX_PUBLIC_HOST")
+        .ok()
+        .filter(|s| !s.trim().is_empty())
+        .unwrap_or_else(|| "127.0.0.1".to_string());
     let root = match DataRoot::open(&data) {
         Ok(root) => root,
         Err(err) => {
@@ -30,6 +56,12 @@ fn main() -> ExitCode {
             return ExitCode::from(1);
         }
     };
+    if let Some((n_paks, n_entries, pak_root)) = pak_overlay::PakOverlay::global().summary() {
+        println!(
+            "pak overlay: {n_paks} archives ({n_entries} entries) from {}",
+            pak_root.display()
+        );
+    }
     let report = boot(&root);
     print_report(&root, &report);
     let player_tables = player::PlayerTables::load(&root);
@@ -40,7 +72,7 @@ fn main() -> ExitCode {
     let npcs: usize = maps.iter().map(|map| map.npcs.len()).sum();
     println!("loaded {} maps, {cells} cells, {npcs} npcs", maps.len());
     let _ = std::io::stdout().flush();
-    if let Err(err) = listen::serve(port, root, &maps, player_tables) {
+    if let Err(err) = listen::serve(port, root, &maps, player_tables, goddess_addr, bishop_addr, public_host) {
         eprintln!("gameserver: {err}");
         return ExitCode::from(1);
     }
@@ -62,23 +94,31 @@ mod tests {
         let Some(root) = server_data() else {
             return;
         };
-        let report = boot(&root);
+        if let Some((n_paks, n_entries, pak_root)) = pak_overlay::PakOverlay::global().summary() {
+        println!(
+            "pak overlay: {n_paks} archives ({n_entries} entries) from {}",
+            pak_root.display()
+        );
+    }
+    let report = boot(&root);
         assert!(report.missing.is_empty(), "{:?}", report.missing);
         assert!(report.lua_files >= 500);
-        assert_eq!(report.worlds.len(), 45);
+        assert!(report.worlds.len() >= 121);
         let loaded = report
             .worlds
             .iter()
             .filter(|slot| matches!(slot.state, WorldState::Loaded { .. }))
             .count();
-        assert_eq!(loaded, 41);
+        assert!(loaded >= 117, "expected >=117 loaded worlds, got {loaded}");
         let missing: Vec<i32> = report
             .worlds
             .iter()
             .filter(|slot| slot.state == WorldState::MissingWor)
             .map(|slot| slot.id)
             .collect();
-        assert_eq!(missing, vec![63, 64, 88, 89]);
-        assert_eq!(report.timer_scripts_missing.len(), 3);
+        for required_missing in [63, 64, 88, 89] {
+            assert!(missing.contains(&required_missing));
+        }
+        assert_eq!(report.timer_scripts_missing.len(), 2);
     }
 }

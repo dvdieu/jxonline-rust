@@ -1,23 +1,11 @@
---Î÷ÄÏ±±Çø ½­½ò´å ÂëÍ·´¬·ò¶Ô»°
---suyu
---200306015
+ï»¿-- Giang TÃ¢n ThÃ´n - Báº¿n thuyá»n
+CurWharf = 2
+Include("\\script\\global\\station.lua")
 
-CurWharf = 2;
-Include("\\Script\\Global\\station.lua");
----------------------------------------------------------------
 function main(sel)
-
-if (GetLevel() >= 10) then		--µÈ¼¶´ïµ½Ê®¼¶
-	Say("´¬·ò£ºÒª×ø´¬È¥ÄÄ¶ùÑ½£¿", 2, "×ø´¬/WharfFun", "²»×ø/OnCancel");
-else		
-	Say("´¬·ò£º¶Ô²»Æğ£¬Ã»µ½Ê®¼¶µÄĞÂÊÖ²»ÄÜ×ø´¬³ö´å¡£", 0)
+    Say("Thuyá»n Phu: SÃ³ng Ãªm giÃ³ láº·ng, khÃ¡ch quan muá»‘n ngá»“i thuyá»n Ä‘i Ä‘Ã¢u váº­y?",
+        2,
+        "Ngá»“i thuyá»n/WharfFun",
+        "KhÃ´ng ngá»“i/OnCancel"
+    )
 end
-
-end;
-
----------------------------------------------------------------
-function  OnCancel()
-   Say("´¬·ò£ºÃ»Òø×Ó¿ÉÄÄÀïÒ²È¥²»ÁË£¡",0)
-end;
-
----------------------------------------------------------------

@@ -1,77 +1,41 @@
---Á½ºşÇø °ÍÁêÏØ Â·ÈË2¹ÅÀÏÌ«¶Ô»°
---°ÍÁêÏØĞÂÊÖÈÎÎñ£º¹ÅÀÏÌ«µÄ±¦±´
+ï»¿--ä¸¤æ¹–åŒº å·´é™µå¿ è·¯äºº2å¤è€å¤ªå¯¹è¯
+--å·´é™µå¿æ–°æ‰‹ä»»åŠ¡ï¼šå¤è€å¤ªçš„å®è´
 --suyu
+-- Update: Dan_Deng(2003-08-09)
 
--------------------------------------------
 function main(sel)
-
-UTask_world19 = GetTask(47);
-
-if ((GetCamp() == 0) and (UTask_world19 <= 2)) then
-	UTaskMain()
-else
-	Default()
-end;	
-	
+	UTask_world19 = GetTask(47);
+	if ((UTask_world19 == 0) and (GetLevel() >= 6)) then		-- ä»»åŠ¡å¯åŠ¨
+		Say("Con trai lÃ£o Ä‘i Ä‘Ã¡nh cÃ¡ 3 ngÃ y khÃ´ng tháº¥y vá». LÃ£o giÃ  rá»“i, khÃ´ng thá»ƒ Ä‘i tÃ¬m Ä‘Æ°á»£c. ChÃ¡u cÃ³ thá»ƒ giÃºp lÃ£o ra há»“ tÃ¬m nÃ³ Ä‘Æ°á»£c khÃ´ng?",2,"GiÃºp /yes","KhÃ´ng giÃºp /no")
+	elseif(UTask_world19 == 1) then
+		if(HaveItem(182) == 1) then
+			Talk(2, "", "ÄÃ¢y cháº³ng pháº£i lÃ  ngá»c bá»™i cá»§a con lÃ£o? Láº½ nÃ oâ€¦láº½ nÃ oâ€¦ huhuhu..., con cá»§a lÃ£o cháº¿t tháº£m quÃ¡, thá»­ há»i má»™t bÃ  giÃ  nhÆ° lÃ£o sáº½ sá»‘ng sao Ä‘Ã¢yâ€¦â€¦", "Cáº£m Æ¡n chÃ¡u Ä‘Ã£ giÃºp lÃ£o tÃ¬m Ä‘Æ°á»£c miáº¿ng ngá»c bá»™i nÃ y, nhÃ¬n nÃ³ ta cÃ³ cáº£m giÃ¡c con trai ta Ä‘ang á»Ÿ bÃªn cáº¡nh! Bá»©c thÆ° phÃ¡p nÃ y lÃ  cá»§a gia truyá»n, lÃ£o thÃ¬ má»™t chá»¯ cÅ©ng khÃ´ng biáº¿t, thÃ´i thÃ¬ táº·ng chÃ¡u váº­y. Huhuhuâ€¦â€¦")
+			DelItem(182)
+			AddEventItem(183)
+			SetTask(47, 2)
+			AddNote("Äem miáº¿ng Ngá»c Bá»™i Ä‘Æ°a cho Cá»• LÃ£o ThÃ¡i. ")
+			Msg2Player("Äem miáº¿ng Ngá»c Bá»™i Ä‘Æ°a cho Cá»• LÃ£o ThÃ¡i. ")
+			AddRepute(4)		-- åŠ å£°æœ›6ç‚¹
+			Msg2Player("Thanh tháº¿ giang há»“ cá»§a báº¡n tÄƒng 4 Ä‘iá»ƒm ")
+		else
+			Talk(1,"","Báº¿n Ä‘Ã² á»Ÿ phÃ­a ÄÃ´ng thá»‹ tráº¥n, cÃ¡c ngÆ° dÃ¢n thÆ°á»ng cáº­p thuyá»n á»Ÿ Ä‘Ã³, náº¿u cháº¥u tháº¥y nÃ³ thÃ¬ nÃ³i vá»›i nÃ³ ta á»Ÿ nhÃ  ráº¥t mong nÃ³ vá»! Khá»¥â€¦.khá»¥â€¦")
+		end
+	else				-- éä»»åŠ¡å¯¹è¯
+		if (random(0,1) == 0) then
+			Talk(1,"","CÃ¡c ngÆ° dÃ¢n tháº­t lÃ  khá»•! Ta cÃ³ hai Ä‘á»©a con Ä‘i Ä‘Ã¡nh cÃ¡ trÃªn há»“ Ä‘á»u bá»‹ sÃ³ng lá»›n dÃ¬m cháº¿t. ")
+		else
+			Talk(1,"","Äáº¿n ngÆ°á»i Ä‘Ã¡nh cÃ¡ cÅ©ng khÃ´ng cÃ³ cÃ¡ mÃ  Äƒn, khÃ´ng Ä‘Ã¡nh cÃ¡ thÃ¬ ngay cáº£ Ä‘áº¿n cÆ¡m Äƒn cÅ©ng khÃ´ng cÃ³!")
+		end
+	end
 end;
 
--------------------------------------------
-function UTaskMain()
-
-if(UTask_world19 == 0) then
-	UTask_world19_0()
-end;
-
-if(UTask_world19 == 1) then
-	UTask_world19_1()
-end;
-
-end;
-
--------------------------------------------
-function Default()
-
-i = random(0,1)
-
-if (i == 0) then
-	Say("¹ÅÀÏÌ«£ºÓæÃñ¿à°¡£¡ÎÒÓĞÁ½¸ö¶ù×Ó¶¼ÊÇÔÚºşÉÏ´òÓãµÄÊ±ºòÓöÉÏ·çÀËÑÍËÀµÄ¡£",0)
-	return
-end;
-
-if (i == 1) then
-	Say("¹ÅÀÏÌ«£º´òÓãµÄÈË¼ÒÃ»Óã³Ô£¬²»´òÓãµÄ»°Á¬·¹Ò²Ã»µÄ³Ô£¡",0)
-end;
-
-end;
-
--------------------------------------------
-function UTask_world19_0()
-	Say("¹ÅÀÏÌ«£ºÎÒµÄĞ¡¶ù×ÓÈıÌìÇ°³öÈ¥´òÓã£¬µ½ÏÖÔÚ»¹Ã»ÓĞ»ØÀ´£¬ÎÒÀÏÁË£¬×ß²»¶¯ÁË¡£Äã°ïÎÒµ½ºş±ßÈ¥¿´¿´ËûÊÇ²»ÊÇ»ØÀ´ÁËºÃÃ´£¿",2,"°ïÃ¦/yes","²»°ï/no")
-end;
-
--------------------------------------------
-function UTask_world19_1()
-
-if(HaveItem("×ÏÑÌÓñÅå") == 1) then
-	Talk(2, "", "¹ÅÀÏÌ«£ºÕâ²»ÊÇÎÒĞ¡¶ù×ÓµÄÓñÅåÃ´£¬ÄÑµÀ¡­¡­ÄÑµÀ¡­¡­ÎØÎØÎØ£¬ÎÒµÄ¶ù×ÓÃÇËÀµÄºÃ²ÒÑ½£¬ÈÃÎÒÕâ¸öÀÏÆÅ×Óºó°ë±²×ÓÔõÃ´»îÑ½¡­¡­", "¹ÅÀÏÌ«£ºĞ»Ğ»Äã°ïÃ¦ÕÒµ½Õâ¿éÓñÅå£¬¿´×ÅËüÎÒ¸Ğ¾õµ½¶ù×Ó¾ÍÔÚÎÒÉí±ß¡­¡­£¬ÕâÕÅ×Ö»­ÊÇ¼Ò´«µÄ±¦±´£¬ÎÒÕâ¸öÀÏÌ«ÆÅÒ»¸ö×ÖÒ²²»ÈÏÊ¶£¬¾ÍËÍ¸øÄã°É¡£ÎØÎØÎØ¡­¡­")
-	DelItem("×ÏÑÌÓñÅå")
-	AddEventItem("×Ö»­")
-	SetTask(47, 2)
-else
-	Say("¹ÅÀÏÌ«£ºÂëÍ·¾ÍÔÚÏØ³ÇµÄ¶«±ß£¬´òÓãµÄÈË¼Ò¶¼´ÓÄÇÀïÉÏ°¶£¬Äã¿´µ½Ëû¾Í¸úËûËµËûÄïÔÚÕâÀïµÈËûßÖ£¬¿È¿È¡­¡­",0)
-end
-
-end;
-
--------------------------------------------
 function yes()
-	Say("¹ÅÀÏÌ«£ºÄã¿´ÎÒ¶¼ÀÏºıÍ¿ÁË£¬Íü¼Ç¸æËßÄãËûÊ²Ã´Ñù×Ó£¬¿È¿È¡­¡­Ëû²±×ÓÉÏ´ø×ÅÒ»¿éÓñÅå£¬ºÜºÃÈÏµÄ¡£",0)
+	Talk(1,"","ChÃ¡u tháº¥y Ä‘áº¥y! Ta Ä‘Ã£ giÃ  cáº£ rá»“i, quÃªn nÃ³i cho cháº¥u biáº¿t con ta hÃ¬nh dÃ¡ng tháº¿ nÃ o,khá»¥ khá»¥â€¦â€¦trÃªn cá»• nÃ³ cÃ³ Ä‘eo má»™t miáº¿ng ngá»c bá»™i, ráº¥t dá»… nháº­n ra. ")
 	SetTask(47, 1)
+	AddNote("Tiáº¿p nháº­n nhiá»‡m vá»¥: Con trai cá»§a Cá»• LÃ£o ThÃ¡i Ä‘i Ä‘Ã¡nh cÃ¡ 3 ngÃ y khÃ´ng vá», giÃºp bÃ  lÃ£o ra báº¿n tÃ u tÃ¬m cáº­u ta. ")
+	Msg2Player("Tiáº¿p nháº­n nhiá»‡m vá»¥: Con trai cá»§a Cá»• LÃ£o ThÃ¡i Ä‘i Ä‘Ã¡nh cÃ¡ 3 ngÃ y khÃ´ng vá», giÃºp bÃ  lÃ£o ra báº¿n tÃ u tÃ¬m cáº­u ta. ")
 end;
 
--------------------------------------------
 function no()
-	Say("¹ÅÀÏÌ«£ºÄãÓĞÊÂµÄ»°¾Í²»Âé·³ÄãÁË¡£",0)
+	Talk(1,"","Tháº­t lÃ  lÃ m phiá»n chÃ¡u quÃ¡. ")
 end;
-
--------------------------------------------

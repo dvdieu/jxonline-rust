@@ -1,43 +1,36 @@
---description: ÇàÂİµºÂëÍ·´¬·ò
+ï»¿--description: é’èºå²›ç å¤´èˆ¹å¤«
 --author: yuanlan	
 --date: 2003/4/28
 
 
 function main()
 
-if (GetFaction() == "ÌìÍõ°ï") then					--Èç¹ûÍæ¼ÒÊÇÌìÍõ°ïµÜ×Ó£¬×ø´¬²»ÊÕÇ®
-	Say("ÌìÍõ°ïÖÚ£ºÒª»ØÌìÍõµºÂğ£¿±¾°ïĞÖµÜ£¬×ø´¬Ãâ·Ñ¡£", 2, "ÊÇ/yes", "·ñ/no")
+if (GetFaction() == "tianwang") then					--å¦‚æœç©å®¶æ˜¯å¤©ç‹å¸®å¼Ÿå­ï¼Œåèˆ¹ä¸æ”¶é’±
+	Say("Huynh Ä‘á»‡ cá»§a ThiÃªn VÆ°Æ¡ng bang thÃ¬ Ä‘i thuyá»n miá»…n phÃ­!", 2, "TuÃ¢n lá»‡nh!/yes", "KhÃ´ng /no")
 else	
-	Say("ÌìÍõ°ïÖÚ£ºÒª»ØÌìÍõµºÂğ£¿²»ÊÇ±¾°ïĞÖµÜ£¬×ø´¬¿É²»ÊÇÃâ·ÑµÄ¡£", 2, "×ø/yes1", "²»×ø/no")
+	Say("NÆ¡i Ä‘Ã³ hiá»ƒm nguy láº¯m! Náº¿u khÃ¡ch quan muá»‘n Ä‘i xin cho thÃªm Ã­t tiá»n!", 2, "toáº¡ /yes1", "KhÃ´ng ngá»“i/no")
+--	Talk(1,"","å¤©ç‹å¸®ä¼—ï¼šä½ ä¸æ˜¯æœ¬å¸®å¼Ÿå­ï¼Œæ€ä¹ˆæ··åˆ°æœ¬å¸®ç¦åœ°æ¥çš„ï¼Ÿï¼")
 end;
 
 end;
 
 
 function yes()
-NewWorld(59, 1425, 3472)						--»ØÌìÍõµº
-SetFightState(0)							--×ª»»Îª·ÇÕ½¶·×´Ì¬
+NewWorld(59, 1425, 3472)						--å›å¤©ç‹å²›
+SetFightState(0)							--è½¬æ¢ä¸ºéæˆ˜æ–—çŠ¶æ€
 end;
 
 
 function yes1()
-if (GetCash() >= 500) then						--²Î¿¼Öµ
+if (GetCash() >= 500) then						--å‚è€ƒå€¼
 	Pay(500)
-	NewWorld(59, 1425, 3472)					--»ØÌìÍõµº
-	SetFightState(0)						--×ª»»Îª·ÇÕ½¶·×´Ì¬
+	NewWorld(59, 1425, 3472)					--å›å¤©ç‹å²›
+	SetFightState(0)						--è½¬æ¢ä¸ºéæˆ˜æ–—çŠ¶æ€
 else
-	Say("ÌìÍõ°ïÖÚ£ºÃ»Ç®»¹µ½´¦ÂÒ¹ä£¿", 0)		
+	Say("KhÃ´ng tiá»n mÃ  Ä‘Ã²i Ä‘i lung tung!", 0)		
 end;
 end;
 
 
 function no()
 end;
-
-
-
-
-
-
-
-

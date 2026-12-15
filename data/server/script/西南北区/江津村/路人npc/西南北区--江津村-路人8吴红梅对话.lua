@@ -1,37 +1,29 @@
---Î÷ÄÏ±±Çø ½­½ò´å Â·ÈË8ÎâºìÃ·¶Ô»°
---½­½ò´åĞÂÊÖÈÎÎñ£ºÎâÀÏµùµÄÒ©
+ï»¿--è¥¿å—åŒ—åŒº æ±Ÿæ´¥æ‘ è·¯äºº8å´çº¢æ¢…å¯¹è¯
+--æ±Ÿæ´¥æ‘æ–°æ‰‹ä»»åŠ¡ï¼šå´è€çˆ¹çš„è¯
 --suyu
--------------------------------------------
-function UTaskMain()
+-- Update: Dan_Deng(2003-08-11)
+-- Update: Dan_Deng(2003-09-09) ä¿®æ”¹è£…å¤‡å±æ€§ç”Ÿæˆæ–¹å¼
 
-Say("ÎâºìÃ·£ºĞ»Ğ»Äã¸øÎÒµù×¥Ò©£¬ÕâÊÇÎÒ¸Õ×öµÄĞ¬£¬ÄãÒªÊÇ²»ÏÓÆú¾ÍÄÃ×Å°É¡£", 0)
+Include("\\script\\global\\itemhead.lua")
 
-if(GetSex() == 0)then
-	AddItem(0, 5, 0, 1, 0, 0)
-else
-	AddItem(0, 5, 2, 1, 0, 0)
-end
-
-SetTask(49, 0)
-
-end;
-
--------------------------------------------
-function Default()
-	Say("ÎâºìÃ·£ºÎÒÄïÏë³ÔËâÄà°×Èâ£¬¿ÉÊÇÂôÈâµÄºÃÏñÃ»³öÀ´£¬Õâ¿ÉÈçºÎÊÇºÃ£¿",0)
-end;
-
--------------------------------------------
 function main(sel)
-
-UTask_world21 = GetTask(49);
-
-if ((GetCamp() == 0) and (UTask_world21 == 3)) then
-	UTaskMain()
-else
-	Default()
-end;	
-	
+	UTask_world21 = GetTask(49);
+	if (UTask_world21 == 3) then
+		Talk(1,"","Äa táº¡ ngÆ°Æ¡i Ä‘Ã£ há»‘t thuá»‘c cho cha ta! ÄÃ¢y lÃ  Ä‘Ã´i giÃ y ta má»›i vá»«a may xong, náº¿u ngÆ°Æ¡i khÃ´ng chÃª xin hÃ£y cáº§m láº¥y!")
+		SetTask(49, 10)
+		AddRepute(6)
+		AddNote("HoÃ n thÃ nh nhiá»‡m vá»¥ giÃºp NgÃ´ lÃ£o gia bá»‘c thuá»‘c ")
+		Msg2Player("HoÃ n thÃ nh nhiá»‡m vá»¥ giÃºp NgÃ´ lÃ£o gia bá»‘c thuá»‘c ")
+		p1,p2,p3,p4,p5,p6 = RndItemProp(6,10)
+		if(GetSex() == 0)then
+			AddItem(0,5,0,1,random(0,4),GetLucky(), p1,p2,p3,p4,p5,p6)
+			Msg2Player("Nháº­n Ä‘Æ°á»£c má»™t Ä‘Ã´i giÃ y cá» ")
+		else
+			AddItem(0,5,2,1,random(0,4),GetLucky(), p1,p2,p3,p4,p5,p6)
+			Msg2Player("Nháº­n Ä‘Æ°á»£c má»™t Ä‘Ã´i giÃ y thÃªu ")
+		end
+		Msg2Player("Danh vá»ng cá»§a báº¡n tÄƒng thÃªm 6 Ä‘iá»ƒm ")
+	else
+		Talk(1,"","Máº¹ ta muá»‘n Äƒn thá»‹t heo luá»™c tá»i, nhÆ°ng ngÆ°á»i bÃ¡n thá»‹t hÃ¬nh nhÆ° chÆ°a dá»n ra, váº­y pháº£i lÃ m tháº¿ nÃ o má»›i Ä‘Æ°á»£c Ä‘Ã¢y!?")
+	end
 end;
-
--------------------------------------------

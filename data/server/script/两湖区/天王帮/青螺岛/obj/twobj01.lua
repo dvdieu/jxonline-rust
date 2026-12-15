@@ -1,29 +1,18 @@
---description: ÌìÍõ°ï³öÊ¦ÈÎÎñ ÇàÂİµº±¦Ïä
+ï»¿--description: å¤©ç‹å¸®å‡ºå¸ˆä»»åŠ¡ é’èºå²›å®ç®±
 --author: yuanlan	
 --date: 2003/4/28
-
+-- Update: Dan_Deng(2003-08-16)
 
 function main()
-
-UTask_tw = GetTask(3);
-
-if (UTask_tw == 62) then
-	if ( HaveItem("ÌìÍõ°ïÔ¿³×") == 1) then		
-		DelItem("ÌìÍõ°ïÔ¿³×")
-		Say("±¦ÏäÊÇ¿ÕµÄ£¬Ô­À´¡¶ÌìÍõÒÅÊé¡·ÒÑ±»É½¶´ÀïµÄÉ±ÊÖÇÀÏÈÄÃµ½¡£",0)
-		SetTask(3, 64)
+	UTask_tw = GetTask(3)
+	if (UTask_tw == 60*256+20) and (HaveItem(101) == 1) then
+		DelItem(101)
+		Talk(2,"","RÆ°Æ¡ng bÃ¡u trá»‘ng khÃ´ng, 'ThiÃªn VÆ°Æ¡ng Di ThÆ°' Ä‘Ã£ bá»‹ ngÆ°á»i Kim láº¥y Ä‘i ","TrÃªn Ä‘áº¥t cÃ³ má»™t sá»‘ dáº¥u chÃ¢n hÆ°á»›ng vá» SÆ¡n Äá»™ng Thanh La Äáº£o, xem ra bá»n sÃ¡t thá»§ rá»i khá»i chÆ°a bao lÃ¢u. ")
+		SetTask(3, 60*256+40)
+		AddNote("Má»Ÿ rÆ°Æ¡ng bÃ¡u phÃ­a Báº¯c há»“, má»›i biáº¿t ThiÃªn VÆ°Æ¡ng Di ThÆ° Ä‘Ã£ bá»‹ bá»n sÃ¡t thá»§ ngÆ°á»i nÆ°á»›c Kim láº¥y Ä‘i. ")
+	elseif (UTask_tw == 60*256+40) then
+		Talk(1,"","RÆ°Æ¡ng bÃ¡u trá»‘ng khÃ´ng. ")
 	else
-		Say("Ã»ÓĞÔ¿³×£¬´ò²»¿ª±¦Ïä¡£",0)
+		Talk(1,"","KhÃ´ng cÃ³ chÃ¬a khÃ³a, khÃ´ng má»Ÿ Ä‘Æ°á»£c rÆ°Æ¡ng.")
 	end
-else
-	Say("±¦ÏäÊÇ¿ÕµÄ¡£",0)	
-end
-
 end;
-
-  	
-
-
-
-
-

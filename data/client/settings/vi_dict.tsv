@@ -1,0 +1,2062 @@
+skill	id:1	Công kích vật lý
+skill	id:10	Kim Cang Phục Ma
+skill	id:100	Hộ Thể Hàn Băng
+skill	id:101	Trị liệu thuật
+skill	id:102	Phong Quyển Tàn Tuyết
+skill	id:103	Thiên Lý Băng Phong
+skill	id:104	Băng Hồn
+skill	id:105	Vũ Đả Lê Hoa
+skill	id:106	Băng Tung Vụ ảnh 111
+skill	id:107	Nhiếp Tâm Thuật
+skill	id:108	Mục Dã Lưu Tinh
+skill	id:109	Tuyết ảnh
+skill	id:11	Hoành Tảo Lục Hợp
+skill	id:110	Ngũ hành độn
+skill	id:111	Bích Hải Triều Sinh
+skill	id:112	Bích Hải Triều Sinhb
+skill	id:113	Phù Vân Tán Tuyết
+skill	id:114	Băng Cốt Tuyết Tâm
+skill	id:115	Cái Bang Bổng pháp
+skill	id:116	Cái Bang Chưởng Pháp
+skill	id:117	Đầu Thạch Vấn Lộ
+skill	id:118	Cô Mộc Độn Lôi
+skill	id:119	Diên Môn Thác Bát
+skill	id:12	Kim Cang Hộ Thể
+skill	id:120	Bôn Lưu Đáo Hải
+skill	id:121	Diệu Thủ Không Không
+skill	id:122	Kiến Nhân Thần Thủ
+skill	id:123	Khuê Mộc Tinh Chiếu
+skill	id:124	Đả Cẩu bổng
+skill	id:125	Bổng Đả ác Cẩu
+skill	id:126	Kim Ô ánh Tuyết
+skill	id:127	Hoạt Bất Lưu Thủ 11
+skill	id:128	Kháng Long Hữu Hối
+skill	id:129	Hóa Hiểm Vi Di
+skill	id:13	Lập Địa Thành Phật
+skill	id:130	Túy Điệp Cuồng Vũ
+skill	id:131	Thiên Nhẫn  Đao pháp
+skill	id:132	Thiên Nhẫn  Mâu pháp
+skill	id:133	Thiên Nhẫn  phủ pháp (##)
+skill	id:134	Thiên Nhẫn  Chùy pháp
+skill	id:135	Tàn Dương Như Huyết
+skill	id:136	Hỏa Liên Phần Hoa
+skill	id:137	ảo ảnh Phi Hồ
+skill	id:138	Thôi sơn  Điền Hải
+skill	id:139	Hỗn Thủy Mạc Ngư
+skill	id:14	Hàng Long Bất Vũ
+skill	id:140	Phi Hồng Vô Tích
+skill	id:141	Liệt Hỏa Tình Thiên
+skill	id:142	Thâu Thiên Hoán Nhật
+skill	id:143	Lịch Ma Đoạt Hồn
+skill	id:144	Minh Tôn Bản Sinh (##)
+skill	id:145	Đơn Chỉ Liệt Diệm
+skill	id:146	Ngũ hành trận
+skill	id:147	Huyền Minh Hấp Tinh
+skill	id:148	Ma Diệm Thất Sát
+skill	id:149	Thực Cốt Huyết Nhận
+skill	id:15	Bất động Minh Vương
+skill	id:150	Thiên Ma Giải Thể
+skill	id:151	Võ Đang Kiếm pháp
+skill	id:152	Võ Đang Quyền Pháp
+skill	id:153	Nộ Lôi Chỉ
+skill	id:154	Âm Dương Khí (##)
+skill	id:155	Thương Hải Minh Nguyệt
+skill	id:156	Thuần Dương Tâm pháp
+skill	id:157	Tọa Vọng Vô Ngã
+skill	id:158	Kiếm Phi Kinh Thiên
+skill	id:159	Thất Tinh Trận
+skill	id:16	La Hán Trận
+skill	id:160	Thế Vân Tung
+skill	id:161	Lưỡng Nghi Tâm pháp
+skill	id:162	Huyền Nhất Vô Tượng
+skill	id:163	Nhân Kiếm Hợp Nhất (##)
+skill	id:164	Bác Cấp Nhi Phục
+skill	id:165	Vô Ngã Vô Kiếm
+skill	id:166	Thái Cực Thần Công
+skill	id:167	Côn Lôn Đao pháp
+skill	id:168	Côn Lôn Kiếm pháp
+skill	id:169	Hô Phong Pháp
+skill	id:17	Long Trảo Hổ Trảo (##)
+skill	id:170	Đại Lãng Thực Không
+skill	id:171	Thanh Phong phù
+skill	id:172	Thiên Tế Tấn Lôi
+skill	id:173	Thiên Thanh Địa Trọc
+skill	id:174	Ki Bán phù
+skill	id:175	Khi Hàn Ngạo Tuyết
+skill	id:176	Cuồng Phong Sậu Điện
+skill	id:177	Bách Xuyên Nạp Hải
+skill	id:178	Nhất Khí Tam Thanh
+skill	id:179	Cuồng Lôi Chấn Địa
+skill	id:18	Huệ Nhãn chú
+skill	id:180	Độc Tê Tị Tà
+skill	id:181	Khí Tâm phù
+skill	id:182	Ngũ Lôi Chánh Pháp
+skill	id:183	Tuế Nguyệt Vô Tình phù
+skill	id:184	Kim Thiền Thoát Xác
+skill	id:185	Lam Ba
+skill	id:186	Hồng Ba
+skill	id:187	Lục Ba
+skill	id:188	Bạch Ba
+skill	id:189	Vũ Đả Lê Hoa
+skill	id:19	Ma Ha Vô Lượng
+skill	id:190	Mục Dã Lưu Tinh
+skill	id:191	Quan Âm Tán Tuyết
+skill	id:192	Thất Thương Thần Quyền
+skill	id:193	Kiếm Phi Kinh Thiên
+skill	id:194	Thiên La Địa VõngPhi Đao
+skill	id:195	Thiên Cương Địa Sát
+skill	id:196	Ném đá
+skill	id:197	Ném lông
+skill	id:198	Thổi lông
+skill	id:199	Phun nước bọt
+skill	id:2	Công kích vật lý gần
+skill	id:20	Sư Tử Hống
+skill	id:200	Phun nước độc
+skill	id:201	Bắn tên
+skill	id:202	La Hán Trận
+skill	id:203	Vô Hình Độc
+skill	id:204	Thu Phong Diệp
+skill	id:205	Vọng Nguyệt
+skill	id:206	Lưu Thủy
+skill	id:207	Mộng Điệp
+skill	id:208	Phật Tâm Từ Hữu
+skill	id:209	Đả Cẩu bổng
+skill	id:21	Dịch Cân kinh
+skill	id:210	Khinh công
+skill	id:211	Thất Tinh Trận
+skill	id:212	Thanh Tâm Phạn Âm
+skill	id:213	Bất động Minh Vương
+skill	id:214	Huệ Nhãn chú
+skill	id:215	Nhân Kiếm Hợp Nhất
+skill	id:216	Kim Cang Phục Ma
+skill	id:217	Hoành Tảo Lục Hợp
+skill	id:218	Long Trảo Hổ Trảo
+skill	id:219	Hồi Phong Lạc Nhạn
+skill	id:22	Kim Ba
+skill	id:220	Vô Tâm Trảm
+skill	id:221	Dương Quan Tam Điệp
+skill	id:222	Bát Phong Trảm
+skill	id:223	Bàn Cổ Cửu Thức
+skill	id:224	Đoạn Hồn Thích
+skill	id:225	Huyết Chiến Bát Phương
+skill	id:226	Ngũ hành trận
+skill	id:227	Thiên La Địa Võng tiểu Phi Đao
+skill	id:228	Thiên La Địa Võng
+skill	id:229	Công kích Côn bổng
+skill	id:23	Thiên Vương  Thương pháp
+skill	id:230	Công kích Song chùy
+skill	id:231	Công kích tay không
+skill	id:232	Song đaocông kích
+skill	id:233	Tàn Dương Như Huyết npc
+skill	id:234	Độc Sa chưởng npc
+skill	id:235	Truy Tâm Tiễn npc
+skill	id:236	Phong Hoa Tuyết Nguyệt npc
+skill	id:237	Hô Phong Pháp npc
+skill	id:238	Kinh Lôi Trảm npc
+skill	id:239	Nộ Lôi Chỉ npc
+skill	id:24	Thiên Vương  Đao pháp
+skill	id:240	Tích Lịch đơn npc
+skill	id:241	Phiêu Tuyết Xuyên Vân npc
+skill	id:242	Trảm Long quyết npc
+skill	id:243	Tứ Tượng Đồng Quy
+skill	id:244	Ma Ha Vô Lượng npc
+skill	id:245	Huyền Nhất Vô Tượng npc
+skill	id:246	Bất Diệt Bất Tuyệt npc
+skill	id:247	Đơn Chỉ Liệt Diệm npc
+skill	id:248	Thiên la Địa võng  npc
+skill	id:249	Tiểu Lý Phi Đao
+skill	id:25	Thánh Vương Đao pháp (##)
+skill	id:250	Tiểu Lý Phi Đao
+skill	id:251	Pháo Hoa
+skill	id:252	Phật Pháp Vô Biên
+skill	id:253	Ngự Độc Thực Cốt
+skill	id:254	Tam Muội Chân Hỏa
+skill	id:26	Thiên Vương  Chùy Pháp
+skill	id:27	Thiên Vương  Phủ pháp (##)
+skill	id:28	Thánh Vương Phủ pháp (##)
+skill	id:29	Trảm Long quyết
+skill	id:3	Thiếu Lâm Kiếm pháp
+skill	id:30	Hồi Phong Lạc Nhạn
+skill	id:31	Hàng Vân Quyết
+skill	id:32	Vô Tâm Trảm
+skill	id:33	Tĩnh Tâm Quyết
+skill	id:34	Kinh Lôi Trảm
+skill	id:35	Dương Quan Tam Điệp
+skill	id:36	Thiên Vương Chiến ý
+skill	id:37	Bát Phong Trảm
+skill	id:38	Bàn Cổ Cửu Thức (##)
+skill	id:39	Triêm Y Thập Bát Điệt (##)
+skill	id:4	Thiếu Lâm Côn pháp
+skill	id:40	Đoạn Hồn Thích
+skill	id:41	Huyết Chiến Bát Phương
+skill	id:42	Kim Chung Tráo
+skill	id:43	Đường Môn ám khí
+skill	id:44	Đường Môn Đao pháp
+skill	id:45	Tích Lịch đơn
+skill	id:46	Đao Nhận cơ quan (##)
+skill	id:47	Đoạt Hồn Tiêu
+skill	id:48	Tâm Nhãn
+skill	id:49	Địa Diệm cơ quan (##)
+skill	id:5	Thiếu Lâm thương pháp (##)
+skill	id:50	Truy Tâm Tiễn
+skill	id:51	Thanh Mộc (##)
+skill	id:52	Âm Lôi Cơ quan (##)
+skill	id:53	Công kích vật lý
+skill	id:54	Mạn Thiên Hoa Vũ
+skill	id:55	Thối Độc Thuật
+skill	id:56	Hàn Sương Cơ quan (##)
+skill	id:57	Băng Phách Hàn Quang
+skill	id:58	Thiên La Địa Võng
+skill	id:59	Cửu Cung Địa Sát (##)
+skill	id:6	Thiếu Lâm Đao pháp
+skill	id:60	Ngũ Độc Đao pháp
+skill	id:61	Ngũ Độc Bổng pháp (##)
+skill	id:62	Ngũ Độc Chưởng Pháp
+skill	id:63	Độc Sa chưởng
+skill	id:64	Băng Lam Huyền Tinh
+skill	id:65	Huyết Đao Độc Sát
+skill	id:66	Tạp Nan Dược Kinh
+skill	id:67	Cửu Thiên Cuồng Lôi
+skill	id:68	U Minh Khô Lâu
+skill	id:69	Vô Hình Độc
+skill	id:7	Thiếu Lâm Chùy pháp (##)
+skill	id:70	Xích Diệm Thực Thiên
+skill	id:71	Thiên Cương Địa Sát
+skill	id:72	Xuyên Tâm Độc Thích
+skill	id:73	Vạn Độc Thực Tâm
+skill	id:74	Chu Cáp Thanh Minh
+skill	id:75	Ngũ Độc Kỳ Kinh
+skill	id:76	Di Hoa Tiếp Ngọc
+skill	id:77	Nga Mi Kiếm pháp
+skill	id:78	Tiếp Dẫn Kiếm pháp (##)
+skill	id:79	Nga Mi Chưởng pháp
+skill	id:8	Thiếu Lâm Quyền Pháp
+skill	id:80	Phiêu Tuyết Xuyên Vân
+skill	id:81	Thu Phong Diệp
+skill	id:82	Tứ Tượng Đồng Quy
+skill	id:83	Vọng Nguyệt
+skill	id:84	Phong Vũ Phiêu Hương
+skill	id:85	Nhất Diệp Tri Thu
+skill	id:86	Lưu Thủy
+skill	id:87	Băng Tâm Quyết
+skill	id:88	Bất Diệt Bất Tuyệt
+skill	id:89	Mộng Điệp
+skill	id:9	Hỗn Nguyên Nhất Khí công
+skill	id:90	Mê Tung ảo ảnh
+skill	id:91	Phật Quang Phổ Chiếu
+skill	id:92	Phật Tâm Từ Hữu
+skill	id:93	Từ Hàng Phổ D
+skill	id:94	Từ Hàng Phổ Độ11
+skill	id:95	Thúy Yên Đao pháp
+skill	id:96	Thúy Yên Kiếm pháp (##)
+skill	id:97	Thúy Yên Song đao
+skill	id:98	Bích Yên kiếm pháp (##)
+skill	id:99	Phong Hoa Tuyết Nguyệt
+skill	一叶知秋	Nhất Diệp Tri Thu
+skill	一气三清符	Nhất Khí Tam Thanh
+skill	七伤神拳伤害	Thất Thương Thần Quyền
+skill	七星阵	Thất Tinh Trận
+skill	七星阵子弹	Thất Tinh Trận
+skill	七杀神拳	Ma Diệm Thất Sát
+skill	万蛊蚀心	Vạn Độc Thực Tâm
+skill	不动明王咒	Bất động Minh Vương
+skill	不动明王咒子弹	Bất động Minh Vương
+skill	不灭不绝	Bất Diệt Bất Tuyệt
+skill	不灭不绝npc	Bất Diệt Bất Tuyệt npc
+skill	丐帮拳法	Cái Bang Chưởng Pháp
+skill	丐帮棒法	Cái Bang Bổng pháp
+skill	两仪心法	Lưỡng Nghi Tâm pháp
+skill	九宫地煞	Cửu Cung Địa Sát (##)
+skill	五毒刀法	Ngũ Độc Đao pháp
+skill	五毒奇经	Ngũ Độc Kỳ Kinh
+skill	五毒掌法	Ngũ Độc Chưởng Pháp
+skill	五毒棒法	Ngũ Độc Bổng pháp (##)
+skill	五行遁	Ngũ hành độn
+skill	五行阵	Ngũ hành trận
+skill	五行阵子弹	Ngũ hành trận
+skill	五雷正法	Ngũ Lôi Chánh Pháp
+skill	亢龙有悔	Kháng Long Hữu Hối
+skill	人剑合一	Nhân Kiếm Hợp Nhất (##)
+skill	人剑合一子弹	Nhân Kiếm Hợp Nhất
+skill	佛光普照	Phật Quang Phổ Chiếu
+skill	佛心慈佑	Phật Tâm Từ Hữu
+skill	佛心慈佑子弹	Phật Tâm Từ Hữu
+skill	佛法无边	Phật Pháp Vô Biên
+skill	偷天换日	Thâu Thiên Hoán Nhật
+skill	冰心诀	Băng Tâm Quyết
+skill	冰蓝玄晶	Băng Lam Huyền Tinh
+skill	冰踪雾影	Băng Tung Vụ ảnh 111
+skill	冰骨雪心	Băng Cốt Tuyết Tâm
+skill	冰魂	Băng Hồn
+skill	冰魄寒光	Băng Phách Hàn Quang
+skill	刀刃机关	Đao Nhận cơ quan (##)
+skill	剑飞惊天	Kiếm Phi Kinh Thiên
+skill	剑飞惊天伤害	Kiếm Phi Kinh Thiên
+skill	剥及而复	Bác Cấp Nhi Phục
+skill	化险为夷	Hóa Hiểm Vi Di
+skill	千里冰封	Thiên Lý Băng Phong
+skill	厉魔夺魂	Lịch Ma Đoạt Hồn
+skill	双刀攻击	Song đaocông kích
+skill	双锤攻击	Công kích Song chùy
+skill	吐口水	Phun nước bọt
+skill	吐毒水	Phun nước độc
+skill	呼风法	Hô Phong Pháp
+skill	呼风法npc	Hô Phong Pháp npc
+skill	唐门刀法	Đường Môn Đao pháp
+skill	唐门暗器	Đường Môn ám khí
+skill	喷毛	Thổi lông
+skill	四象同归	Tứ Tượng Đồng Quy
+skill	四象同归子	Tứ Tượng Đồng Quy
+skill	回风落雁	Hồi Phong Lạc Nhạn
+skill	回风落雁伤害	Hồi Phong Lạc Nhạn
+skill	圣王刀法取消	Thánh Vương Đao pháp (##)
+skill	圣王斧法取消	Thánh Vương Phủ pháp (##)
+skill	地焰机关	Địa Diệm cơ quan (##)
+skill	坐忘无我	Tọa Vọng Vô Ngã
+skill	大浪蚀空	Đại Lãng Thực Không
+skill	天下无狗	Bổng Đả ác Cẩu
+skill	天忍刀法	Thiên Nhẫn  Đao pháp
+skill	天忍斧法取消	Thiên Nhẫn  phủ pháp (##)
+skill	天忍矛法	Thiên Nhẫn  Mâu pháp
+skill	天忍锤法	Thiên Nhẫn  Chùy pháp
+skill	天清地浊	Thiên Thanh Địa Trọc
+skill	天王刀法	Thiên Vương  Đao pháp
+skill	天王战意	Thiên Vương Chiến ý
+skill	天王斧法取消	Thiên Vương  Phủ pháp (##)
+skill	天王枪法	Thiên Vương  Thương pháp
+skill	天王锤法	Thiên Vương  Chùy Pháp
+skill	天罗地网	Thiên La Địa Võng
+skill	天罗地网npc	Thiên la Địa võng  npc
+skill	天罗地网小飞刀	Thiên La Địa Võng tiểu Phi Đao
+skill	天罗地网炸开	Thiên La Địa Võng
+skill	天罗地网飞刀	Thiên La Địa VõngPhi Đao
+skill	天罡地煞手	Thiên Cương Địa Sát
+skill	天罡地煞手伤害	Thiên Cương Địa Sát
+skill	天魔解体	Thiên Ma Giải Thể
+skill	太极神功	Thái Cực Thần Công
+skill	夺魂镖	Đoạt Hồn Tiêu
+skill	奎木星照	Khuê Mộc Tinh Chiếu
+skill	奔流到海	Bôn Lưu Đáo Hải
+skill	妙手空空	Diệu Thủ Không Không
+skill	孤木遁雷	Cô Mộc Độn Lôi
+skill	寒霜机关	Hàn Sương Cơ quan (##)
+skill	射箭	Bắn tên
+skill	小李飞刀	Tiểu Lý Phi Đao
+skill	小李飞刀子	Tiểu Lý Phi Đao
+skill	少林刀法	Thiếu Lâm Đao pháp
+skill	少林剑法	Thiếu Lâm Kiếm pháp
+skill	少林拳法	Thiếu Lâm Quyền Pháp
+skill	少林枪法	Thiếu Lâm thương pháp (##)
+skill	少林棍法	Thiếu Lâm Côn pháp
+skill	少林锤法	Thiếu Lâm Chùy pháp (##)
+skill	岁月无情符	Tuế Nguyệt Vô Tình phù
+skill	峨嵋剑法	Nga Mi Kiếm pháp
+skill	峨嵋掌法	Nga Mi Chưởng pháp
+skill	幻影飞狐	ảo ảnh Phi Hồ
+skill	幽冥骷髅	U Minh Khô Lâu
+skill	弃心符	Khí Tâm phù
+skill	弹指烈焰	Đơn Chỉ Liệt Diệm
+skill	弹指烈焰npc	Đơn Chỉ Liệt Diệm npc
+skill	心眼	Tâm Nhãn
+skill	怒雷指	Nộ Lôi Chỉ
+skill	怒雷指npc	Nộ Lôi Chỉ npc
+skill	惊雷斩	Kinh Lôi Trảm
+skill	惊雷斩npc	Kinh Lôi Trảm npc
+skill	慈航普渡	Từ Hàng Phổ Độ11
+skill	慧眼咒	Huệ Nhãn chú
+skill	慧眼咒子弹	Huệ Nhãn chú
+skill	打狗阵	Đả Cẩu bổng
+skill	打狗阵子弹	Đả Cẩu bổng
+skill	扔石头	Ném đá
+skill	投石问路	Đầu Thạch Vấn Lộ
+skill	护体寒冰	Hộ Thể Hàn Băng
+skill	接引剑法取消	Tiếp Dẫn Kiếm pháp (##)
+skill	推山填海	Thôi sơn  Điền Hải
+skill	摄心术	Nhiếp Tâm Thuật
+skill	摩诃无量	Ma Ha Vô Lượng
+skill	摩诃无量npc	Ma Ha Vô Lượng npc
+skill	斩龙决	Trảm Long quyết
+skill	斩龙诀npc	Trảm Long quyết npc
+skill	断魂刺	Đoạn Hồn Thích
+skill	断魂刺伤害	Đoạn Hồn Thích
+skill	无形蛊	Vô Hình Độc
+skill	无形蛊子弹	Vô Hình Độc
+skill	无心斩	Vô Tâm Trảm
+skill	无心斩伤害	Vô Tâm Trảm
+skill	无我无剑	Vô Ngã Vô Kiếm
+skill	昆仑刀法	Côn Lôn Đao pháp
+skill	昆仑剑法	Côn Lôn Kiếm pháp
+skill	明尊本生	Minh Tôn Bản Sinh (##)
+skill	易筋经	Dịch Cân kinh
+skill	暗雷机关	Âm Lôi Cơ quan (##)
+skill	望月	Vọng Nguyệt
+skill	望月子弹	Vọng Nguyệt
+skill	朱蛤青冥	Chu Cáp Thanh Minh
+skill	杂难药经	Tạp Nan Dược Kinh
+skill	梦蝶	Mộng Điệp
+skill	梦蝶子弹	Mộng Điệp
+skill	梯云纵	Thế Vân Tung
+skill	棍棒攻击	Công kích Côn bổng
+skill	横扫六合	Hoành Tảo Lục Hợp
+skill	横扫六合伤害	Hoành Tảo Lục Hợp
+skill	欺寒傲雪	Khi Hàn Ngạo Tuyết
+skill	武当剑法	Võ Đang Kiếm pháp
+skill	武当拳法	Võ Đang Quyền Pháp
+skill	残阳如血	Tàn Dương Như Huyết
+skill	残阳如血npc	Tàn Dương Như Huyết npc
+skill	毒砂掌	Độc Sa chưởng
+skill	毒砂掌npc	Độc Sa chưởng npc
+skill	沧海明月	Thương Hải Minh Nguyệt
+skill	治疗术	Trị liệu thuật
+skill	沾衣十八跌	Triêm Y Thập Bát Điệt (##)
+skill	沿门托钵	Diên Môn Thác Bát
+skill	泼风斩	Bát Phong Trảm
+skill	泼风斩伤害	Bát Phong Trảm
+skill	流水	Lưu Thủy
+skill	流水子弹	Lưu Thủy
+skill	浑水摸鱼	Hỗn Thủy Mạc Ngư
+skill	浮云散雪	Phù Vân Tán Tuyết
+skill	淬毒术	Thối Độc Thuật
+skill	混元一气功	Hỗn Nguyên Nhất Khí công
+skill	清心梵音	Lập Địa Thành Phật
+skill	清心梵音子弹	Thanh Tâm Phạn Âm
+skill	清风符	Thanh Phong phù
+skill	滑不留手	Hoạt Bất Lưu Thủ 11
+skill	漫天花雨	Mạn Thiên Hoa Vũ
+skill	火莲焚华	Hỏa Liên Phần Hoa
+skill	烈火情天	Liệt Hỏa Tình Thiên
+skill	烟花	Pháo Hoa
+skill	牧野流星	Mục Dã Lưu Tinh
+skill	牧野流星伤害	Mục Dã Lưu Tinh
+skill	狂雷震地	Cuồng Lôi Chấn Địa
+skill	狂风骤电	Cuồng Phong Sậu Điện
+skill	独犀辟邪	Độc Tê Tị Tà
+skill	狮子吼	Sư Tử Hống
+skill	玄一无象	Huyền Nhất Vô Tượng
+skill	玄一无象npc	Huyền Nhất Vô Tượng npc
+skill	玄冥吸星	Huyền Minh Hấp Tinh
+skill	甩毛	Ném lông
+skill	白波	Bạch Ba
+skill	百川汇海	Bách Xuyên Nạp Hải
+skill	盘古九式	Bàn Cổ Cửu Thức (##)
+skill	盘古九式伤害	Bàn Cổ Cửu Thức
+skill	短兵物理攻击	Công kích vật lý
+skill	碧海潮生	Bích Hải Triều Sinh
+skill	碧海潮生b	Bích Hải Triều Sinhb
+skill	碧烟刀法	Thúy Yên Song đao
+skill	碧烟剑法取消	Bích Yên kiếm pháp (##)
+skill	秋风叶	Thu Phong Diệp
+skill	秋风叶子弹	Thu Phong Diệp
+skill	移花接玉	Di Hoa Tiếp Ngọc
+skill	空手攻击	Công kích tay không
+skill	穿心毒刺	Xuyên Tâm Độc Thích
+skill	红波	Hồng Ba
+skill	纯阳心法	Thuần Dương Tâm pháp
+skill	绿波	Lục Ba
+skill	罗汉阵	La Hán Trận
+skill	罗汉阵子弹	La Hán Trận
+skill	羁绊符	Ki Bán phù
+skill	翠烟刀法	Thúy Yên Đao pháp
+skill	翠烟剑法	Thúy Yên Kiếm pháp (##)
+skill	蓝波	Lam Ba
+skill	蚀骨血刃	Thực Cốt Huyết Nhận
+skill	血役炙炎	Tam Muội Chân Hỏa
+skill	血战八方	Huyết Chiến Bát Phương
+skill	血战八方伤害	Huyết Chiến Bát Phương
+skill	血手毒杀	Huyết Đao Độc Sát
+skill	行云决	Hàng Vân Quyết
+skill	行龙不雨	Hàng Long Bất Vũ
+skill	见人伸手	Kiến Nhân Thần Thủ
+skill	观音散雪伤害	Quan Âm Tán Tuyết
+skill	赤炎蚀天	Xích Diệm Thực Thiên
+skill	轻功	Khinh công
+skill	迅雷咒	Thiên Tế Tấn Lôi
+skill	远程物理攻击	Công kích vật lý gần
+skill	迷踪幻影	Mê Tung ảo ảnh
+skill	追心箭	Truy Tâm Tiễn
+skill	追心箭npc	Truy Tâm Tiễn npc
+skill	醉蝶狂舞	Túy Điệp Cuồng Vũ
+skill	金乌映雪	Kim Ô ánh Tuyết
+skill	金刚伏魔	Kim Cang Phục Ma
+skill	金刚伏魔伤害	Kim Cang Phục Ma
+skill	金刚护体	Kim Cang Hộ Thể
+skill	金波	Kim Ba
+skill	金蝉脱壳	Kim Thiền Thoát Xác
+skill	金钟罩	Kim Chung Tráo
+skill	长兵物理攻击	Công kích vật lý
+skill	阳关三叠	Dương Quan Tam Điệp
+skill	阳关三叠伤害	Dương Quan Tam Điệp
+skill	阴阳气	Âm Dương Khí (##)
+skill	雨打梨花	Vũ Đả Lê Hoa
+skill	雨打梨花伤害	Vũ Đả Lê Hoa
+skill	雪影	Tuyết ảnh
+skill	雷动九天	Cửu Thiên Cuồng Lôi
+skill	霹雳弹	Tích Lịch đơn
+skill	霹雳弹npc	Tích Lịch đơn npc
+skill	青木功	Thanh Mộc (##)
+skill	静心决	Tĩnh Tâm Quyết
+skill	风卷残雪	Phong Quyển Tàn Tuyết
+skill	风花雪月	Phong Hoa Tuyết Nguyệt
+skill	风花雪月npc	Phong Hoa Tuyết Nguyệt npc
+skill	风雨飘香	Phong Vũ Phiêu Hương
+skill	飘雪穿云	Phiêu Tuyết Xuyên Vân
+skill	飘雪穿云npc	Phiêu Tuyết Xuyên Vân npc
+skill	飞鸿无迹	Phi Hồng Vô Tích
+skill	驭毒蚀骨	Ngự Độc Thực Cốt
+skill	龙爪虎抓	Long Trảo Hổ Trảo (##)
+skill	龙爪虎抓伤害	Long Trảo Hổ Trảo
+npc	丐帮帮主	Cái Bang bang chủ
+npc	丐帮弟子	Đệ tử Cái Bang
+npc	丐帮赵舵主	Cái Bang Triệu Đà chủ
+npc	东北山贼1	Đông Bắc sơn  tặc 1
+npc	东北山贼2	Đông Bắc sơn  tặc 2
+npc	东北山贼首领	Đông Bắc sơn  tặc đầu lĩnh
+npc	东北虎	Đông Bắc hổ
+npc	中原山贼1	Trung Nguyên sơn  tặc 1
+npc	中原山贼2	Trung Nguyên sơn  tặc 2
+npc	中原山贼首领	Trung Nguyên sơn  tặc đầu lĩnh
+npc	中年女子1	Nữ trung niên 1
+npc	中年女子2	Nữ trung niên 2
+npc	中年女子3	Nữ trung niên 3
+npc	中年女子4	Nữ trung niên 4
+npc	中年女子5	Nữ trung niên 5
+npc	中年女子6	Nữ trung niên 6
+npc	中年男子1	Nam trung niên 1
+npc	中年男子10	Nam trung niên 10
+npc	中年男子11	Nam trung niên 11
+npc	中年男子12	Nam trung niên 12
+npc	中年男子13	Nam trung niên 13
+npc	中年男子14	Nam trung niên 14
+npc	中年男子15	Nam trung niên 15
+npc	中年男子16	Nam trung niên 16
+npc	中年男子2	Nam trung niên 2
+npc	中年男子3	Nam trung niên 3
+npc	中年男子4	Nam trung niên 4
+npc	中年男子5	Nam trung niên 5
+npc	中年男子6	Nam trung niên 6
+npc	中年男子7	Nam trung niên 7
+npc	中年男子8	Nam trung niên 8
+npc	中年男子9	Nam trung niên 9
+npc	乌鸦	Quạ
+npc	乞丐	Ăn mày
+npc	书生1	Thư sinh 1
+npc	书生3	Thư sinh 3
+npc	书画摊一	Bán tranh 1
+npc	书画摊三	Bán tranh 3
+npc	书画摊二	Bán tranh 2
+npc	五毒教主	Ngũ Độc giáo chủ
+npc	五毒教弟子	Đệ tử Ngũ Độc
+npc	五袋弟子	Đệ tử 5 túi
+npc	亚洲象	Voi Châu á
+npc	传功长老	Truyền công trưởng lão
+npc	估价先生	Cổ giá tiên sinh
+npc	兔子	Thỏ
+npc	公鸡	Gà trống
+npc	刺猬	Nhím
+npc	前使	Tiền Sứ
+npc	包子摊一	Bán bánh bao 1
+npc	包子摊三	Bán bánh bao 3
+npc	包子摊二	Bán bánh bao 2
+npc	华北山贼1	Hoa Bắc sơn  tặc 1
+npc	华北山贼2	Hoa Bắc sơn  tặc 2
+npc	华北山贼首领	Hoa Bắc sơn  tặc đầu lĩnh
+npc	华南山贼1	Hoa Nam sơn  tặc 1
+npc	华南山贼2	Hoa Nam sơn  tặc 2
+npc	华南虎	Hoa Nam hổ
+npc	卖冰糖葫芦	Kẹo hồ lô
+npc	卖花女	Cô bán hoa
+npc	南宋刀兵1	Tống đao binh 1
+npc	南宋副将1	Tống Phó tướng 1
+npc	南宋副将2	Tống Phó tướng 2
+npc	南宋官员1	Tống Quan viên 1
+npc	南宋官员2	Tống Quan viên 2
+npc	南宋差役1	Tống Sai dịch 1
+npc	南宋弓兵2	Tống Cung binh 2
+npc	南宋枪兵2	Tống thương quân 2
+npc	南宋武将1	Tống Võ tướng 1
+npc	南部山贼首领	Nam bộ sơn  tặc đầu lĩnh
+npc	右使	Hữu Sứ
+npc	右护法	Hữu Hộ pháp
+npc	吸血蝙蝠	Dơi hút máu
+npc	员外乙	Viên ngoại ất
+npc	员外甲	Viên ngoại Giáp
+npc	唐一尘	Đường Nhất Trần
+npc	唐不染	Đường Bất Nhiễm
+npc	唐元	Đường Nguyên
+npc	唐元舅舅	Cậu của Đường Nguyên
+npc	唐门弟子	Đệ Đường Môn
+npc	唐门掌门	Đường Môn Chưởng môn
+npc	喜鹊	ác là
+npc	地护法	Địa Hộ pháp
+npc	墨蛛香主	Mặc Thù Hương Chủ
+npc	大头菜摊一	Bắp cải 1
+npc	大头菜摊三	Bắp cải 3
+npc	大头菜摊二	Bắp cải 2
+npc	天忍教主	Thiên Nhẫn giáo chủ
+npc	天忍教弟子1	Đệ tử Thiên Nhẫn  1
+npc	天忍教弟子2	Đệ tử Thiên Nhẫn  2
+npc	天护法	Thiên Hộ pháp
+npc	天王帮主	Thiên Vương  bang chủ
+npc	天王帮弟子1	Đệ tử Thiên Vương  1
+npc	天王帮弟子2	Đệ tử Thiên Vương  2
+npc	天王帮弟子3	Đệ tử Thiên Vương  3
+npc	太监乙	Thái giám ất
+npc	太监甲	Thái giám Giáp
+npc	太监甲一	Thái giám Giáp 1
+npc	女刺客	Nữ Thích Khách
+npc	妓女丙	Kỹ nữ Bính
+npc	妓女乙	Kỹ nữ ất
+npc	妓女甲	Kỹ nữ Giáp
+npc	妓院老鸨	Tú bà
+npc	宁心师太	Ninh Tâm sư thái
+npc	宠物老板	Chủ tiệm vật nuôi
+npc	宠物老板娘一	Bà chủ vật nuôi 1
+npc	宠物老板娘三	Bà chủ vật nuôi 3
+npc	宠物老板娘二	Bà chủ vật nuôi 2
+npc	宠物老板娘四	Bà chủ vật nuôi 4
+npc	客栈小二甲	Khách cơ tiểu nhị Giáp
+npc	客栈老板	Chủ khách cơ
+npc	宫女乙	Cung nữ ất
+npc	小女孩1	Bé gái 1
+npc	小女孩3	Bé gái 3
+npc	小女孩4	Bé gái 4
+npc	小杂货摊一	Tạp hóa nhỏ 1
+npc	小杂货摊三	Tạp hóa nhỏ 3
+npc	小杂货摊二	Tạp hóa nhỏ 2
+npc	小杂货摊五	Tạp hóa nhỏ 5
+npc	小杂货摊六	Tạp hóa nhỏ 6
+npc	小杂货摊四	Tạp hóa nhỏ 4
+npc	小男孩1	Bé trai 1
+npc	小男孩2	Bé trai 2
+npc	少林弟子	Đệ tử Thiếu lâm
+npc	少林方丈	Thiếu Lâm Phương trượng
+npc	少林空寂	Thiếu Lâm Không Tịch
+npc	少林空灭	Thiếu Lâm Không Diệt
+npc	尼姑清和	Ni Cô Thanh Hòa
+npc	山贼01	sơn  tặc 01
+npc	山贼02	sơn  tặc 02
+npc	山贼03	sơn  tặc 03
+npc	山贼04	sơn  tặc 04
+npc	山贼05	sơn  tặc 05
+npc	山贼06	sơn  tặc 06
+npc	山贼07	sơn  tặc 07
+npc	山贼首领1	sơn  tặc đầu lĩnh1
+npc	山贼首领2	sơn  tặc đầu lĩnh2
+npc	峨嵋尼姑妙如	Nga Mi Ni Cô Diệu Như
+npc	峨嵋尼姑妙隐	Nga Mi Ni Cô Diệu ẩn
+npc	峨嵋掌门	Nga Mi Chưởng môn
+npc	左使	Tả Sứ
+npc	左护法	Tả Hộ pháp
+npc	幽兰仙子	U Lan Tiên Tử
+npc	张琳心	Trương Lâm Tâm
+npc	当铺伙计	Thư ký
+npc	当铺老板	Chủ tiệm cầm đồ
+npc	怪人	Quái nhân
+npc	戒律院首座	Giới Luật Viện đầu tọa
+npc	战场宋刀兵	Tống đao binh
+npc	战场宋弓兵	Tống cung binh
+npc	战场宋枪兵	Tống thương quân
+npc	战场金刀兵	Kim đao binh
+npc	战场金弓兵	Kim cung binh
+npc	战场金枪兵	Kim thương quân
+npc	战场障碍	chướng ngại chiến trường
+npc	战斗和尚	Hòa thượng chiến đấu
+npc	战斗尼姑	Ni cô chiến đấu
+npc	执法长老	Chấp pháp trưởng lão
+npc	扬子鳄	Cá sấu
+npc	折梅仙子	Chiết Mai Tiên Tử
+npc	拂云仙子	Phất Vân Tiên Tử
+npc	拜月仙子	Bái Nguyệt Tiên Tử
+npc	掌棒长老	Chưởng Bổng trưởng lão
+npc	掌砵长老	Chưởng Bát trưởng lão
+npc	日、月坛坛主	Nhật, Nguyệt Đàn chủ
+npc	昆仑护法叹息老人	Côn Lôn Hộ pháp Thán Tức Lão Nhân
+npc	昆仑护法朱缺	Côn Lôn Hộ pháp Chu Khuyết
+npc	昆仑护法玉衡子	Côn Lôn Hộ pháp Ngọc Hoành Tử
+npc	昆仑护法童夕颜	Côn Lôn Hộ pháp Đồng Tịch Nhan
+npc	昆仑护法青莲子	Côn Lôn Hộ pháp Thanh Liên Tử
+npc	昆仑掌门	Côn Lôn Chưởng môn
+npc	星坛坛主	Tinh Đàn chủ
+npc	映雪仙子	ánh Tuyết Tiên Tử
+npc	木人	Mộc nhân
+npc	杂货老板丙	Chủ tạp hóa Bính
+npc	杂货老板乙	Chủ tạp hóa ất
+npc	梅花鹿	Hươu đốm
+npc	梨花使者	Lê Hoa Sứ Giả
+npc	棕熊	Gấu nâu
+npc	横波仙子	Hoành Ba Tiên Tử
+npc	武当侍童明月	Võ Đang Thị Đồng Minh Nguyệt
+npc	武当侍童清风	Võ Đang Thị Đồng Thanh Phong
+npc	武当弟子	Đệ tử Võ Đang
+npc	武当护法单思南	Võ Đang Hộ pháp Đơn Tư Nam
+npc	武当护法叶继美	Võ Đang Hộ pháp Diệp Tiếp Mỹ
+npc	武当护法周云泉	Võ Đang Hộ pháp Chu Vân Tuyền
+npc	武当护法姚石门	Võ Đang Hộ pháp Đào Thạch Môn
+npc	武当护法徐岱岳	Võ Đang Hộ pháp Từ Đại Nhạc
+npc	武当护法李天目	Võ Đang Hộ pháp Lý Thiên Mục
+npc	武当掌门	Võ Đang Chưởng môn
+npc	武当派润娘	Võ Đang_ Nhuận Nương
+npc	母猪	Heo mẹ
+npc	母鸡	Gà mái
+npc	毒仙子	Độc Tiên Tử
+npc	毛驴	Lừa
+npc	水仙使者	Thủy Tiên Sứ Giả
+npc	水牛	Trâu
+npc	江南山贼1	Giang Nam sơn  tặc 1
+npc	江南山贼2	Giang Nam sơn  tặc 2
+npc	江南山贼首领	Giang Nam sơn  tặc đầu lĩnh
+npc	江湖人物1	Lãng nhân 1
+npc	江湖人物3	Lãng nhân 3
+npc	江湖人物4	Lãng nhân 4
+npc	江湖人物6	Lãng nhân 6
+npc	浣熊	Hoán hùng
+npc	海棠使者	Hải ĐườngSứ Giả
+npc	湖岛醉仙	Hồ đảo Túy Tiên
+npc	溶洞蝙蝠	Dơi Dong
+npc	火堂堂主	HỏacĐường Đường chủ
+npc	火狼	Sói đỏ
+npc	火蜥蜴	Thằn lằn đỏ
+npc	灰叶猴	Khôi Diệp hầu
+npc	灰狼	Sói xám
+npc	灵猫	Linh Miêu
+npc	焦髯叟	Tiêu Nhiêm Tẩu
+npc	狐狸	Hồ ly
+npc	独孤剑	Độc Cô Kiếm
+npc	独孤雯	Độc Cô Văn
+npc	猎户	Thợ săn
+npc	猞猁	Xá Lị
+npc	猪仔	Heo con
+npc	猪肉摊一	Bán thịt heo 1
+npc	猪肉摊三	Bán thịt heo 3
+npc	猪肉摊二	Bán thịt heo 2
+npc	猪肉摊四	Bán thịt heo 4
+npc	瓷器摊一	Gốm sứ 1
+npc	瓷器摊三	Gốm sứ 3
+npc	瓷器摊二	Gốm sứ 2
+npc	瓷器摊五	Gốm sứ 5
+npc	瓷器摊六	Gốm sứ 6
+npc	瓷器摊四	Gốm sứ 4
+npc	白猪	Heo trắng
+npc	白虎	Bạch Hổ
+npc	白袍叟	Bạch Bào Tẩu
+npc	白马	Bạch Mã
+npc	眼镜蟒蛇	Nhãn Kính Mãng xà
+npc	秃鹫	Kền Kền
+npc	移光仙子	Di Quang Tiên Tử
+npc	算命先生一	Thầy bói 1
+npc	算命先生三	Thầy bói 3
+npc	算命先生二	Thầy bói 2
+npc	算命先生四	Thầy bói 4
+npc	红狐	Hồng Hồ
+npc	红霸王蝙蝠	Dơi chúa đỏ
+npc	红马	Hồng Mã
+npc	练功木人	Mộc nhân
+npc	练功木桩	Cọc gỗ
+npc	练功沙袋	Bao cát
+npc	绝春叟	Tuyệt Xuân Tẩu
+npc	绿色蟒蛇	Rắn xanh
+npc	罗汉堂首座	La Hán đường đầu tọa
+npc	翠烟掌门	Thúy Yên Chưởng môn
+npc	翠烟门弟子	Đệ tử Thúy Yên môn
+npc	翠烟门春香婆婆	Thúy Yên môn Xuân Hương bà bà
+npc	翠烟门禁地老者	Thúy Yên môn Cấm địa lão nhân
+npc	老太太乙	Bà già ất
+npc	老太太甲	Bà già Giáp
+npc	老头乙	Ông già ất
+npc	老头甲	Ông già Giáp
+npc	老年女子1	Bà già 1
+npc	老年女子2	Bà già 2
+npc	老年男子1	Ông già 1
+npc	老年男子2	Ông già 2
+npc	老年男子3	Ông già 3
+npc	老年男子4	Ông già 4
+npc	老年男子5	Ông già 5
+npc	老鼠	Chuột
+npc	耿子奇	Cảnh Tử Kỳ
+npc	腊驴肉摊一	Thịt lừa 1
+npc	腊驴肉摊三	Thịt lừa 3
+npc	腊驴肉摊二	Thịt lừa 2
+npc	般若堂首座	Bàn Nhược đường đầu tọa
+npc	船夫丙	Thuyền phu Bính
+npc	船夫丙一	Thuyền phu Bính 1
+npc	船夫乙	Thuyền phu ất
+npc	船夫乙一	Thuyền phu ất 1
+npc	船夫甲	Thuyền phu Giáp
+npc	船夫甲一	Thuyền phu Giáp 1
+npc	花农一	Nông phẩm 1
+npc	花农三	Nông phẩm 3
+npc	花农二	Nông phẩm 2
+npc	花灯摊一	Đèn lồng 1
+npc	花灯摊三	Đèn lồng 3
+npc	花灯摊二	Đèn lồng 2
+npc	苍鹰	Thương ưng
+npc	茶博士	Trà bác sĩ
+npc	茶摊一	Trà 1
+npc	茶摊三	Trà 3
+npc	茶摊二	Trà 2
+npc	茶馆老板	Chủ tiệm trà
+npc	药店老板	Ông chủ dược điếm
+npc	药店老板一	Chủ dược điếm 1
+npc	药摊一	Dược 1
+npc	药摊三	Dược 3
+npc	药摊二	Dược 2
+npc	萤火虫	Đom đóm
+npc	蔬菜摊一	rau cải 1
+npc	蔬菜摊三	rau cải 3
+npc	蔬菜摊二	rau cải 2
+npc	蔷薇使者	Tường Vi Sứ Giả
+npc	藏域猴	Tàng Vực hầu
+npc	藏经阁首座	Tàng Kinh các đầu tọa
+npc	蛤蟆	Cóc
+npc	蜀锦绣摊一	Vải lụa 1
+npc	蜀锦绣摊三	Vải lụa 3
+npc	蜀锦绣摊二	Vải lụa 2
+npc	蜈蚣	Rết
+npc	蜘蛛	Nhện
+npc	蜻蜓1	Chuồn chuồn 1
+npc	蜻蜓2	Chuồn chuồn 2
+npc	蜻蜓3	Chuồn chuồn 3
+npc	蝎子	Bò cạp
+npc	蝴蝶1	Bướm 1
+npc	蝴蝶2	Bướm 2
+npc	蝴蝶3	Bướm 3
+npc	西北山贼1	Tây Bắc sơn  tặc 1
+npc	西北山贼2	Tây Bắc sơn  tặc 2
+npc	西北山贼首领	Tây Bắc sơn  tặc đầu lĩnh
+npc	西南山贼1	Tây Nam sơn  tặc 1
+npc	西南山贼2	Tây Nam sơn  tặc 2
+npc	西南山贼首领	Tây Nam sơn  tặc đầu lĩnh
+npc	西瓜摊一	Dưa hấu 1
+npc	西瓜摊三	Dưa hấu 3
+npc	西瓜摊二	Dưa hấu 2
+npc	证道院首座	Chứng Đạo viện đầu tọa
+npc	说书先生	Người kể chuyện
+npc	豆汁摊一	Sữa đậu 1
+npc	豆汁摊三	Sữa đậu 3
+npc	豆汁摊二	Sữa đậu 2
+npc	豺	Sài
+npc	赌场打手乙	Bảo kê ất
+npc	赌场打手甲	Bảo kê Giáp
+npc	赌场老板	Chủ sòng bạc
+npc	赤练蟒蛇	Xích Luyện mãng xà
+npc	赤蝎香主	Xích Yết  Hương Chủ
+npc	车夫丁	Xa phu Đinh
+npc	车夫丙	Xa phu Bính
+npc	车夫乙一	Xa phu ất 1
+npc	车夫乙三	Xa phu ất 3
+npc	车夫乙二	Xa phu ất 2
+npc	车夫乙四	Xa phu ất 4
+npc	达摩院首座	Đạt Ma viện đầu tọa
+npc	追魂叟	Truy Hồn Tẩu
+npc	酒保甲	Tửu bảo Giáp
+npc	酒店老板乙	Chủ tửu điếm ất
+npc	酒店老板甲	Chủ tửu điếm Giáp
+npc	采药少女	Cô gái hái thuốc
+npc	野牛	Trâu rừng
+npc	野猪	Heo rừng
+npc	金丝猴	Kim Tơ Hầu
+npc	金国刀兵1	Kim đao binh 1
+npc	金国副将1	Kim Phó tướng 1
+npc	金国副将2	Kim Phó tướng 2
+npc	金国官员1	Kim Quan viên 1
+npc	金国官员2	Kim Quan viên 2
+npc	金国弓兵2	Kim Cung binh 2
+npc	金国捕快2	Kim Bộ khoái 2
+npc	金国枪兵2	Kim thương quân 2
+npc	金猫	Kim Miêu
+npc	金环蟒蛇	Kim Hoàn Mãng Xà
+npc	金钱豹	Kim Tiền báo
+npc	金雕	Kim Điêu
+npc	钓鱼翁	Ngư ông
+npc	钱庄老板一	Chủ tiền trang 1
+npc	钱庄老板三	Chủ tiền trang 3
+npc	钱庄老板二	Chủ tiền trang 2
+npc	钱庄老板四	Chủ tiền trang 4
+npc	铁匠学徒乙一	Học trò thợ rèn ất 1
+npc	铁匠学徒乙三	Học trò thợ rèn ất 3
+npc	铁匠学徒乙二	Học trò thợ rèn ất 2
+npc	铁匠学徒乙四	Học trò thợ rèn ất 4
+npc	铁匠老板一	Thợ rèn 1
+npc	铁匠老板三	Thợ rèn 3
+npc	铁匠老板二	Thợ rèn 2
+npc	铁匠老板四	Thợ rèn 4
+npc	铜人	Đồng Nhân
+npc	银蟾香主	Ngân Thiềm Hương Chủ
+npc	雪怪	Tuyết Quái
+npc	雪狼	Sói tuyết
+npc	雪豹	Tuyết Báo
+npc	雷堂堂主	Lôi Đường Đường chủ
+npc	霸王蝙蝠	Dơi chúa
+npc	青年女子1	Nữ thanh niên 1
+npc	青年女子10	Nữ thanh niên 10
+npc	青年女子12	Nữ thanh niên 12
+npc	青年女子13	Nữ thanh niên 13
+npc	青年女子14	Nữ thanh niên 14
+npc	青年女子15	Nữ thanh niên 15
+npc	青年女子16	Nữ thanh niên 16
+npc	青年女子17	Nữ thanh niên 17
+npc	青年女子18	Nữ thanh niên 18
+npc	青年女子19	Nữ thanh niên 19
+npc	青年女子2	Nữ thanh niên 2
+npc	青年女子20	Nữ thanh niên 20
+npc	青年女子21	Nữ thanh niên 21
+npc	青年女子22	Nữ thanh niên 22
+npc	青年女子3	Nữ thanh niên 3
+npc	青年女子4	Nữ thanh niên 4
+npc	青年女子5	Nữ thanh niên 5
+npc	青年女子6	Nữ thanh niên 6
+npc	青年女子7	Nữ thanh niên 7
+npc	青年女子8	Nữ thanh niên 8
+npc	青年女子9	Nữ thanh niên 9
+npc	青年男子10	Nam thanh niên 10
+npc	青年男子11	Nam thanh niên 11
+npc	青年男子13	Nam thanh niên 13
+npc	青年男子14	Nam thanh niên 14
+npc	青年男子15	Nam thanh niên 15
+npc	青年男子16	Nam thanh niên 16
+npc	青年男子17	Nam thanh niên 17
+npc	青年男子18	Nam thanh niên 18
+npc	青年男子3	Nam thanh niên 3
+npc	青年男子4	Nam thanh niên 4
+npc	青年男子5	Nam thanh niên 5
+npc	青年男子6	Nam thanh niên 6
+npc	青年男子7	Nam thanh niên 7
+npc	青年男子8	Nam thanh niên 8
+npc	青年男子9	Nam thanh niên 9
+npc	青狼	Thanh Lang
+npc	青蛙	ếch
+npc	青蜈香主	Thanh Ngô Hương Chủ
+npc	青鱼	Thanh ngư
+npc	风堂堂主	Phong Đường Đường chủ
+npc	马贩子乙一	Bán ngựa ất 1
+npc	马贩子乙三	Bán ngựa ất 3
+npc	马贩子乙二	Bán ngựa ất 2
+npc	马贩子甲一	Bán ngựa Giáp 1
+npc	马贩子甲三	Bán ngựa Giáp 3
+npc	马贩子甲二	Bán ngựa Giáp 2
+npc	马贩子甲四	Bán ngựa Giáp 4
+npc	高人	Cao nhân
+npc	鱼虾摊一	Bán tôm cá 1
+npc	鱼虾摊三	Bán tôm cá 3
+npc	鱼虾摊二	Bán tôm cá 2
+npc	鱼虾摊四	Bán tôm cá 4
+npc	鲜果摊一	Rau quả tươi 1
+npc	鲜果摊三	Rau quả tươi 3
+npc	鲜果摊二	Rau quả tươi 2
+npc	鲜果摊五	Rau quả tươi 5
+npc	鲜果摊六	Rau quả tươi 6
+npc	鲜果摊四	Rau quả tươi 4
+npc	鲤鱼	Cá chép
+npc	鸡仔	Gà con
+npc	麋鹿	Nai
+npc	麻雀	Chim sẻ
+npc	黄河象	Voi Hoàng hà
+npc	黄牛	Bò
+npc	黄狗1	Hoàng cẩu 1
+npc	黄狗2	Hoàng cẩu 2
+npc	黑叶猴	Hắc Diệp Hầu
+npc	黑熊	Gấu đen
+npc	黑狗1	Hắc cẩu 1
+npc	黑狗2	Hắc cẩu 2
+npc	黑马	Hắc Mã
+item	BUG	BUG
+item	一个木鱼	Mộc ngư
+item	一串念珠	Tràng hạt
+item	一包砒霜	Bao Tín thạch
+item	一只钵盂	Bát nhà sư
+item	一号布袋	Túi vải thứ 1
+item	一枚熊胆	Mật gấu
+item	一根孔雀羽毛	Khổng tước vũ
+item	一根禅杖	Thiền trượng
+item	一缕头发	1 núm tóc
+item	一面锦旗	Một lá cờ Gấm
+item	七号布袋	Túi vải thứ 7
+item	七宝发冠	Thất Bảo phát Quán
+item	七宝袈裟	Thất Bảo Cà Sa
+item	七宝袈裟（女）	Thất Bảo cà sa
+item	七宝霞衣	Thất Bảo Hạ y
+item	七尺剑	Thất Xích Kiếm
+item	七巧补心丹	Thất Khiếu Bổ tâm đan
+item	七星绝命剑	Thất Tinh Tuyệt Mệnh Kiếm
+item	万仞剑	Thiên Nhận Kiếm
+item	万众齐心衣	Vạn Chúng Tề Tâm Y
+item	万流归宗衣	Vạn Lưu Quy Tông Y
+item	三个鸡蛋	3 quả trứng gà
+item	三号布袋	Túi vải thứ 3
+item	三清袍	Tam Thanh Bào
+item	三花散	Đùi gà
+item	三顺散	Tam Thuận tán
+item	上清冠	Thượng Thanh Quán
+item	上清真经	Thượng Thanh Chân Kinh
+item	丐帮钥匙丙	Chìa khóa Cái bang Bính
+item	丐帮钥匙乙	Chìa khóa Cái bang ất
+item	丐帮钥匙甲	Chìa khóa Cái bang Giáp
+item	两裆垲	Lưỡng Đáng Khải
+item	中原地形图	Trung nguyên địa đồ
+item	临安送往汴京的公文	Công văn Lâm An - Biện Kinh
+item	临安送往襄阳的公文	Công văn Lâm An - Tương Dương
+item	乌云踏雪	Ô Vân Đạp Tuyết
+item	乌皮靴	Ô Bì Ngoa
+item	乌藤护腕	Ô Đằng Hộ Uyển
+item	乌藤腰带	Ô Đằng Yêu Đái
+item	乌蚕帽	Ô Tàm Mão
+item	乌金剑	Ô Kim Kiếm
+item	乌金腰带	Ô Ngân Yêu Đái
+item	乌钢盔	Tinh Cang Khôi
+item	乌骓	Ô Chùy
+item	九号布袋	Túi vải thứ 9
+item	九尾白狐裘	Cửu Vĩ Bạch Hồ trang
+item	九节菖蒲鞋	Cửu Tiết Xương Vĩ Ngoa
+item	九转还魂丹	Cửu Chuyển Hoàn Hồn đan
+item	书信、密信、密函等	Thư tín, Mật tín, mật hàm
+item	乳香香囊	Nhũ Hương Hương Nang
+item	乾坤结	Càn Khôn kết
+item	乾莰巾	Càn Khảm Cân
+item	二号布袋	Túi vải thứ 2
+item	云梦紫	Vân Mộng Tử
+item	云锦衫	Vân Cẩm Sam
+item	五号布袋	Túi vải thứ 5
+item	五岳冠	Ngũ Nhạc Quán
+item	五彩石	Ngũ sắc thạch
+item	五星锤	Ngũ Tinh chùy
+item	五条蚯蚓	5 con trùng đỏ
+item	五毒发结	Ngũ Độc phát kết
+item	五老冠	Ngũ lão quán
+item	五色玉佩	Ngũ Sắc Ngọc Bội
+item	五色石	Ngũ Sắc Thạch
+item	五花玉露丸	Ngũ Hoa Ngọc Lộ Hoàn
+item	五香豆腐干	Ngũ Hương đậu hủ
+item	京白玉佩	Kinh Bạch Ngọc Bội
+item	亮银矿	Lượng Ngân Khoáng
+item	亮银锤	Lượng Ngân chùy
+item	人头	Đầu người
+item	人皮面罩	Nhân Bì Diện Tráo
+item	仙麝香囊	Tiên Xạ Hương Nang
+item	令牌碎片一	Mảnh lệnh bài 1
+item	令牌碎片七	Mảnh lệnh bài 7
+item	令牌碎片三	Mảnh lệnh bài 3
+item	令牌碎片二	Mảnh lệnh bài 2
+item	令牌碎片五	Mảnh lệnh bài 5
+item	令牌碎片六	Mảnh lệnh bài 6
+item	令牌碎片四	Mảnh lệnh bài 4
+item	任侠服	Nhiệm Hiệp phục
+item	伏羲锁	Phục Hy tỏa
+item	何首乌	Hà Thủ Ô
+item	佛印戒箍	Phật ấn Giới Cô
+item	信义环	Tín nhớa Hoàn
+item	修真道衣	Tu Chân đạo y
+item	修罗发结	Tu La Phát kết
+item	偃月刀	Yển Nguyệt Đao
+item	僧伽梨	Tăng Hài
+item	僧伽梨（女）	Tăng Hài
+item	僧戒箍	Tăng Giới Cô
+item	僧衣	Tăng y
+item	僧衣（女）	Tăng bào
+item	僧迦戒箍	Tăng Già Giới Cô
+item	僵蚕的头	Đầu Thiên tàm
+item	儒巾	Nho Cân
+item	光杆刀	Quang Cán Đao
+item	兔子	Thỏ
+item	全果丸	Toàn Quả hoàn
+item	八卦巾	Bát Quái Cân
+item	八卦道衣	Bát quái đạo y
+item	八号布袋	Túi vải thứ 8
+item	八方巾	Bát Phương Cân
+item	八棱锤	Bát Lăng chùy
+item	六号布袋	Túi vải thứ 6
+item	兰水晶	Lam Thủy Tinh
+item	兰花香囊	Lan Hoa Hương Nang
+item	兽骨簪	Thú Cốt Trâm
+item	冰晶蓝	Băng Tinh Lam
+item	冰牢钥匙	Chìa khóa băng lao
+item	冰蚕道衣	Băng Tàm đạo y
+item	冰魄寒玉镯	Băng Phách Hàn Ngọc Trạc
+item	净衣	Tĩnh y
+item	凝神丹（中）	Ngưng Thần đan (trung)
+item	凝神丹（大）	Ngưng Thần đan (đại)
+item	凝神丹（小）	Ngưng Thần đan (tiểu)
+item	凤尾棕鞋	Phong Vĩ Tống Ngoa
+item	凤尾裙	Phong Vĩ quần
+item	凤眠盔	Phụng Nhãn Khôi
+item	凤翔送往临安的公文	Công văn Phượng Tường - Lâm An
+item	凤翔送往大理的公文	Công văn Phượng Tường - Đại Lý
+item	出师禁地任务丝帕	Khăn tơ cấm địa
+item	刺客装	Thích Khách y
+item	刺杀密函	Thích sát mật hàm
+item	劣白马	Liệt Bạch Mã
+item	劣红马	Liệt Hồng Mã
+item	劣青马	Liệt Thanh Mã
+item	劣黄马	Liệt Hoàng Mã
+item	劣黑马	Liệt Hắc Mã
+item	十包砒霜	10 bao tín thạch
+item	十字镖	Thập tự tiêu
+item	十方丐衣	Thập phương Cái y
+item	千层布鞋	Thiên tầng bố Ngoa
+item	千年鹤氅	Thiên Niên Hạc Sưởng
+item	千忍秘装	Thiên Nhẫn Mật Trang
+item	千补衣	Thiên bổ y
+item	半面盔	Bán Diện Khôi
+item	单刀	Đơn Đao
+item	双凤朝天冠	Song Phụng Triều Thiên Quán
+item	双层琉璃环	Song Tầng Lưu Ly Hoàn
+item	双沟大曲	Song Câu Đại Khúc
+item	双蝶绣罗裙	Song Điệp Tú La quần
+item	双面盔	Song Diện Khôi
+item	叫化衣	áo ăn mày
+item	右半面铜镜	Mảnh gương (phải)
+item	合欢	Hợp hoan
+item	合欢香囊	Hợp Hoan Hương Nang
+item	吞日斩	Thôn Nhật Trãm
+item	含沙射影	Hàm Sa Xạ ảnh
+item	哨棒	Tiêu Bổng
+item	唐猊甲	Đường Nghê giáp
+item	四号布袋	Túi vải thứ 4
+item	四角帽	Tỷ Giác Mão
+item	回天丹	Hồi Thiên đan
+item	圆帽	Viên Mão
+item	圆顶帽	Viên Đỉnh Mão
+item	土麻丐衣	Thổ Ma Cái y
+item	圣洞钥匙	Chìa khóa Thánh động
+item	地缘道衣	Địa Duyên đạo y
+item	地锦草	Địa Cẩm Thảo
+item	坚晶石	Kiên Tinh Thạch
+item	堂帽	Đường Mão
+item	墨玉玉佩	Mặc Ngọc Ngọc Bội
+item	夜明珠	Dạ Minh Châu
+item	大宛汗血马	Đại Uyển Hãn Huyết Mã
+item	大宛白马	Đại Uyển Bạch Mã
+item	大宛青马	Đại Uyển Thanh Mã
+item	大宛黄马	Đại Uyển Hoàng Mã
+item	大宛黑马	Đại Uyển Hắc Mã
+item	大曼陀罗花	Đại Mạn đà la hoa
+item	大理送往扬州的公文	Công văn Đại Lý - Dương Châu
+item	大理送往襄阳的公文	Công văn Đại Lý - Tương Dương
+item	大补散	Đại Bổ tán
+item	大风刀	Đại Phong Đao
+item	天师道袍	Thiên sư đạo bào
+item	天忍密信	Thiên Nhẫn Mật thư
+item	天梦衣	Thiên Mộng y
+item	天王令	Thiên Vương lệnh
+item	天王帮钥匙	Chìa khóa Thiên Vương bang
+item	天王遗书	Thiên Vương di thư
+item	天蚕	Thiên Tàm
+item	天蚕护腕	Thiên Tàm Hộ Uyển
+item	天蚕腰带	Thiên Tàm Yêu Đái
+item	天蚕靴	Thiên Tàm Ngoa
+item	天青帽	Thiên Thanh Mão
+item	太极冠	Thái cực Quán
+item	太清真经	Thái Thanh Chân Kinh
+item	夷坚志	Di Kiên Chí
+item	女式道衣	Nữ thức đạo y
+item	孔雀石项链	Khổng Tước Thạch Hạng Liên
+item	孔雀翎	Khổng Tước Linh
+item	字画	Tranh chữ
+item	孽龙锤	Nghiệt Long chùy
+item	安陀会	An đà hội
+item	安陀会（女）	An đà hội
+item	宋锦衫	Tống Cẩm Sam
+item	宝刀	Bảo đao
+item	寒梅道衣	Hàn Mai đạo y
+item	寒霜袍	Hàn Sương bào
+item	小灰驴	Tiểu Khôi lư
+item	小黄狗	Tiểu Hoàng cẩu
+item	少昊锁	Thiếu Hạo tỏa
+item	少林亮银飞镖	Thiếu Lâm Lượng Ngân Phi Tiêu
+item	少林枣仁镖	Thiếu Lâm Táo Nhân Tiêu
+item	山文字甲	Sơn Văn Tự giáp
+item	山河社稷图	Sơn Hà Xã Tắc Đồ
+item	山里红	Sơn Lý Hồng
+item	岳王剑	Nhạc Vương Kiếm
+item	峨嵋刺	Nga Mi Thích
+item	川芎	Xuyên Khung
+item	川贝丸	Xuyên Bối hoàn
+item	左半面铜镜	Mảnh gương (trái)
+item	巨石	Đá to
+item	巾管帽	Cân Quản Mão
+item	布巾	Bố Cân
+item	布帽	Bố Mão
+item	布绒巾	Bố Nhúng Cân
+item	布袋	Túi vải
+item	布鞋	Bố Ngoa
+item	带衣刀	Đái Y Đao
+item	平顶巾	Bình Đỉnh Cân
+item	广藿香	Quảng Hoắc Hương
+item	弹弓	Giàn ná
+item	当归	Đương Quy
+item	心意刀	Tâm ý Đao
+item	念宁帽	Niệm Ninh Mão
+item	念珠	Tràng hạt
+item	怀膝	Hoài Tất
+item	怪石阵丝帕一	Khăn tơ Quái thạch trận 1
+item	怪石阵丝帕三	Khăn tơ Quái thạch trận 3
+item	怪石阵丝帕二	Khăn tơ Quái thạch trận 2
+item	怪石阵丝帕四	Khăn tơ Quái thạch trận 4
+item	情义环	Tình nhớa Hoàn
+item	情花	Tình hoa
+item	惠泉酒	Huệ Tuyền Tửu
+item	戏水盔	Huy Thủy Khôi
+item	成都送往临安的公文	Công văn Thành Đô - Lâm An
+item	成都送往汴京的公文	Công văn Thành Đô - Biện Kinh
+item	扇子	Cái Quạt
+item	手帕	Thủ phách
+item	手环	Vòng tay
+item	扬州送往凤翔的公文	Công văn Dương Châu - Phượng Tường
+item	扬州送往成都的公文	Công văn Dương Châu - Thành Đô
+item	扳指	Ban chỉ
+item	承仙蜜（中）	Thừa Tiên Mật (trung)
+item	承仙蜜（大）	Thừa Tiên Mật (đại)
+item	承仙蜜（小）	Thừa Tiên Mật (tiểu)
+item	掩日盔	Yểm Nhật khôi
+item	搅海棒	Giác Hải Bổng
+item	摘星环	Trích Tinh hoàn
+item	文书	Văn thư
+item	斩马剑	Trãm Mã Kiếm
+item	断剑“去邪”	Đoạn Kiếm Khứ Tà
+item	断剑“掩日”	Đoạn Kiếm Yểm Nhật
+item	断剑“断水”	Đoạn Kiếm Đoạn Thủy
+item	断剑“灭魂”	Đoạn Kiếm Diệt Hồn
+item	断剑“转魄”	Đoạn Kiếm Chuyển Phách
+item	旖丝发带	Y Tơ Phát Đái
+item	无名老者的书信	Thư vô danh
+item	无庸劲装	Vô Dung Kính y
+item	无极道衣	Vô Cực Đạo y
+item	无相法冠	Vô Tướng Pháp Quán
+item	无色衣	Vô Sắc y
+item	日月双轮	Nhật Nguyệt Song luân
+item	明光铠	Minh Quang Khải
+item	明珠头环	Minh Châu Đầu Hoàn
+item	明静袈裟	Minh Tĩnh Cà Sa
+item	明静袈裟（女）	Minh tĩnh cà sa
+item	易骨经	Dịch Cân Kinh
+item	星冠	Tinh Quán
+item	普通丐衣	Phổ thông Cái y
+item	暗器谱	ám Khí Phổ
+item	暴雨梨花针	Bạo Vũ Lê Hoa Châm
+item	月华裙	Nguyệt Hoa quần
+item	月牙刀	Nguyệt Nha Đao
+item	月牙刺	Nguyệt Nha Thích
+item	月白袈裟	Nguyện Bạch Cà Sa
+item	月白袈裟（女）	Nguyện Bạch cà sa
+item	月饼	Bánh Trung Thu hư
+item	木桶	Thùng gỗ
+item	木簪	Mộc Trâm
+item	木香鼎	Mộc Hương Đỉnh
+item	木鱼	Mộc ngư
+item	朱砂	Chu Sa
+item	朱砂头环	Chu Sa Đầu Hoàn
+item	朱绮冠	Chu Khởi Quán
+item	杆棒	Can Bổng
+item	枇杷丸	Tỳ Bà hoàn
+item	柳叶刀	Liễu Diệp Đao
+item	柳叶镖	Liễu Diệp tiêu
+item	树杈	Chạc cây
+item	桃花刀	Đào Hoa Đao
+item	桃花玉佩	Đào Hoa Ngọc Bội
+item	梅花玉佩	Mai Hoa  Ngọc Bội
+item	梦迷衣	Mộng mị y
+item	梵红靴	Phạm Hồng Ngoa
+item	梵纹帽	Phạm Văn Mão
+item	橄榄石戒指	Cảm Lãm Thạch Giới Chỉ
+item	武当掌门书信	Thư tín của chưởng môn Võ Đang
+item	残破的天蚕道袍	Thiên Tàm Đạo bào bị rách
+item	毒机刀	Độc Cơ Đao
+item	毒蛇的胆	Gan Rắn độc
+item	毒蝎的尾	Đuôi Rết độc
+item	毗卢帽	Tỳ Lô mão
+item	水晶护身符	Thủy Tinh Hộ Thân phù
+item	水晶项链	Thủy Tinh Hạng Liên
+item	汴京送往大理的公文	Công văn Biện Kinh - Đại Lý
+item	汴京送往扬州的公文	Công văn Biện Kinh - Dương Châu
+item	沉檀香囊	Trầm Đàn Hương Nang
+item	沉香衫	Trầm Hương sam
+item	沙尼服	Sa Ni phục
+item	沙弥戒箍	Sa Di Giới Cô
+item	沙弥服	Sa Di phục
+item	流彩服	Lưu Thái Phục
+item	海蓝宝石戒指	Hải Lam Bảo Thạch Giới Chỉ
+item	润娘的回信	Thư hồi âm của Nhuận Nương
+item	混铁棒	Hỗn Thiết Bổng
+item	渔忍装	Ngư Nhẫn y
+item	渔笠	Ngư Lạp
+item	温凉玉镯	Ôn Lương Ngọc TRạc
+item	湛卢草帽	Thẩm Lô Thảo Mão
+item	滚珠宝刀	Cổn Châu Bảo đao
+item	漆纱衫	Tất Sa sam
+item	火器谱	Hỏa Khí Phổ
+item	火尖枪	Hỏa Nhuệ Thương
+item	火烷道衣	Hỏa Hoàn đạo y
+item	火狐	Hỏa Hồ
+item	火翔靴	Hỏa Tường Ngoa
+item	火蜥蜴鳞片	Hỏa Tích Dịch Lân Phiến
+item	火麻丐衣	Hỏa Ma Cái y
+item	灰貂衣	Khôi Điêu y
+item	灵芝	Linh Chi
+item	灵蛇装	Linh Xà y
+item	灵麝香囊	Linh Xạ Hương Nang
+item	炎帝锁	Viêm Đế tỏa
+item	点钢枪	Điểm Cang Thương
+item	烂布衣	Lan Bố y
+item	烂银甲	Lan Ngân giáp
+item	烟玉指环	Yên Ngọc Chỉ hoàn
+item	烧火棍	Thiêu Hỏa Côn
+item	烧鸡	Gà nướng
+item	照夜玉狮子	Đích Lô
+item	熏衣香囊	Huân Y Hương Nang
+item	燕子镖	Yến tử Tiêu
+item	牛皮	Da trâu
+item	牛皮护腕	Ngưu Bì Hộ Uyển
+item	牛皮甲	Ngưu Bì giáp
+item	牛皮腰带	Ngưu Bì Yêu Đái
+item	牛皮靴	Ngưu Bì ngoa
+item	犀皮靴	Tê Bì Ngoa
+item	犀角护腕	Tê Giác Hộ Uyển
+item	犀角腰带	Tê Giác Yêu Đái
+item	狻猊甲	Toan Nghê giáp
+item	狼牙棒	Lang Nha Bổng
+item	狼牙锤	Lang Nha chùy
+item	狼皮护腕	Lang Bì Hộ Uyển
+item	狼皮腰带	Lang Bì Yêu Đái
+item	猫眼护身符	Miêu Nhãn Hộ Thân phù
+item	獬豸甲	Giải Trại giáp
+item	獬豸盔	Giải Trại Khôi
+item	玄参	Huyền Sâm
+item	玄武法衣	Huyền Võ pháp y
+item	玄犀面罩	Huyền Tê Diện Tráo
+item	玄狸裘	Huyền Ly y
+item	玄纱面罩	Huyền Sa Diện Tráo
+item	玄铁剑	Huyền Thiết Kiếm
+item	玄铁雪银甲	Huyền Thiết Tuyết Ngân giáp
+item	玄骨簪	Huyền Cốt Trâm
+item	玄黄短甲	Huyền Hoàng đoản giáp
+item	玉清真经	Ngọc Thanh Chân Kinh
+item	玉珊瑚	Ngọc San hô
+item	玉珠项链	Ngọc Châu Hạng Liên
+item	玉花骢	Ngọc Hoa Thông
+item	玛瑙戒指	Nhẫn Mã não
+item	环子枪	Hoàn tử Thương
+item	珊瑚护身符	San Hô Hộ Thân phù
+item	珍珠项链	Trân Châu Hạng Liên
+item	琅琊冠	Lang Tà Quán
+item	琉璃环	Lưu Ly Hoàn
+item	琉璃钗	Lưu Ly Thoa
+item	琥珀护身符	Hổ Phách Hộ Thân phù
+item	琨庐帽	Khôn Lộc mão
+item	琳莲帽	Lâm Liên Mão
+item	琼玉裙	Kinh Bảo quần
+item	琼花露	Kinh Hoa Lộ
+item	瑶鞋	Giao Ngoa
+item	璇龙袍	Tuyền Long bào
+item	璎珞冠	Anh Lạc Quán
+item	画眉草	Họa mi thảo
+item	留仙裙	Lưu Tiên Quần
+item	白玉如意	Bạch Ngọc Như ý
+item	白玉镯	Bạch Ngọc Trạc
+item	白绸靴	Bạch Chu ngoa
+item	白翡翠护身符	Bạch Phỉ Thúy Hộ Thân phù
+item	白色竹杖	Gậy Trúc Trắng
+item	白花蛇舌草	Bạch Hoa Xà Thiệt thảo
+item	白茸甲	Bạch Nhĩ giáp
+item	白补衣	Bạch Bổ y
+item	白金腰带	Bạch Kim Yêu Đái
+item	白金项链	Bạch Kim Hạng Liên
+item	白雪百合	Bạch Tuyết Bách Hợp
+item	白食环	Bạch Thực Hoàn
+item	白马	Bạch Mã
+item	百凤朝阳裙	Bách Phong Triều Dương quần
+item	百年苍葛鞋	Bách Niên Thương Cát Ngoa
+item	百毒发结	Bách Độc phát kết
+item	百结丐衣	Bách kết Cái y
+item	百花酿	Bách Hoa Nhưỡng
+item	百衲衣	Bách Nạp y
+item	百衲衣（女）	Bách Nạp y
+item	百迭裙	Bạch Điệp quần
+item	百鸟朝凤曲谱	Bách Điểu Triều Phụng
+item	百鸟裙	Bách Ô quần
+item	的卢	Đích Lô
+item	皇宫通行令	Lệnh bài thông hành
+item	皮胄	BìTrụ
+item	盘花棍	Bàn Hoa Côn
+item	盘蛇钗	Bàn Xà Thoa
+item	相如袍	Tương Như bào
+item	真木香鼎	Mộc Hương Đỉnh thật
+item	真武圣衣	Chân Vũ Thánh Y
+item	眼镜王蟒蛇	Nhãn Kính Vương Mãng Xà
+item	石头	Đá
+item	破刀	Phá đao
+item	破天戟	Phá Thiên Kích
+item	破天锤	Phá Thiên chùy
+item	破布巾	Phá Bố Cân
+item	破棉衣	Phá Miên y
+item	破甲弩	Phá Giáp Nỗ
+item	破蓑衣	Phá Cổn y
+item	破风刀	Phá Phong Đao
+item	破麻衣	Phá Ma y
+item	碎月刀	Toái Nguyệt Đao
+item	碧华袍	Bích Hoa Bào
+item	碧玉玉佩	Bích Ngọc Ngọc Bội
+item	碧玺戒指	Bích Tỷ Giới Chỉ,
+item	碧裳凤蝶	Bích thường Phụng Điệp
+item	碧霞道衣	Bích Hà đạo y
+item	磁铁矿	Từ Thiết Khoáng
+item	祖母绿	Tổ Mẫu Lục
+item	祖母绿戒指	Tổ Mẫu Lục Giới Chỉ
+item	禅杖	Thiền trượng
+item	禹王剑	Vũ Vương Kiếm
+item	秋雨刀	Thu Vũ Đao
+item	秘银腰带	Mật Ngân Yêu Đái
+item	稽神录	Kê Thần Lục
+item	竹笠	Trúc Lạp
+item	第一根孔雀羽毛	Khổng tước vũ thứ 1
+item	第三根孔雀羽毛	Khổng tước vũ thứ 3
+item	第二根孔雀羽毛	Khổng tước vũ thứ 2
+item	第五根孔雀羽毛	Khổng tước vũ thứ 5
+item	第四根孔雀羽毛	Khổng tước vũ thứ 4
+item	粗布衣	áo vải thô
+item	粗布长袍	Thô Bố trường bào
+item	粗铁头环	Thô Thiết Đầu Hoàn
+item	精装袖箭	Tinh Trang Tụ Tiễn
+item	精钢腰带	Tinh Đồng Yêu Đái
+item	精铜头盔	Tinh Đồng Đầu Khôi
+item	精铜胄	Tinh Đồng Trụ
+item	紫水晶	Tử Thủy Tinh
+item	紫烟玉佩	Tử Yên Ngọc Bội
+item	紫翡翠护身符	Tử Phỉ Thúy Hộ Thân phù
+item	紫色竹杖	Gậy Trúc Tím
+item	紫苏香囊	Tử Tô Hương Nang
+item	紫苜蓿	Tử Mục Túc
+item	紫金发冠	Tử Kim phát Quán
+item	紫金袍	Tử Kim bào
+item	紫骝	Tử Lưu
+item	紫骨簪	Tử Cốt Trâm
+item	紫鼠衣	Tử Thử y
+item	红宝石戒指	Hồng Bảo Thạch Giới Chỉ
+item	红玛瑙发叉	Hồng Mã Não Phát Xoa
+item	红缨钗	Hồng Anh Thoa
+item	红翡翠护身符	Hồng Phỉ Thúy Hộ Thân phù
+item	红茸甲	Hồng Nhĩ giáp
+item	红蚯蚓	Trùng đỏ
+item	红马	Hồng Mã
+item	红骊	Hồng Ly
+item	练铜手镯	Luyện Đồng Thủ Trạc
+item	细竹蓑衣	Tế Trúc Cổn y
+item	细铁头环	Tế Thiết Đầu Hoàn
+item	细鳞甲	Tế Lân giáp
+item	织甲短衫	Chức giáp đoản sam
+item	织锦石榴裙	Chức Cẩm Thạch Lựu quần
+item	绛纱袍	Giáng Sa Bào
+item	绝影	Tuyệt ảnh
+item	绣鞋	Tú Ngoa
+item	绫丝衣	Lăng Tơ y
+item	绫丝靴	Lăng Tơ Ngoa
+item	绫罗衫	Lăng La sam
+item	绮丽衫	Khởi Ly sam
+item	绯罗靴	Phi La Ngoa
+item	绿松石护身符	Lục Tùng Thạch Hộ Thân phù
+item	绿松石项链	Lục Tùng Thạch Hạng Liên
+item	绿毛龟	Lục Thủ Quy
+item	绿水晶	Lục Thủy Tinh
+item	绿玉头环	Lục Ngọc Đầu Hoàn
+item	绿翠靴	Lục Thúy Ngoa
+item	绿翡翠护身符	Lục Phỉ Thúy Hộ Thân phù
+item	绿蚰玉佩	Du Diên Ngọc Bội
+item	缎袍	Đoạn bào
+item	缎鞋	Toan Ngoa
+item	缠丝千结服	Triền Tơ Thiên Kết phục
+item	罂粟的壳	Hoa Anh Túc
+item	羊皮书	Sách da dê
+item	羊皮甲	Dương Bì giáp
+item	羊脂白玉	Dương Chi Bạch Ngọc
+item	翠榴石戒指	Thúy Lựu Thạch Giới Chỉ
+item	翠烟禁地丝帕	Thúy Yên Cấm địa phách
+item	翠羽簪	Thúy Vũ trâm
+item	翡翠戒指	Phỉ Thúy Giới Chỉ
+item	翡翠玉镯	Phỉ Thúy Ngọc Trạc
+item	翡翠盔	Phỉ Thúy Khôi
+item	翡翠钗	Phỉ Thúy Thoa
+item	耳环	Hoa tai
+item	背装弩	Bối Trang Nỗ
+item	胡须	Râu cằm
+item	腰刀	Yêu Đao
+item	般若波罗蜜多心经	Bát Nhã Ba La Mật Tâm kinh
+item	芙蓉刀	Phù Dung Đao
+item	芙蓉帽	Phù Dung Mão
+item	芙蓉石戒指	Phù Dung Thạch Giới Chỉ
+item	芙蓉锦鸡图	Phù Dung Cẩm Kê đồ
+item	芙蓉靴	Phù Dung ngoa
+item	芰鞋	Kỵ hài
+item	花纱衫	Hoa Sa sam
+item	苍葛鞋	Thương Cát Ngoa
+item	苜云靴	Mục Vân ngoa
+item	茉莉香囊	Mạt Lị Hương Nang
+item	茜草	Thiến Thảo
+item	茱臾草帽	Chu Tao thảo Mão
+item	草鞋	Thảo Ngoa
+item	荨麻丐衣	Tầm Ma Cái y
+item	荷花扇	Quạt lá sen
+item	莲子	Hạt sen
+item	莹珏帽	Doanh Giác Mão
+item	葛鞋	Cát Ngoa
+item	蒜头锤	Toán Đầu chùy
+item	蒺靴	Tật Ngoa
+item	蓑衣	Cổn y
+item	蓝宝石戒指	Lam Bảo Thạch Giới Chỉ
+item	蓝晶钗	Lam Tinh Thoa
+item	蓝燕钢甲	Lam Yến Cang giáp
+item	蓝玉鞋	Lâm Ngọc hài
+item	蓬莱春	Bồng Lai Xuân
+item	藤萝靴	Đằng Mộng Ngoa
+item	藿香正气丸	Hoắc Hương Chính khí hoàn
+item	虎尾棍	Hổ Vĩ Côn
+item	虎皮裘	Hổ Bì y
+item	虎皮面罩	Hổ BìDiện Tráo
+item	虎皮靴	Hổ Bì Ngoa
+item	虎睛护身符	Hổ Tình Hộ Thân phù
+item	虎耳草	Hổ Nhĩ Thảo
+item	虎骨	Hổ cốt
+item	蚕丝帽	Tàm Tơ Mão
+item	蜀锦衣	Thục Cẩm y
+item	蜀锦衫	Thục Cẩm Sam
+item	蜘蛛	Nhện
+item	蝴蝶双刀	Hồ Điệp Song Đao
+item	蝴蝶镖	Hồ Điệp Tiêu
+item	蟒皮护腕	Mãng Bì Hộ Uyển
+item	蟒皮腰带	Mãng Bì Yêu Đái
+item	蟾蜍的皮	Da Cóc
+item	血铜甲	Huyết Đồng giáp
+item	血魂神剑	Huyết Hồn Thần Kiếm
+item	补好的天蚕道袍	Thiên Tàm Đạo bào hoàn chỉnh
+item	袖箭	Tụ Tiễn
+item	裂心锤	Liệt Tâm chùy
+item	襄阳送往凤翔的公文	Công văn Tương Dương - Phượng Tường
+item	襄阳送往成都的公文	Công văn Tương Dương - Thành Đô
+item	见性峰山洞钥匙	Chìa khóa Kiến Tính phong sơn  động
+item	观音法冠	Quan Âm Phát Quán
+item	证明书信	Thư tín chứng minh
+item	诸葛弩	Gia Cát Nỗ
+item	谂仑帽	Thẩm Luân Mão
+item	象皮护腕	Tượng Bì Hộ Uyển
+item	象皮腰带	Tượng Bì Yêu Đái
+item	豹尾枪	Báo vĩ thương
+item	貂皮面罩	Điêu Bì Diện Tráo
+item	貂蝉冠	Điêu Thiền Quán
+item	赤兔	Xích Thố
+item	赤影发冠	Xích ảnh phát Quán
+item	赤血钗	Xích Huyết Thoa
+item	赤豚皮帽	Xích Đồn Bì Mão
+item	赤铜矿	Xích Đồng khoáng
+item	赤雁甲	Xích Nhạn giáp
+item	赤骥	Xích Ký
+item	越美冠	Việt Mỹ Quán
+item	足底针	Túc Để Châm
+item	轻葛衫	Khinh Cát sam
+item	辟毒珠	Tích Độc Châu
+item	进贤冠	Tiến Kiên Quán
+item	连云衣	Liên Vân y
+item	连凤靴	Liên Phong Ngoa
+item	迦楠香囊	Già Nam Hương Nang
+item	迷魂裳	Mê Hồn Thường
+item	逍遥巾	Tiêu Diêu Cân
+item	透骨枪	Tú Cốt Thương
+item	通天发冠	Thông Thiên Phát Quán
+item	逸侠装	Dật Hiệp y
+item	道士大褂	Đạo sĩ võ bào
+item	道士长袍	Đạo sĩ trường bào
+item	郁多罗僧	Uất Đa La Tăng
+item	郁多罗僧（女）	Uất Đa La Tăng
+item	释尼帽	Thích Ni Mão
+item	野猪肉	Thịt heo rừng
+item	金丝冠	Kim Tơ Quán
+item	金丝猴	Kim Tơ Hầu
+item	金丝镯	Kim Tơ Trạc
+item	金凤冠	Kim Phụng Quán
+item	金凤展翅	Kim Phụng Triển Sí
+item	金创药（中）	Kim Sáng Dược (trung)
+item	金创药（大）	Kim Sáng Dược (đại)
+item	金创药（小）	Kim Sáng Dược (tiểu)
+item	金步摇	Kim Bộ Dao
+item	金环钗	Kim Hoàn Thoa
+item	金瓜锤	Kim Qua chùy
+item	金盔	Kim Khôi
+item	金箍棒	Kim Cô Bổng
+item	金线绣像金刚经	Kim Tuyến Tú Tượng Kim Cang Kinh
+item	金缕袈裟	Kim Lô Cà Sa
+item	金缕袈裟（女）	Kim Lô cà sa
+item	金缕鞋	Kim Lũ hài
+item	金腰带	Kim Yêu Đái
+item	金莲花	Kim Liên hoa
+item	金钗	Kim Thoa
+item	金钱镖	Kim Tiền tiêu
+item	金镖	Kim Tiêu
+item	金陵春	Kim Lăng Xuân
+item	金项圈	Kim Hạng Khuyên
+item	金项链	Kim Hạng Liên
+item	钢剑	Cang Kiếm
+item	钢盔	Cang khôi
+item	钢飞刀	Cang Phi Đao
+item	钥匙	Chìa khóa
+item	钥匙一	Chìa khóa 1
+item	钥匙三	Chìa khóa 3
+item	钥匙二	Chìa khóa 2
+item	钥匙无	Chìa khóa
+item	钩镰枪	Câu Liêm Thương
+item	钵盂	Bát nhà sư
+item	钻石	Toàn thạch
+item	钻石戒指	Toàn Thạch Giới Chỉ
+item	钻石项链	Toàn Thạch Hạng Liên
+item	铁匕首	Thiết Trủy thủ
+item	铁塔钥匙一	Chìa khóa Thiết Tháp 1
+item	铁塔钥匙三	Chìa khóa Thiết Tháp 3
+item	铁塔钥匙二	Chìa khóa Thiết Tháp 2
+item	铁枪	Thiết Thương
+item	铁盔	Thiết Khôi
+item	铁腰带	Thiết Yêu Đái
+item	铁钥匙	Chìa khóa Sắt
+item	铜盔	Đồng Khôi
+item	铜胄	Đồng Trụ
+item	铜钥匙	Chìa khóa  Đồng
+item	铜镜	Gương Đồng
+item	铜项链	Đồng Hạng Liên
+item	银丝袍	Ngân Tơ Bào
+item	银丝镯	Ngân Tơ Trạc
+item	银帘钗	Ngân Liêm Thoa
+item	银环钗	Ngân Hoàn Thoa
+item	银盔	Ngân Khôi
+item	银簪	Ngân trâm
+item	银缎靴	Ngân Đoạn ngoa
+item	银翘去毒丹	Ngân Kiều Khứ độc đan
+item	银腰带	Ngân Yêu Đái
+item	银钗	Ngân Thoa
+item	银钥匙	Chìa khóa Bạc
+item	银链钗	Ngân Liệm Thoa
+item	银雪鱼	Cá Ngân Tuyết
+item	银项链	Ngân Hạng Liên
+item	锁子甲	Tỏa Tử giáp
+item	锁子黄金甲	Tỏa Tử Hoàng Kim giáp
+item	锡腰带	Tích Yêu Đái
+item	锦仲衣	Cẩm Trọng y
+item	锦衫	Cẩm Sam
+item	锦鞋	Gấm hài
+item	镇教之宝	Trấn giáo chi bảo
+item	镔铁双刀	Tấn Thiết Song Đao
+item	镔铁护腕	Tấn Thiết Hộ Uyển
+item	镶铁女甲	Khảm Thiết nữ giáp
+item	长枪	Trường Thương
+item	防己	Phòng Kỷ
+item	阳春灵芝	Dương Xuân Linh Chi
+item	阴阳无极冠	Âm Dương Vô Cực quán
+item	阿琼的戒指	Nhẫn của A Kinh,
+item	雁尾刀	Nhạn Vĩ Đao
+item	雁翎刀	Nhạn Linh Đao
+item	雁翎枪	Nhạn Linh Thương
+item	雉尾棕鞋	Trĩ Vĩ Tống Ngoa
+item	雨铜观音	Vũ Đồng Quan âm
+item	雪花亮银刀	Tuyết Hoa Lượng Ngân Đao
+item	雪莹靴	Tuyết Doanh ngoa
+item	霜纨靴	Xương Hoàn ngoa
+item	露天巾	Lộ Thiên Cân
+item	霸王镖	Bá VươngTiêu
+item	霹雳金凤甲	Tích Lịch Kim Phụng giáp
+item	霹雳锤	Tích Lịch chùy
+item	青凤冠	Thanh Phụng Quán
+item	青峰剑	Thanh Phong Kiếm
+item	青峰钉	Thanh Phong Đinh
+item	青帽	Thanh Mão
+item	青星钗	Thanh Tinh Thoa
+item	青松法袍	Thanh Tùng Pháp bào
+item	青煞面罩	Thanh Sát diện tráo
+item	青牛解毒散	Thanh Ngưu Giải độc tán
+item	青玉玉佩	Thanh Ngọc Ngọc Bội
+item	青琉璃发叉	Thanh Lưu Ly Phát Xoa
+item	青纹盔	Thanh Văn Khôi
+item	青缨帽	Thanh Anh Mão
+item	青罗衫	Thanh La sam
+item	青罗裙	Thanh La quần
+item	青色竹杖	Gậy Trúc Xanh
+item	青铜女甲	Thanh Đồng nữ giáp
+item	青铜手镯	Thanh Đồng Thủ Trạc
+item	青铜腰带	Tinh Đồng Yêu Đái
+item	青骢	Thanh Thông
+item	青龙刀	Thanh Long Đao
+item	韵霓裳	Vận Nghê thường
+item	颛顼锁	Chuyên Húc tỏa
+item	飞凤靴	Phi Phụng Ngoa
+item	飞刀	Phi Đao
+item	飞燕冠	Phi Yến Quán
+item	飞蝗镖	Phi Hoàng Tiêu
+item	飞黄	Phi Hoàng
+item	饭篮	Giỏ cơm
+item	首乌还神丹	Ô đầu Hoàn thần đan
+item	香囊	Hương Nang
+item	骅骝	Hoa Lưu
+item	骆驼头骨	Xương đầu lạc đà
+item	骋沙靴	Sính Sa ngoa
+item	骕骦	Túc Sương
+item	鬼头刀	Quỷ Đầu Đao
+item	魔雨针	Ma Vũ Châm
+item	鲜花	Hoa tươi
+item	鲨皮护腕	Sa Bì Hộ Uyển
+item	鲨皮腰带	Sa Bì Yêu Đái
+item	鳄皮护腕	Ngạc Bì Hộ Uyển
+item	鳄皮腰带	Ngạc Bì Yêu Đái
+item	鸟锤甲	Ô Chùy giáp
+item	鸡尾钗	Kê Vĩ Thoa
+item	鸡腿	Đùi gà
+item	鸡血石	Kê Huyết Thạch
+item	鸳鸯刀	Uyên Ương Đao
+item	鸳鸯帕	Khăn Uyên Ương
+item	鸳鸯靴	Uyên Ương Ngoa
+item	鸽血红	Cáp Huyết Hồng
+item	鹦羽钗	Anh vũ Thoa
+item	鹰睛护身符	Ưng Tình Hộ Thân phù
+item	鹰羽巾	Nhạn Vũ Cân
+item	鹿皮靴	Lộc Bì ngoa
+item	鹿茸钗	Lộc nhĩ Thoa
+item	麝香	Xạ Hương
+item	麝香虎骨膏	Xạ Hương Hổ cốt cao
+item	麻黄	Ma Hoàng
+item	黄布发带	Hoàng Bố Phát Đái
+item	黄帝锁	Hoàng đế tỏa
+item	黄杨木簪	Hoàng Dương Mộc Trâm
+item	黄玉戒指	Hoàng Ngọc Giới Chỉ
+item	黄玉玉佩	Hoàng Ngọc Ngọc Bội
+item	黄铜发叉	Hoàng Đồng Phát Xoa
+item	黄铜头环	Hoàng Đồng Đầu Hoàn
+item	黄铜腰带	Hoàng Đồng Yêu Đái
+item	黄锦短衫	Hoàng Cẩm đoản y
+item	黄马	Hoàng Mã
+item	黄骠	Hoàng Phiêu
+item	黑白双刀	Hắc Bạch Song Đao
+item	黑貂裘	Hắc Báo y
+item	黑马	Hắc Mã
+item	黑骐	Hắc Kỳ
+item	齐眉棍	Tề Mi Côn
+item	齿铗	Xỉ Khiếp
+item	龙凤血玉镯	Long Phụng Huyết Ngọc Trạc
+item	龙延化毒丹	Long Đàm Hóa Độc đan
+item	龙泉剑	Long Tuyền Kiếm
+item	龙涎香囊	Long Tiên Hương Nang
+item	龙绡道衣	Long Tiêu đạo y
+item	龙血头环	Long Huyết Đầu hoàn
+item	龙鳞护腕	Long Lân Hộ Uyển
+item	龙鳞盔	Long Lân Khôi
+item	龙鳞腰带	Long Lân Yêu Đái
+item	龙麟靴	Long Lân Ngoa
+map	一百零八罗汉阵	108 La Hán trận
+map	七杀洞迷宫	Thất Sát động
+map	丐帮	Cái Bang
+map	两水洞迷宫	Lưỡng Thủy động
+map	临安	Lâm An
+map	主房	Thúy Yên Lầu
+map	五毒弟子房	phòng Đệ tử
+map	五毒教	Ngũ Độc Giáo
+map	井底迷宫	Mê cung Đáy giếng
+map	伏流洞迷宫	Phục Lưu động
+map	伏牛山东	Phục Ngưu Sơn Đông
+map	伏牛山西	Phục Ngưu Sơn Tây
+map	会客大厅	Phòng khách
+map	入门迷宫	Mê cung nhập môn
+map	冰河洞迷宫	Băng Hà động
+map	冰穴迷宫	Băng Huyệt động
+map	凤眼洞迷宫	Phụng Nhãn động
+map	凤翔	Phượng Tường
+map	前殿	Tiền điện
+map	剑阁中原	Kiếm Các Trung Nguyên
+map	剑阁西北	Kiếm Các Tây Bắc
+map	剑阁西南	Kiếm Các Tây Nam
+map	医药房	Y dược phòng
+map	十方殿	Thập Phương điện
+map	千佛殿	Thiên Phật điện
+map	千寻塔一层	Thiên Tầm tháp tầng 1
+map	千寻塔三层	Thiên Tầm tháp tầng 3
+map	千寻塔二层	Thiên Tầm tháp tầng 2
+map	华山	Hoa Sơn
+map	南岳镇	Nam Nhạc trấn
+map	古阳洞迷宫	Cổ Dương động
+map	响水洞迷宫	Hưởng Thủy động
+map	唐门	Đường Môn
+map	土匪迷宫	Thổ Phỉ động
+map	地下迷宫一层	Tường Vân động tầng 1
+map	地下迷宫三层	Tường Vân động tầng 3
+map	地下迷宫二层	Tường Vân động tầng 2
+map	地下迷宫五层	Tường Vân động tầng 5
+map	地下迷宫四层	Tường Vân động tầng 4
+map	墨蛛寨	Mặc Thù trại
+map	大牢	Đại lao
+map	大理府	Đại Lý phủ
+map	大酋洞迷宫	Đại Tù động
+map	大雄宝殿	Đại Hùng bảo điện
+map	天微殿	Thiên Vi điện
+map	天心洞迷宫	Thiên Tâm động
+map	天忍教圣洞1	Thánh động tầng 1
+map	天忍教圣洞2	Thánh động tầng 2
+map	天忍教圣洞二层密室	Thánh động tầng 2
+map	天忍教圣洞第一层	Thánh động tầng 1
+map	天忍教圣洞第二层	Thánh động tầng 2
+map	天忍教室内1	Thiên Nhẫn Giáo tầng 1
+map	天忍教室内3	Thiên Nhẫn Giáo tầng 3
+map	天忍教室内右2	Thiên Nhẫn Giáo tầng 2
+map	天忍教室内左2	Thiên Nhẫn Giáo tầng 2
+map	天忍教室内第一层	Thiên Nhẫn Giáo tầng 1
+map	天忍教室内第三层	Thiên Nhẫn Giáo tầng 3
+map	天忍教室内第二层右室	Thiên Nhẫn Giáo tầng 2
+map	天忍教室内第二层左室	Thiên Nhẫn Giáo tầng 2
+map	天忍教室外	Thiên Nhẫn giáo
+map	天牢	Thiên lao
+map	天王大殿	Thiên Vương Đại điện
+map	天王岛山洞	Thiên Vương đảo sơn động
+map	天王帮	Thiên Vương Bang
+map	孽龙洞迷宫	Nghiệt Long động
+map	守玉厅	Thủ Ngọc sảnh
+map	宋金战场	Chiến trường Tống Kim
+map	寝宫	Tẩm cung
+map	少林密室	Mật thất Thiếu Lâm
+map	少林弟子房	Thiếu Lâm Đệ tử phòng
+map	少林派	Thiếu Lâm phái
+map	山宝洞迷宫	Sơn Bảo động
+map	峨嵋派	Nga My phái
+map	左偏殿	Tả Thiên điện
+map	巴陵县	Ba Lăng huyện
+map	巴陵县清溪洞	Ba Lăng huyện-Thanh Khê động
+map	巴陵新手洞	Ba Lăng huyện-Thanh Khê động
+map	帮众家1	Phòng đệ tử 1
+map	帮众家2	Phòng đệ tử 2
+map	弟子房1	phòng Đệ tử
+map	弟子房2	phòng Đệ tử
+map	御花园	Ngự Hoa viên
+map	御花园山洞	Sơn động Ngự Hoa viên
+map	快活林	Khoái Hoạt Lâm
+map	快活林迷宫	Khoái Hoạt Lâm
+map	总寨	Tổng trại
+map	恶霸家地道	ác bá địa đạo
+map	成都	Thành Đô
+map	成都信相寺后院地道迷宫	Địa đạo hậu viện Tín Tướng tự
+map	扬州	Dương Châu
+map	新手客栈	Tân Thủ khách cơ
+map	方丈禅室	Phương trượng Thiền phòng
+map	无名洞迷宫	Vô Danh động
+map	昆仑弟子房	Phòng Đệ tử
+map	昆仑派	Côn Lôn phái
+map	暗器房	ám khí phòng
+map	木人巷	Mộc Nhân Hạng
+map	朱仙镇	Chu Tiên trấn
+map	桃花源	Đào Hoa Nguyên
+map	正房	Chính phòng
+map	正殿	Chính điện
+map	武功房	Võ công phòng
+map	武夷山	Vũ Di sơn
+map	武当派	Võ Đang phái
+map	武陵山	Vũ Lăng sơn
+map	武陵洞迷宫	Vũ Lăng động
+map	永乐镇	Vĩnh Lạc trấn
+map	江津新手洞	Giang Tân thôn-Vô Danh động
+map	江津村	Giang Tân Thôn
+map	江津村无名洞	Giang Tân thôn-Vô Danh động
+map	汴京	Biện Kinh
+map	洞庭湖底山洞1	Đáy Động Đình hồ tầng 1
+map	洞庭湖底山洞2	Đáy Động Đình hồ tầng 2
+map	洞庭湖底山洞第一层	Đáy Động Đình hồ tầng 1
+map	洞庭湖底山洞第二层	Đáy Động Đình hồ tầng 2
+map	清溪洞迷宫	Thanh khê động
+map	火器房	Hỏa khí phòng
+map	火狼洞迷宫	Hỏa Lang động
+map	灵谷洞密宫	Linh Cốc động
+map	点苍山	Điểm Thương sơn
+map	点苍山洞一层	Điểm Thương động tầng 1
+map	点苍山洞三层	Điểm Thương động tầng 3
+map	点苍山洞二层	Điểm Thương động tầng 2
+map	点苍洞一层	Điểm Thương động tầng 1
+map	点苍洞三层	Điểm Thương động tầng 3
+map	点苍洞二层	Điểm Thương động tầng 2
+map	燕子洞迷宫	Yến Tử động
+map	父母殿	Phụ Mẫu điện
+map	独孤剑卧室	Độc Cô Kiếm Ngọa thất
+map	猛虎洞穴迷宫	Mãnh Hổ động
+map	玉华洞迷宫	Ngọc Hoa động
+map	留仙洞一层	Lưu Tiên động tầng 1
+map	留仙洞三层	Lưu Tiên động tầng 3
+map	留仙洞二层	Lưu Tiên động tầng 2
+map	留仙洞五层	Lưu Tiên động tầng 5
+map	留仙洞六层	Lưu Tiên động tầng 6
+map	留仙洞四层	Lưu Tiên động tầng 4
+map	白云洞迷宫	Bạch Vân động
+map	白水洞迷宫	Bạch Thủy động
+map	百花厅	Bách Hoa đình
+map	石鼓镇	Thạch Cổ trấn
+map	神仙洞迷宫	Thần Tiên động
+map	神农架	Miêu Lĩnh
+map	祥云洞一层	Tường Vân động tầng 1
+map	祥云洞三层	Tường Vân động tầng 3
+map	祥云洞二层	Tường Vân động tầng 2
+map	祥云洞五层	Tường Vân động tầng 5
+map	祥云洞四层	Tường Vân động tầng 4
+map	祭祖厅	Tế tổ đường
+map	禁地迷宫	Mê cung cấm địa
+map	秦始皇陵地下	Lăng Tần Thủy Hoàng
+map	秦始皇陵地下一层	Lăng Tần Thủy Hoàng
+map	秦始皇陵地下三层	Tần Lăng tầng 3
+map	秦始皇陵地下二层	Tần Lăng tầng 2
+map	秦陵	Tần Lăng
+map	稻香村	Đạo Hương thôn
+map	竹丝洞一层	Trúc Tơ động tầng 1
+map	竹丝洞三层	Trúc Tơ động tầng 3
+map	竹丝洞二层	Trúc Tơ động tầng 2
+map	紫微殿	Tử Vi điện
+map	紫霄大殿	Tử Tiêu đại điện
+map	经皇洞迷宫	Kinh Hoàng động
+map	罗汉堂	La Hán Đường
+map	罗霄山	La Tiêu sơn
+map	羊角洞迷宫	Dương Giác động
+map	翠烟	Thúy Yên môn
+map	翠烟弟子房	phòng Đệ tử
+map	翠烟楼	Thúy Yên Lầu
+map	翠烟门	Thúy Yên môn
+map	老虎洞迷宫	Lão Hổ động
+map	芙蓉洞迷宫	Phù Dung động
+map	苗岭	Miêu Lĩnh
+map	荐菊洞密宫	Tiến Cúc động
+map	药王洞一层	Dược Vương động tầng 1
+map	药王洞三层	Dược Vương động tầng 3
+map	药王洞二层	Dược Vương động tầng 2
+map	药王洞四层	Dược Vương động tầng 4
+map	药王谷	Dược Vương Cốc
+map	藏经阁	Tàng Kinh Các
+map	蚩尤洞迷宫	Khoả Lang động
+map	蜀冈山	Thục Cương sơn
+map	衡山大厅	Hoành Sơn đại đình
+map	衡山派	Hoành Sơn Phái
+map	襄阳	Tương Dương
+map	襄阳城衙门秘道	Mật đạo Nha môn Tương Dương
+map	西山村	Tây Sơn thôn
+map	见性峰山洞	Kiến Tính Phong sơn động
+map	议事大厅	Phòng nghị sự
+map	讲经堂	Giảng Kinh Đường
+map	赤蝎寨	Xích Yết trại
+map	轩辕洞迷宫	Cán Viên động
+map	达摩堂	Đạt Ma Đường
+map	金光洞迷宫	Kim Quang động
+map	金蛇寨	Kim Xà trại
+map	铁塔迷宫1	Thiết tháp tầng 1
+map	铁塔迷宫2	Thiết tháp tầng 2
+map	铁塔迷宫3	Thiết tháp tầng 3
+map	铁塔迷宫第一层	Thiết tháp tầng 1
+map	铁塔迷宫第三层	Thiết tháp tầng 3
+map	铁塔迷宫第二层	Thiết tháp tầng 2
+map	银蟾寨	Ngân Thiềm trại
+map	锁云洞迷宫	Tỏa Vân động
+map	长江源头	Trường Giang Nguyên Đầu
+map	门楼	Môn lầu
+map	阳中洞迷宫	Dương Trung động
+map	雁石洞迷宫	Nhạn Thạch động
+map	雁荡山	Nhạn Đãng sơn
+map	雅室1	Nhã thất 1
+map	雅室2	Nhã thất 2
+map	雪豹洞一层	Tuyết Báo động tầng 1
+map	雪豹洞七层	Tuyết Báo động tầng 7
+map	雪豹洞三层	Tuyết Báo động tầng 3
+map	雪豹洞二层	Tuyết Báo động tầng 2
+map	雪豹洞五层	Tuyết Báo động tầng 5
+map	雪豹洞八层	Tuyết Báo động tầng 8
+map	雪豹洞六层	Tuyết Báo động tầng 6
+map	雪豹洞四层	Tuyết Báo động tầng 4
+map	雪豹洞迷宫	Tuyết Báo động tầng 8
+map	青城山	Thanh Thành sơn
+map	青蜈寨	Thanh Ngô trại
+map	青螺岛	Thanh Loa đảo
+map	青螺岛山洞	Thanh Loa đảo sơn động
+map	飞天洞迷宫	Phi Thiên động
+map	鸡冠洞迷宫	Mê cung Kê Quán động
+map	黄河源头	Hoàng Hà Nguyên Đầu
+map	龙宫洞迷宫	Long Cung động
+map	龙泉村	Long Tuyền thôn
+map	龙眼洞迷宫	Long Nhãn động
+map	龙虎殿	Long Hổ điện
+map	龙门镇	Long Môn trấn
+skill	skill_302	Bạo Vũ Lê Hoa
+skill	skill_318	Đạt Ma Độ Giang
+skill	skill_319	Hoành Tảo Thiên Quân
+skill	skill_321	Vô Tướng Trảm
+skill	skill_322	Phá Thiên Trảm
+skill	skill_323	Truy Tinh Trục Nguyệt
+skill	skill_325	Truy Phong Quyết
+skill	skill_328	Tam Nga Tề Tuyết
+skill	skill_332	Phổ Độ Chúng Sinh
+skill	skill_336	Băng Tung Vô Ảnh
+skill	skill_337	Băng Tâm Tiên Tử
+skill	skill_339	Nhiếp Hồn Nguyệt Ảnh
+skill	skill_342	Cửu Cung Phi Tinh
+skill	skill_351	Loạn Hoàn Kích
+skill	skill_353	Âm Phong Thực Cốt
+skill	skill_355	Huyền Âm Trảm
+skill	skill_357	Phi Long Tại Thiên
+skill	skill_359	Thiên Hạ Vô Cẩu
+skill	skill_361	Vân Long Kích
+skill	skill_362	Thiên Ngoại Lưu Tinh
+skill	skill_365	Thiên Địa Vô Cực
+skill	skill_368	Nhân Kiếm Hợp Nhất
+skill	skill_372	Ngạo Tuyết Tiêu Phong
+skill	skill_375	Lôi Động Cửu Thiên
+skill	skill_380	Phong Sương Toái Ảnh
+skill	skill_390	Đoạn Cân Hủ Cốt
+skill	skill_391	Nhiếp Hồn Loạn Tâm
+skill	skill_392	Thúc Phược Chú
+skill	skill_394	Túy Tiên Tà Cốt
+skill	skill_708	Đảo Hư Thiên
+skill	skill_709	Đại Thừa Như Lai Chú
+skill	skill_710	Mê Ảnh Tung
+skill	skill_711	Hấp Tinh Yểm
+skill	skill_712	Bế Nguyệt Phất Trần
+skill	skill_713	Ngự Tuyết Ẩn
+skill	skill_714	Hỗn Thiên Khí Công
+skill	skill_715	Ma Âm Phệ Phách
+skill	skill_716	Xuất Ứ Bất Nhiễm
+skill	skill_717	Lưỡng Nghi Chân Khí
+skill	skill_1055	Đại Lực Kim Cang Chưởng
+skill	skill_1056	Vi Đà Hiến Xử
+skill	skill_1057	Tam Giới Quy Thiền
+skill	skill_1058	Hào Hùng Trảm
+skill	skill_1059	Tung Hoành Bát Hoang
+skill	skill_1060	Bá Vương Tam Kim
+skill	skill_1061	Kiếm Hoa Vãn Tinh
+skill	skill_1062	Băng Vũ Lạc Tinh
+skill	skill_1063	Băng Tước Hoạt Kỳ
+skill	skill_1064	Băng Ngưng Hàn Yên
+skill	skill_1065	Thủy Anh Mạn Tú
+skill	skill_1066	Hình Tiêu Cốt Lập
+skill	skill_1067	U Hồn Phệ Ảnh
+skill	skill_1069	Vô Ảnh Xuyên
+skill	skill_1070	Thiết Liên Tứ Sát
+skill	skill_1071	Càn Khôn Nhất Trịch
+skill	skill_1072	Ngũ Diệu Càn Khôn
+skill	skill_1073	Thời Thừa Lục Long
+skill	skill_1074	Bổng Huỳnh Lược Địa
+skill	skill_1075	Giang Hải Nộ Lan
+skill	skill_1076	Tật Hỏa Liệu Nguyên
+skill	skill_1077	Hào Hùng Trảm Địa Liệt
+skill	skill_1078	Tạo Hóa Thái Thanh
+skill	skill_1079	Kiếm Thùy Tinh Hà
+skill	skill_1080	Cửu Thiên Cương Phong
+skill	skill_1081	Thiên Lôi Chấn Nhạc
+skill	skill_267	Tam Hoàn Sáo Nguyệt
+skill	skill_269	Băng Tâm Trọc Ảnh
+skill	skill_271	Long Trảo Hổ Trảo
+skill	skill_273	Như Lai Thiên Diệp
+skill	skill_274	Giáng Long Chưởng
+skill	skill_275	Sương Ngạo Côn Lôn
+skill	skill_277	Hoạt Bất Lưu Thủ
+skill	skill_282	Thanh Âm Phạn Xướng
+skill	skill_303	Độc Thích Cốt
+skill	skill_324	Thừa Long Quyết
+skill	skill_341	Tán Hoa Tiêu
+skill	skill_343	Xuyên Tâm Thích
+skill	skill_345	Hàn Băng Thích
+skill	skill_347	Địa Diệm Hỏa
+skill	skill_349	Lôi Kích Thuật
+skill	skill_356	Xuyên Y Phá Giáp
+skill	skill_360	Tiêu Diêu Công
+skill	skill_364	Bi Tô Thanh Phong
+skill	skill_384	Bách Độc Xuyên Tâm
+skill	skill_385	Kinh Lôi Phá Thiên
+skill	skill_393	Bắc Minh Đáo Hải
+skill	skill_630	Huyền Thiên Vô Cực
+skill	skill_1110	Tích Lịch Loạn Hoàn Kích
+skill	skill_1114	Ngọc Tuyền Tẩy Trần

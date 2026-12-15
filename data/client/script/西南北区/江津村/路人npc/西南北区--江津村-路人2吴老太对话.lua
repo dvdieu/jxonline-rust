@@ -1,7 +1,14 @@
-----Î÷ÄÏ±±Çø ½­½ò´å Â·ÈË2ÎâÀÏÌ«¶Ô»°
+ï»¿----è¥¿å—åŒ—åŒº æ±Ÿæ´¥æ‘ è·¯äºº2å´è€å¤ªå¯¹è¯
+
+Include("\\script\\task\\newtask\\branch\\zhengpai\\branch_zhengpaitasknpc.lua")
+Include("\\script\\task\\newtask\\newtask_head.lua")
+
 
 function main(sel)
-
-Say("ÎâÀÏÌ«£ºÎÒËäÈ»Ã»ÓĞ¶ù×Ó£¬¿ÉÊÇÑøÁË¸öĞ¢Ë³µÄºÃ¹ëÅ®£¬½Ö·»¶¼ËµÎÒÀÏÆÅ×ÓÓĞ¸£Æø¡£",0)
-
+	Uworld1051 = nt_getTask(1051)
+	if ( Uworld1051 ~= 0 ) then
+		branch_wulaotai()
+	else
+		Say("Tuy ta khÃ´ng cÃ³ con trai, nhÆ°ng Ä‘Ã£ cÃ³ má»™t Ä‘á»©a con gÃ¡i ngoan hiá»n hiáº¿u thuáº­n, ngÆ°á»i ta Ä‘á»u nÃ³i bÃ  nhÃ  ta cÃ³ phÃºc!",0)
+	end
 end;

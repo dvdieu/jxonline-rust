@@ -1,7 +1,62 @@
 //! Vietnamese localization (Võ Lâm Truyền Kỳ) for client-displayed game data:
 //! map names, skills, NPCs, equipment/items, NPC dialogs, options, and system messages.
 
+use std::collections::HashMap;
+use std::sync::OnceLock;
+
 use crate::dialog_ui::strip_jx_tags;
+
+#[derive(Default)]
+struct ViDict {
+    skills: HashMap<String, String>,
+    npcs: HashMap<String, String>,
+    items: HashMap<String, String>,
+    maps: HashMap<String, String>,
+}
+
+static VI_DICT: OnceLock<ViDict> = OnceLock::new();
+
+/// Load the comprehensive official VLTK 1 Vietnamese dictionary (`settings/vi_dict.tsv`)
+/// extracted from `vltk_core.pak` (TCVN3 -> UTF-8) covering all skills, NPCs, items, and maps.
+pub fn load_dict(files: &crate::files::Files) {
+    let Some(path) = files.find(r"\settings\vi_dict.tsv") else {
+        return;
+    };
+    let Ok(text) = std::fs::read_to_string(path) else {
+        return;
+    };
+    let mut dict = ViDict::default();
+    for line in text.lines() {
+        let mut cols = line.splitn(3, '\t');
+        let (Some(kind), Some(cn), Some(vn)) = (cols.next(), cols.next(), cols.next()) else {
+            continue;
+        };
+        let cn = cn.trim();
+        let vn = vn.trim();
+        if cn.is_empty() || vn.is_empty() {
+            continue;
+        }
+        match kind {
+            "skill" => { dict.skills.insert(cn.to_string(), vn.to_string()); }
+            "npc" => { dict.npcs.insert(cn.to_string(), vn.to_string()); }
+            "item" => { dict.items.insert(cn.to_string(), vn.to_string()); }
+            "map" => { dict.maps.insert(cn.to_string(), vn.to_string()); }
+            _ => {}
+        }
+    }
+    bevy::log::info!(
+        "vi_dict loaded: {} skills, {} npcs, {} items, {} maps",
+        dict.skills.len(),
+        dict.npcs.len(),
+        dict.items.len(),
+        dict.maps.len()
+    );
+    let _ = VI_DICT.set(dict);
+}
+
+fn dict() -> Option<&'static ViDict> {
+    VI_DICT.get()
+}
 
 pub fn has_cjk(s: &str) -> bool {
     s.chars().any(|c| ('\u{3400}'..='\u{9FFF}').contains(&c))
@@ -126,12 +181,55 @@ pub fn map_name(raw: &str) -> String {
         "蜀冈山" => "Thục Cương Sơn",
         "荐菊洞密宫" => "Mật Cung Tiến Cúc Động",
         "灵谷洞密宫" => "Mật Cung Linh Cốc Động",
-        _ => return key.to_string(),
+        "黄河源头" => "Hoàng Hà Nguyên Đầu",
+        "冰穴迷宫" => "Băng Huyệt Mê Cung",
+        "见性峰山洞" => "Kiến Tính Phong Sơn Động",
+        "快活林迷宫" => "Khoái Hoạt Lâm Mê Cung",
+        "药王谷" => "Dược Vương Cốc",
+        "药王洞一层" => "Dược Vương Động Tầng 1",
+        "雪豹洞一层" => "Tuyết Báo Động Tầng 1",
+        "千寻塔一层" => "Thiên Tầm Tháp Tầng 1",
+        "点苍山" => "Điểm Thương Sơn",
+        "罗霄山" => "La Tiêu Sơn",
+        "武夷山" => "Vũ Di Sơn",
+        "雁荡山" => "Nhạn Đãng Sơn",
+        "清溪洞迷宫" => "Thanh Khê Động",
+        "武陵洞迷宫" => "Vũ Lăng Động",
+        "古阳洞迷宫" => "Cổ Dương Động",
+        "冰河洞迷宫" => "Băng Hà Động",
+        "芙蓉洞迷宫" => "Phù Dung Động",
+        "无名洞迷宫" => "Vô Danh Động",
+        "飞天洞迷宫" => "Phi Thiên Động",
+        "阳中洞迷宫" => "Dương Trung Động",
+        "秦始皇陵地下二层" => "Tần Thủy Hoàng Lăng Tầng 2",
+        "秦始皇陵地下三层" => "Tần Thủy Hoàng Lăng Tầng 3",
+        "沙漠地表" => "Sa Mạc Địa Biểu",
+        "沙漠山洞1" => "Sa Mạc Sơn Động 1",
+        "沙漠山洞2" => "Sa Mạc Sơn Động 2",
+        "沙漠山洞3" => "Sa Mạc Sơn Động 3",
+        "临渝关" => "Lâm Du Quan",
+        "长白山脚" => "Chân Núi Trường Bạch",
+        "长白山南" => "Trường Bạch Sơn Nam",
+        "长白山北麓" => "Trường Bạch Sơn Bắc",
+        "风陵渡" => "Bến Thuyền Phong Lăng Độ",
+        "莫高窟" => "Mạc Cao Quật",
+        "漠北草原" => "Mạc Bắc Thảo Nguyên",
+        _ => {
+            if let Some(vn) = dict().and_then(|d| d.maps.get(key)) {
+                return vn.clone();
+            }
+            return key.to_string();
+        }
     };
     translated.to_string()
 }
 
 pub fn skill_name(id: u16, raw: &str) -> String {
+    if let Some(d) = dict() {
+        if let Some(vn) = d.skills.get(&format!("id:{id}")).or_else(|| d.skills.get(raw.trim())) {
+            return vn.clone();
+        }
+    }
     let vi = match id {
         1 => "Trường Binh Vật Lý Công Kích",
         2 => "Viễn Trình Vật Lý Công Kích",
@@ -346,6 +444,9 @@ pub fn npc_name(raw: &str) -> String {
     if s.is_empty() || !has_cjk(s) {
         return s.to_string();
     }
+    if let Some(vn) = dict().and_then(|d| d.npcs.get(s)) {
+        return vn.clone();
+    }
     if let Some(exact) = npc_exact(s) {
         return exact.to_string();
     }
@@ -353,6 +454,9 @@ pub fn npc_name(raw: &str) -> String {
     let trimmed_digits = s.trim_end_matches(|c: char| c.is_ascii_digit());
     if !trimmed_digits.is_empty() && trimmed_digits.len() < s.len() {
         let suffix = &s[trimmed_digits.len()..];
+        if let Some(vn) = dict().and_then(|d| d.npcs.get(trimmed_digits)) {
+            return format!("{vn} {suffix}");
+        }
         if let Some(exact) = npc_exact(trimmed_digits) {
             return format!("{exact} {suffix}");
         }
@@ -637,11 +741,17 @@ pub fn item_name(raw: &str) -> String {
             return format!("{num} lượng");
         }
     }
+    if let Some(vn) = dict().and_then(|d| d.items.get(s)) {
+        return vn.clone();
+    }
     if let Some(exact) = item_exact(s) {
         return exact.to_string();
     }
     // Handle female suffix "（女）"
     if let Some(base) = s.strip_suffix("（女）") {
+        if let Some(vn) = dict().and_then(|d| d.items.get(base)) {
+            return format!("{vn} (Nữ)");
+        }
         if let Some(exact) = item_exact(base) {
             return format!("{exact} (Nữ)");
         }
@@ -1441,5 +1551,31 @@ pub fn login_status(raw: &str) -> String {
         "fail login first" => "Vui lòng đăng nhập trước!".to_string(),
         "fail empty" => "Vui lòng nhập đầy đủ thông tin!".to_string(),
         other => other.to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::Path;
+
+    #[test]
+    fn loads_official_vi_dict_and_translates_skills_npcs_items_maps() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/client");
+        if !root.is_dir() {
+            return;
+        }
+        let files = crate::files::Files::scan(&root);
+        load_dict(&files);
+        let d = dict().expect("vi_dict loaded");
+        assert!(d.skills.len() >= 400, "expected >=400 skill entries, got {}", d.skills.len());
+        assert!(d.npcs.len() >= 400, "expected >=400 npc entries, got {}", d.npcs.len());
+        assert!(d.items.len() >= 700, "expected >=700 item entries, got {}", d.items.len());
+        assert!(d.maps.len() >= 200, "expected >=200 map entries, got {}", d.maps.len());
+
+        assert!(!has_cjk(&skill_name(3, "少林剑法")));
+        assert!(!has_cjk(&npc_name("东北虎")));
+        assert!(!has_cjk(&item_name("龙泉剑")));
+        assert!(!has_cjk(&map_name("秦始皇陵地下一层")));
     }
 }

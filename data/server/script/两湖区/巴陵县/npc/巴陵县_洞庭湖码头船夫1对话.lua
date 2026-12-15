@@ -1,38 +1,36 @@
---Á½ºşÇø °ÍÁêÏØ ¶´Í¥ºşÂëÍ·´¬·ò1¶Ô»°
+ï»¿--ä¸¤æ¹–åŒº å·´é™µå¿ æ´åº­æ¹–ç å¤´èˆ¹å¤«1å¯¹è¯
+-- Update: Dan_Deng(2003-08-21) é™ä½å‡ºæ‘ç­‰çº§è¦æ±‚ä¸º5çº§
 
 function main(sel)
-Say("´¬·ò£ºÎÒ´ÓĞ¡¾ÍÔÚºş±ß³¤´ó£¬ÎÒÒ¯Ò¯ºÍÎÒµù¶¼ÊÇÓæÃñ£¬Õâ¶´Í¥ºşÇø¾ÍÃ»ÓĞÎÒ²»ÊìµÄµØ·½¡£ÄãÒª×ø´¬Âğ£¿", 2, "È¥ÌìÍõµº/yes", "²»×ø/no");
+	Say("Cáº£ Ä‘á»i ta Ä‘á»u sá»‘ng vá»›i sÃ´ng nÆ°á»›c! Äá»™ng ÄÃ¬nh há»“ khÃ´ng chá»— nÃ o ta khÃ´ng biáº¿t! KhÃ¡ch quan muá»‘n Ä‘i Ä‘Ã¢u?", 2, "Äi ThiÃªn VÆ°Æ¡ng Ä‘áº£o /yes", "KhÃ´ng ngá»“i/no")
 end;
 
 function yes()
-if (GetLevel() >= 10) then						--µÈ¼¶´ïµ½Ê®¼¶
-	if (GetFaction() == "ÌìÍõ°ï") then				--Èç¹ûÍæ¼ÒÊÇÌìÍõ°ïµÜ×Ó£¬×ø´¬²»ÊÕÇ®
-		Say("´¬·ò£ºÔ­À´ÊÇÌìÍõ°ïµÄĞÖµÜ£¬·ÅĞÄºÃÁË£¬ÎÒÃâ·ÑËÍĞÖµÜÈ¥£¡", 1, "¶àĞ»ÁË/ok1")
-	else	
-		Say("´¬·ò£ºÓ´£¬ÄÇ¿É²»ÊÇÑ°³£ÈËÈ¥µÄµØ·½£¬È¥¿ÉÒÔ£¬ÄãµÃ¶à¸øĞ©Òø×Ó¡£", 1, "ºÃ°É/ok2")
+	if (GetLevel() >= 5) then						--ç­‰çº§è¾¾åˆ°åçº§
+		if (GetFaction() == "tianwang") then				--å¦‚æœç©å®¶æ˜¯å¤©ç‹å¸®å¼Ÿå­ï¼Œåèˆ¹ä¸æ”¶é’±
+			Say("Huynh Ä‘á»‡ cá»§a ThiÃªn VÆ°Æ¡ng bang thÃ¬ Ä‘i thuyá»n miá»…n phÃ­!", 1, "Xin Ä‘a táº¡ /ok1")
+		else	
+			Say("NÆ¡i Ä‘Ã³ hiá»ƒm nguy láº¯m! Náº¿u khÃ¡ch quan muá»‘n Ä‘i xin cho thÃªm Ã­t tiá»n!", 1, "ÄÆ°á»£c. /ok2")
+		end
+	else		
+		Talk(1,"","Xin lá»—i! NgÆ°Æ¡i chÆ°a Ä‘áº¿n cáº¥p 5, khÃ´ng Ä‘á»§ sá»©c ngá»“i thuyá»n Ä‘Ã¢u!")
 	end
-else		
-	Say("´¬·ò£º¶Ô²»Æğ£¬Ã»µ½Ê®¼¶µÄĞÂÊÖ²»ÄÜ×ø´¬³ö´å¡£", 0)
-end
 end;
-
 
 function no()
 end;
 
-
 function ok1()
 NewWorld(59, 1425, 3472)
-SetFightState(0)					--×ª»»Îª·ÇÕ½¶·×´Ì¬
+SetFightState(0)					--è½¬æ¢ä¸ºéæˆ˜æ–—çŠ¶æ€
 end;
 
-
 function ok2()
-if (GetCash() >= 100) then							--²Î¿¼Öµ
+if (GetCash() >= 100) then							--å‚è€ƒå€¼
 	Pay(100)
 	NewWorld(59, 1425, 3472)
-	SetFightState(0)							--×ª»»Îª·ÇÕ½¶·×´Ì¬	
+	SetFightState(0)							--è½¬æ¢ä¸ºéæˆ˜æ–—çŠ¶æ€	
 else
-	Say("´¬·ò£ºÎÒ¿É²»ÄÜ°×ÅÜÒ»´Î´¬¡£", 0)		
+	Say("ÄÆ°a ngÆ°Æ¡i Ä‘i cÃ´ng khÃ´ng váº­y gia Ä‘Ã¬nh ta cháº¿t Ä‘Ã³i Ã ?", 0)		
 end
 end;

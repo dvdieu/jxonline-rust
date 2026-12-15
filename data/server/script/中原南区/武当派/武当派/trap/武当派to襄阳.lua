@@ -1,8 +1,9 @@
---ÖĞÔ­ÄÏÇø Îäµ±ÅÉtoÏåÑô
---Trap ID£ºÖĞÔ­ÄÏÇø 53
+ï»¿--ä¸­åŸå—åŒº æ­¦å½“æ´¾toè¥„é˜³
+--Trap IDï¼šä¸­åŸå—åŒº 53
 
 function main(sel)
 
+SetFightState(1);
 NewWorld(78, 1550, 2916);
 
 end;

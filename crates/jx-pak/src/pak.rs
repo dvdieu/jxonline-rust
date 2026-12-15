@@ -7,9 +7,10 @@ use crate::ucl::nrv2b_decompress;
 const SIGNATURE: &[u8; 4] = b"PACK";
 const TYPE_NONE: u32 = 0x0000_0000;
 const TYPE_UCL: u32 = 0x0100_0000;
+const TYPE_UCL_NEW: u32 = 0x2000_0000;
 const TYPE_FILTER: u32 = 0xff00_0000;
 const TYPE_FRAME: u32 = 0x1000_0000;
-const TYPE_METHOD: u32 = 0x0f00_0000;
+const TYPE_METHOD: u32 = 0x2f00_0000;
 
 #[derive(Debug)]
 struct IndexEntry {
@@ -62,6 +63,18 @@ impl PakFile {
         })
     }
 
+    pub fn len(&self) -> usize {
+        self.index.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.index.is_empty()
+    }
+
+    pub fn entry_ids(&self) -> impl Iterator<Item = u32> + '_ {
+        self.index.iter().map(|e| e.id)
+    }
+
     pub fn read_id(&mut self, id: u32) -> Result<Option<Vec<u8>>, String> {
         let Some(pos) = self.index.binary_search_by_key(&id, |e| e.id).ok() else {
             return Ok(None);
@@ -95,7 +108,7 @@ impl PakFile {
                 }
                 Ok(Some(compressed))
             }
-            TYPE_UCL => nrv2b_decompress(&compressed, raw_size).map(Some),
+            TYPE_UCL | TYPE_UCL_NEW => nrv2b_decompress(&compressed, raw_size).map(Some),
             other => Err(format!(
                 "unsupported compression {other:#x} in {}",
                 self.path.display()
@@ -252,7 +265,7 @@ fn unpack_frames(src: &[u8], method: u32) -> Result<Vec<u8>, String> {
         pos += csize;
         let data = if size < 0 {
             chunk.to_vec()
-        } else if method == TYPE_UCL {
+        } else if method == TYPE_UCL || method == TYPE_UCL_NEW {
             nrv2b_decompress(chunk, size as usize)?
         } else if method == TYPE_NONE {
             chunk.to_vec()

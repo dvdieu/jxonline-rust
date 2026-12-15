@@ -1,22 +1,14 @@
---description: �䵱ɽ �����Թ�����
+﻿--description: 武当山 井底迷宫敌人　武当入门任务
 --author: yuanlan	
 --date: 2003/5/14
-
-
-Include("wdenemy01_Default.lua")
-Include("wdenemy01_UTask_5.lua")
-
+-- Update: Dan_Deng(2003-08-17)
 
 function OnDeath()
-
-UTask_wd = GetTask(5);
-
-if (UTask_wd == 5) then	
-	wdenemy01_UTask_5()					
-else
-	wdenemy01_Default()
-end;
-	
+	UTask_world31 = GetByte(GetTask(31),1)
+	if (UTask_world31 == 5) and (HaveItem(65) == 0) and (random(0,99) < 66) then
+		AddEventItem(65)
+		Msg2Player("Tìm thấy thùng gỗ. ")
+--		SetTask(5, 8)
+		AddNote("Tìm thấy thùng gỗ dưới đáy giếng. ")
+	end
 end;	
-
-

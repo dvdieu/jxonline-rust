@@ -1,22 +1,13 @@
---description: ������ ������ɽ������
+﻿--description: 天王帮 天王岛山洞敌人
 --author: yuanlan	
 --date: 2003/4/24
-
-
-Include("twenemy01_Default.lua")
-Include("twenemy01_UTask_12.lua")
-
+-- Update: Dan_Deng(2003-08-16)
 
 function OnDeath()
-
-UTask_tw = GetTask(3);
-
-if (UTask_tw == 12) then	
-	twenemy01_UTask_12()					
-else
-	twenemy01_Default()
-end;
-	
+	UTask_tw = GetTask(3)
+	if (UTask_tw == 10*256+20) and (GetItemCount("Kê Huyết Thạch ") < 3) then
+		AddEventItem(91)
+		Msg2Player("Được một viên Kê Huyết Thạch ")
+		AddNote("Trong sơn động đảo Thiên Vương tìm được một viên Kê Huyết Thạch. ")
+	end
 end;	
-
-

@@ -1,55 +1,34 @@
---description: Îäµ±ÅÉ³öÊ¦ÈÎÎñ Îäµ±É½±¦Ïä3
+ï»¿--description: æ­¦å½“æ´¾å‡ºå¸ˆä»»åŠ¡ æ­¦å½“å±±å®ç®±3
 --author: yuanlan	
 --date: 2003/5/17
-
+-- Update: Dan_Deng(2003-08-17)
 
 function main()
-
-UTask_wd = GetTask(5);
-UTask_wdsub02 = GetTask(17);
-UTask_wdsub03 = GetTask(18);
-UTask_wdsub04 = GetTask(19);
-
-if (UTask_wd < 62) then	
-Say("Î´½ÓÈÎÎñ£¬ÄãÎŞ·¨´ò¿ª´Ë±¦Ïä¡£", 0)
-end;
-	
-if (UTask_wd == 62) then
-	if (UTask_wdsub04 == 0) then 
-		Say("±¦Ïä£º<color=Red>ÏåÑôÑÃÃÅ<color>ÀïµÄ<color=Red>ÊØ½«<color>ÕûÈÕÖ»ÖªµÀ»¨Ìì¾ÆµØ£¬ÆÛÑ¹°ÙĞÕ£¬ÀÏ°ÙĞÕÔ¹ÉùÔØµÀ£¬´ËµÈ<color=Red>±©Õş<color>£¬Æñ¿É²»³ı£¿", 0)
-		Msg2Player("ÏåÑôÑÃÃÅÀïµÄÊØ½«ÕûÈÕÖ»ÖªµÀ»¨Ìì¾ÆµØ£¬ÆÛÑ¹°ÙĞÕ£¬ÀÏ°ÙĞÕÔ¹ÉùÔØµÀ£¬´ËµÈ±©Õş£¬Æñ¿É²»³ı£¿")
-		SetTask(19, 2)	
-	return	
-	end
-	if (UTask_wdsub04 > 0) and (UTask_wdsub04 < 5)then 
-		Say("±¦Ïä£ºÏåÑô³ÇµÄ°ÙĞÕ»¹Éú»îÔÚ<color=Red>ÏåÑôÑÃÃÅÊØ½«<color>µÄ<color=Red>±©Õş<color>Ö®ÏÂ¡­¡­", 0)
-		Msg2Player("ÏåÑô³ÇµÄ°ÙĞÕ»¹´¦ÔÚË®Éî»ğÈÈÖ®ÖĞ¡­¡­")
-	return	
-	end
-	if (UTask_wdsub04 == 5) then 
-		AddEventItem("Ì«ÇåÕæ¾­")
-		Say("Çå³ıÁËÏåÑô³ÇµÄ<color=Red>±©Õş<color>£¬´ò¿ª±¦Ïä£¬·¢ÏÖÒ»±¾<color=Red>¡¶Ì«ÇåÕæ¾­¡·<color>¡£", 0)
-		Msg2Player("Çå³ıÁËÏåÑô³ÇµÄ±©Õş£¬µÃµ½¡¶Ì«ÇåÕæ¾­¡·Ò»²¿¡£")
-		SetTask(19, 10)
-		if (UTask_wdsub02 == 10) and (UTask_wdsub03 == 10) then 		
-			SetTask(5, 65)	
+	UTask_wd = GetTask(5)
+	UTask_wd60sub = GetByte(GetTask(17),3)
+	if (UTask_wd == 60*256+20) then
+		if (UTask_wd60sub == 0) then
+			Talk(1,"","Báº£o rÆ°Æ¡ng: <color=Red>Thá»§ tÆ°á»›ng<color> trong <color=Red>Nha mÃ´n TÆ°Æ¡ng DÆ°Æ¡ng<color> cáº£ ngÃ y chá»‰ biáº¿t uá»‘ng rÆ°á»£u, á»©c hiáº¿p bÃ¡ tÃ¡nh, lÃ£o bÃ¡ tÃ¡nh oÃ¡n giáº­n, <color=Red>báº¡o chÃ­nh<color> láº§n nÃ y, lÃ m sao diá»‡t Ä‘Æ°á»£c?")
+			Msg2Player("LÃ¡ bÃ¹a trÃªn báº£o rÆ°Æ¡ng á»Ÿ ThÃ¡i Tá»­ nham viáº¿t: Äi cáº£nh cÃ¡o chá»§ tÆ°á»›ng TÆ°Æ¡ng DÆ°Æ¡ng, giÃºp dÃ¢n trá»« Ã¡c. ")
+			SetTask(17, SetByte(GetTask(17),3,2))
+			AddNote("LÃ¡ bÃ¹a trÃªn báº£o rÆ°Æ¡ng á»Ÿ ThÃ¡i Tá»­ nham viáº¿t: Äi cáº£nh cÃ¡o chá»§ tÆ°á»›ng TÆ°Æ¡ng DÆ°Æ¡ng, giÃºp dÃ¢n trá»« Ã¡c. ")
+		elseif (UTask_wd60sub > 0) and (UTask_wd60sub < 5) then
+			Talk(1,"","BÃ¡ tÃ¡nh TÆ°Æ¡ng DÆ°Æ¡ng váº«n sá»‘ng Ä‘Æ°á»£c dÆ°á»›i <color=Red>chÃ­nh sÃ¡ch tÃ n báº¡o<color> cá»§a <color=Red>Thá»§ tÆ°á»›ng<color>.....")
+			Msg2Player("NhÃ¢n dÃ¢n á»Ÿ thÃ nh TÆ°Æ¡ng DÆ°Æ¡ng váº«n trong cáº£nh dáº§u sÃ´i lá»­a bá»ng... ")
+		elseif (UTask_wd60sub == 5) then
+			AddEventItem(71)
+			Talk(1,"","XÃ³a bá» <color=Red>chÃ­nh sÃ¡ch tÃ n báº¡o<color> cá»§a TÆ°Æ¡ng DÆ°Æ¡ng, má»Ÿ Báº£o rÆ°Æ¡ng, láº¥y Ä‘Æ°á»£c 1 quyá»ƒn <color=Red>'ThÃ¡i Thanh ChÃ¢n Kinh'<color>.")
+			Msg2Player("Diá»‡t xong báº¡o quyá»n á»Ÿ thÃ nh TÆ°Æ¡ng DÆ°Æ¡ng, cÃ³ Ä‘Æ°á»£c 1 bá»™ ThÃ¡i Thanh ChÃ¢n Kinh. ")
+			SetTask(17, SetByte(GetTask(17),3,10))
+			AddNote("Má»Ÿ Báº£o rÆ°Æ¡ng cÃ³ Ä‘Æ°á»£c bá»™ ThÃ¡i Thanh ChÃ¢n Kinh ")
+		elseif (UTask_wd60sub == 10) then
+			if (HaveItem(71) == 0) then
+				AddEventItem(71)
+			else
+				Talk(1,"","Báº£o rÆ°Æ¡ng Ä‘Ã£ rá»—ng")
+			end
 		end
-	return	
+	else
+		Talk(1,"","ChÆ°a nháº­n nhiá»‡m vá»¥! Báº¡n khÃ´ng thá»ƒ má»Ÿ Báº£o rÆ°Æ¡ng nÃ y!")
 	end
-	if (UTask_wdsub04 == 10) then 
-		Say("±¦ÏäÒÑ¿Õ¡£", 0)		
-	end		
-end
-
-if (UTask_wd > 62) then	
-Say("±¦ÏäÒÑ¿Õ¡£", 0)
 end;
-
-end;
-
-  	
-
-
-
-
-

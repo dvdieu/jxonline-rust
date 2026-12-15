@@ -25,15 +25,160 @@ strsub = string.sub
 strlen = string.len
 strlower = string.lower
 strupper = string.upper
+gsub = string.gsub
 format = string.format
+getglobal = function(k) return _G[k] end
 floor = math.floor
 ceil = math.ceil
 abs = math.abs
 mod = math.fmod
 random = math.random
-getn = function(t) return #t end
+Random = function(n)
+    if not n or n <= 0 then return 0 end
+    return math.random(0, math.floor(n) - 1)
+end
+getn = function(t) return t and #t or 0 end
 tinsert = table.insert
 tremove = table.remove
+nt_getTask = function(id) return GetTask(id) end
+nt_setTask = function(id, v) return SetTask(id, v) end
+nt_getCamp = function() return GetCamp() end
+GetTong = function() return "", 0 end
+CheckIsCanGet150SkillTask = function() return 0 end
+GetTimerId = function() return 0 end
+GetReputeLevel = function() return 0 end
+GetByte = function(val, idx)
+    val = math.floor(val or 0)
+    idx = math.floor(idx or 1)
+    if idx < 1 or idx > 4 then return 0 end
+    return (val >> ((idx - 1) * 8)) & 0xFF
+end
+SetByte = function(val, idx, b)
+    val = math.floor(val or 0)
+    idx = math.floor(idx or 1)
+    b = math.floor(b or 0) & 0xFF
+    if idx < 1 or idx > 4 then return val end
+    local shift = (idx - 1) * 8
+    local mask = ~(0xFF << shift)
+    return (val & mask) | (b << shift)
+end
+GetBit = function(val, idx)
+    val = math.floor(val or 0)
+    idx = math.floor(idx or 1)
+    if idx < 1 or idx > 32 then return 0 end
+    return (val >> (idx - 1)) & 1
+end
+SetBit = function(val, idx, b)
+    val = math.floor(val or 0)
+    idx = math.floor(idx or 1)
+    if idx < 1 or idx > 32 then return val end
+    local bit = 1 << (idx - 1)
+    if b and b ~= 0 then
+        return val | bit
+    else
+        return val & (~bit)
+    end
+end
+ReturnRepute = function(default_repute, max_level, reduce_rate)
+    local lv = GetLevel()
+    if lv <= (max_level or 0) then return default_repute or 0 end
+    local r = (default_repute or 0) - (lv - max_level) * (reduce_rate or 0)
+    if r < 1 then r = 1 end
+    return r
+end
+allbrother_0801_CheckIsDialog = function() return 0 end
+allbrother_0801_FindNpcTaskDialog = function() return 0 end
+vt06_isactive = function() return 0 end
+tbVNG_LY2011 = { isActive = function() return 0 end }
+tbMasterGift = { getGift = function() end }
+EventSys = {
+    GetType = function()
+        return { OnEvent = function() end }
+    end,
+}
+G_ACTIVITY = { OnMessage = function() end }
+GetLocalDate = function(fmt) return os.date(fmt or "%Y%m%d%H%M") end
+LV120_SKILL_STATE = 2450
+lvl120skill_learn = function()
+    Say("Nhiệm vụ kỹ năng cấp 120 sẽ sớm được mở.", 0)
+end
+NpcName2Replace = function(s) return s or "" end
+GetLastDiagNpc = function() return 0 end
+GetNpcId = function() return 0 end
+GetNpcName = function() return "" end
+CheckStoreBoxState = function() return 0 end
+CalcEquiproomItemCount = function() return 0 end
+GetMateName = function() return "" end
+GetTeamSize = function() return 0 end
+IsCaptain = function() return 0 end
+GetTeam = function() return 0 end
+GetTeamMember = function() return 0 end
+daiyitoushi_main = function()
+    Say("Đái nghệ đầu sư: Hiện tại tính năng chuyển môn phái chưa mở, mong hiệp sĩ chuyên tâm tu luyện võ công bản môn.", 0)
+end
+liqiushui = function()
+    Talk(1, "", "Lệ Thu Thủy: Ngươi chưa đủ điều kiện nhận nhiệm vụ chính tuyến này.")
+end
+PlayMusic = function() end
+KillPlayer = function() end
+wdnpc07_Default = function() Say("Đạo khả đạo, phi thường đạo.", 0) end
+OnCancel = function() end
+PrePay = function(n)
+    n = math.floor(n or 0)
+    if n <= 0 then return 1 end
+    if GetCash() >= n then
+        Pay(n)
+        return 1
+    end
+    return 0
+end
+Skill150Dialog = function() return 0 end
+CreateTaskSay = function(tb)
+    if type(tb) ~= "table" or #tb == 0 then return end
+    local title = tostring(tb[1] or ""):gsub("<dec><npc>", ""):gsub("<dec>", ""):gsub("<npc>", "")
+    local opts = {}
+    for i = 2, #tb do
+        opts[#opts + 1] = tb[i]
+    end
+    Say(title, #opts, opts)
+end
+Describe = function(text, n, ...)
+    Say(tostring(text or ""), n or 0, ...)
+end
+local function __jx_find_global_fn(fn)
+    if type(fn) == "string" then return fn end
+    if type(fn) ~= "function" then return "no" end
+    for k, v in pairs(_G) do
+        if v == fn and type(k) == "string" then
+            return k
+        end
+    end
+    return "no"
+end
+DailogClass = {}
+function DailogClass:new(name)
+    local obj = { szTitleMsg = "", tbOptionList = {}, szNpcName = name or "" }
+    setmetatable(obj, { __index = self })
+    return obj
+end
+function DailogClass:AddOptEntry(title, fn, params)
+    self.tbOptionList[#self.tbOptionList + 1] = { title = title, fn = fn, params = params }
+end
+function DailogClass:Show()
+    local title = tostring(self.szTitleMsg or ""):gsub("<npc>", ""):gsub("<dec>", "")
+    local opts = {}
+    for i = 1, #self.tbOptionList do
+        local e = self.tbOptionList[i]
+        local cb = __jx_find_global_fn(e.fn)
+        opts[i] = tostring(e.title or "") .. "/" .. cb
+    end
+    Say(title, #opts, opts)
+end
+tbDailog = DailogClass
+G_TASK = {
+    OnMessage = function() return 0 end,
+    ExecEx = function() return 0 end,
+}
 "#;
 
 type FnNewState = unsafe extern "C" fn() -> *mut c_void;
@@ -387,7 +532,7 @@ fn call_get_npc_key_data(st: &LuaState, level: i32, style: &str, p1: f64, p2: f6
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum LuaDialog {
     Talk {
         pages: Vec<String>,
@@ -412,8 +557,11 @@ pub struct ScriptOutcome {
     pub dialog: Option<LuaDialog>,
     pub messages: Vec<String>,
     pub skills_changed: bool,
+    pub notes_changed: bool,
     pub warped: Option<(i32, i32, i32)>,
     pub open_shop: Option<i32>,
+    pub open_box: bool,
+    pub open_datau: bool,
 }
 
 struct ScriptCtx<'a> {
@@ -519,6 +667,45 @@ lua_cb!(cb_talk, |ctx, lib, l| {
     0
 });
 
+fn strip_jx_tags(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut chars = s.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c == '<' {
+            let mut tag = String::new();
+            let mut closed = false;
+            for tc in chars.by_ref() {
+                if tc == '>' {
+                    closed = true;
+                    break;
+                }
+                tag.push(tc);
+                if tag.len() > 24 {
+                    break;
+                }
+            }
+            if !closed {
+                out.push('<');
+                out.push_str(&tag);
+            }
+        } else {
+            out.push(c);
+        }
+    }
+    out.trim().to_string()
+}
+
+lua_cb!(cb_add_note, |ctx, lib, l| {
+    if let Some(raw) = read_str(lib, l, 1) {
+        let clean = strip_jx_tags(&raw);
+        if !clean.is_empty() {
+            ctx.player.stats.add_note(&clean);
+            ctx.outcome.notes_changed = true;
+        }
+    }
+    0
+});
+
 lua_cb!(cb_msg2player, |ctx, lib, l| {
     if let Some(msg) = read_str(lib, l, 1) {
         if !msg.trim().is_empty() {
@@ -528,14 +715,31 @@ lua_cb!(cb_msg2player, |ctx, lib, l| {
     0
 });
 
+fn normalize_faction_id(raw: &str) -> &str {
+    match raw.trim() {
+        "少林派" | "shaolin" => "shaolin",
+        "天王帮" | "tianwang" => "tianwang",
+        "唐门" | "tangmen" => "tangmen",
+        "五毒教" | "wudu" => "wudu",
+        "峨嵋派" | "emei" => "emei",
+        "翠烟门" | "cuiyan" => "cuiyan",
+        "丐帮" | "gaibang" => "gaibang",
+        "天忍教" | "tianren" => "tianren",
+        "武当派" | "wudang" => "wudang",
+        "昆仑派" | "kunlun" => "kunlun",
+        other => other,
+    }
+}
+
 lua_cb!(cb_get_faction, |ctx, lib, l| {
-    push_str(lib, l, &ctx.player.stats.faction);
+    let fac = normalize_faction_id(&ctx.player.stats.faction);
+    push_str(lib, l, fac);
     1
 });
 
 lua_cb!(cb_set_faction, |ctx, lib, l| {
     let name = read_str(lib, l, 1).unwrap_or_default();
-    ctx.player.stats.faction = name.trim().to_string();
+    ctx.player.stats.faction = normalize_faction_id(&name).to_string();
     (lib.pushinteger)(l, 1);
     1
 });
@@ -560,6 +764,11 @@ lua_cb!(cb_get_camp, |ctx, lib, l| {
     1
 });
 
+lua_cb!(cb_get_cur_camp, |ctx, lib, l| {
+    (lib.pushinteger)(l, ctx.player.stats.cur_camp as i64);
+    1
+});
+
 lua_cb!(cb_set_camp, |ctx, lib, l| {
     ctx.player.stats.camp = (lib.tointegerx)(l, 1, ptr::null_mut()) as i32;
     0
@@ -570,8 +779,37 @@ lua_cb!(cb_set_cur_camp, |ctx, lib, l| {
     0
 });
 
+lua_cb!(cb_get_rank, |ctx, lib, l| {
+    (lib.pushinteger)(l, ctx.player.stats.rank as i64);
+    1
+});
+
 lua_cb!(cb_set_rank, |ctx, lib, l| {
     ctx.player.stats.rank = (lib.tointegerx)(l, 1, ptr::null_mut()) as i32;
+    0
+});
+
+lua_cb!(cb_get_magic_point, |ctx, lib, l| {
+    (lib.pushinteger)(l, ctx.player.stats.skill_points as i64);
+    1
+});
+
+lua_cb!(cb_add_own_exp, |ctx, lib, l| {
+    let amt = (lib.tointegerx)(l, 1, ptr::null_mut()) as i32;
+    if amt > 0 {
+        ctx.player.stats.add_exp(amt, ctx.tables);
+    }
+    0
+});
+
+lua_cb!(cb_msg2faction, |ctx, lib, l| {
+    let top = (lib.gettop)(l);
+    let idx = if top >= 2 { 2 } else { 1 };
+    if let Some(msg) = read_str(lib, l, idx) {
+        if !msg.trim().is_empty() {
+            ctx.outcome.messages.push(msg);
+        }
+    }
     0
 });
 
@@ -688,9 +926,12 @@ lua_cb!(cb_new_world, |ctx, lib, l| {
     let wid = (lib.tointegerx)(l, 1, ptr::null_mut()) as i32;
     let tx = (lib.tointegerx)(l, 2, ptr::null_mut()) as i32;
     let ty = (lib.tointegerx)(l, 3, ptr::null_mut()) as i32;
-    let mps_x = tx.saturating_mul(32);
-    let mps_y = ty.saturating_mul(32);
-    if ctx.loaded_worlds.contains_key(&wid) {
+    if let Some(&(sx, sy)) = ctx.loaded_worlds.get(&wid) {
+        let (mps_x, mps_y) = if tx == 0 && ty == 0 {
+            (sx, sy)
+        } else {
+            (tx.saturating_mul(32), ty.saturating_mul(32))
+        };
         ctx.player.world = wid;
         ctx.player.x = mps_x;
         ctx.player.y = mps_y;
@@ -702,6 +943,12 @@ lua_cb!(cb_new_world, |ctx, lib, l| {
             .push(format!("Bản đồ {wid} chưa được tải, tạm ở lại bản đồ hiện tại."));
         (lib.pushinteger)(l, 0);
     }
+    1
+});
+
+lua_cb!(cb_is_world_loaded, |ctx, lib, l| {
+    let wid = (lib.tointegerx)(l, 1, ptr::null_mut()) as i32;
+    (lib.pushinteger)(l, if ctx.loaded_worlds.contains_key(&wid) { 1 } else { 0 });
     1
 });
 
@@ -782,12 +1029,40 @@ lua_cb!(cb_sale, |ctx, lib, l| {
 });
 
 lua_cb!(cb_open_box, |ctx, _lib, _l| {
-    ctx.outcome.messages.push("Tính năng rương chứa đồ chưa mở.".into());
+    ctx.outcome.open_box = true;
+    0
+});
+
+lua_cb!(cb_open_datau, |ctx, _lib, _l| {
+    ctx.outcome.open_datau = true;
     0
 });
 
 lua_cb!(cb_noop_zero, |_ctx, lib, l| {
     (lib.pushinteger)(l, 0);
+    1
+});
+
+lua_cb!(cb_get_last_faction_number, |ctx, lib, l| {
+    let num = match ctx.player.stats.faction.as_str() {
+        "少林派" | "shaolin" => 0,
+        "天王帮" | "tianwang" => 1,
+        "唐门" | "tangmen" => 2,
+        "五毒教" | "wudu" => 3,
+        "峨嵋派" | "emei" => 4,
+        "翠烟门" | "cuiyan" => 5,
+        "丐帮" | "gaibang" => 6,
+        "天忍教" | "tianren" => 7,
+        "武当派" | "wudang" => 8,
+        "昆仑派" | "kunlun" => 9,
+        _ => -1,
+    };
+    (lib.pushinteger)(l, num);
+    1
+});
+
+lua_cb!(cb_get_name, |_ctx, lib, l| {
+    push_str(lib, l, "Thiếu hiệp");
     1
 });
 
@@ -828,8 +1103,10 @@ fn register_jx_api(st: &LuaState) {
         ("GetLevel", cb_get_level),
         ("GetSex", cb_get_sex),
         ("GetCamp", cb_get_camp),
+        ("GetCurCamp", cb_get_cur_camp),
         ("SetCamp", cb_set_camp),
         ("SetCurCamp", cb_set_cur_camp),
+        ("GetRank", cb_get_rank),
         ("SetRank", cb_set_rank),
         ("GetTask", cb_get_task),
         ("SetTask", cb_set_task),
@@ -841,8 +1118,14 @@ fn register_jx_api(st: &LuaState) {
         ("AddMagic", cb_add_magic),
         ("DelMagic", cb_del_magic),
         ("HaveMagic", cb_have_magic),
+        ("GetMagicPoint", cb_get_magic_point),
         ("AddMagicPoint", cb_add_magic_point),
+        ("Msg2Faction", cb_msg2faction),
+        ("Msg2SubWorld", cb_msg2player),
+        ("AddGlobalNews", cb_msg2player),
+        ("AddGlobalCountNews", cb_msg2player),
         ("NewWorld", cb_new_world),
+        ("IsWorldLoaded", cb_is_world_loaded),
         ("GetWorldPos", cb_get_world_pos),
         ("SetPos", cb_set_pos),
         ("SetRevPos", cb_set_rev_pos),
@@ -854,24 +1137,49 @@ fn register_jx_api(st: &LuaState) {
         ("AddItem", cb_add_event_item),
         ("DelItem", cb_del_item),
         ("HaveItem", cb_have_item),
+        ("GetItemCount", cb_have_item),
         ("Sale", cb_sale),
         ("OpenBox", cb_open_box),
+        ("OpenDaTau", cb_open_datau),
         ("SetTimer", cb_noop_zero),
         ("StopTimer", cb_noop_zero),
         ("GetRestTime", cb_noop_zero),
         ("SetPropState", cb_noop_zero),
+        ("IncludeLib", cb_noop_zero),
+        ("AddNote", cb_add_note),
+        ("GetLastFactionNumber", cb_get_last_faction_number),
+        ("SetLastFactionNumber", cb_noop_zero),
+        ("AddOwnExp", cb_add_own_exp),
+        ("AddRepute", cb_noop_zero),
+        ("GetRepute", cb_noop_zero),
+        ("LeaveTeam", cb_noop_zero),
+        ("GetLeadLevel", cb_noop_zero),
+        ("GetName", cb_get_name),
     ];
     for &(name, f) in funcs {
         st.register_fn(name, f);
     }
 }
 
+#[allow(dead_code)]
 pub fn run_script(
     root: &DataRoot,
     tables: &PlayerTables,
     loaded_worlds: &HashMap<i32, (i32, i32)>,
     script_vpath: &str,
     func_name: &str,
+    player: &mut ScriptPlayerView,
+) -> Result<ScriptOutcome, String> {
+    run_script_with_arg(root, tables, loaded_worlds, script_vpath, func_name, 0, player)
+}
+
+pub fn run_script_with_arg(
+    root: &DataRoot,
+    tables: &PlayerTables,
+    loaded_worlds: &HashMap<i32, (i32, i32)>,
+    script_vpath: &str,
+    func_name: &str,
+    arg_idx: i64,
     player: &mut ScriptPlayerView,
 ) -> Result<ScriptOutcome, String> {
     let code = root
@@ -899,24 +1207,26 @@ pub fn run_script(
 
     let exec_res = st.exec_chunk(script_vpath, &code);
     let call_res = if exec_res.is_ok() {
-        let cfn = CString::new(func_name).map_err(|_| "invalid function name".to_string())?;
-        unsafe {
-            let ty = (st.lib.getglobal)(st.ptr, cfn.as_ptr());
-            if ty == LUA_TFUNCTION {
-                let nargs = if func_name == "main" {
-                    (st.lib.pushinteger)(st.ptr, 0);
-                    1
+        let trimmed = func_name.trim();
+        if let Some(expr) = trimmed.strip_prefix('#') {
+            st.exec_chunk("dialog_cb", expr)
+        } else if trimmed.contains('(') && trimmed.ends_with(')') {
+            st.exec_chunk("dialog_cb", trimmed)
+        } else {
+            let cfn = CString::new(trimmed).map_err(|_| "invalid function name".to_string())?;
+            unsafe {
+                let ty = (st.lib.getglobal)(st.ptr, cfn.as_ptr());
+                if ty == LUA_TFUNCTION {
+                    (st.lib.pushinteger)(st.ptr, arg_idx);
+                    if (st.lib.pcallk)(st.ptr, 1, 0, 0, 0, ptr::null()) != 0 {
+                        Err(pop_err(st.lib, st.ptr))
+                    } else {
+                        Ok(())
+                    }
                 } else {
-                    0
-                };
-                if (st.lib.pcallk)(st.ptr, nargs, 0, 0, 0, ptr::null()) != 0 {
-                    Err(pop_err(st.lib, st.ptr))
-                } else {
+                    (st.lib.settop)(st.ptr, -2);
                     Ok(())
                 }
-            } else {
-                (st.lib.settop)(st.ptr, -2);
-                Ok(())
             }
         }
     } else {
@@ -944,61 +1254,121 @@ mod tests {
     }
 
     #[test]
-    fn tangmen_script_blocks_under_lv10_and_teaches_skill_45_at_lv10() {
+    fn tangmen_script_blocks_under_lv10_and_requires_sect_entry_quest() {
         let Some(root) = server_data() else { return };
         let tables = PlayerTables::load(&root);
         let mut loaded_worlds = HashMap::new();
         loaded_worlds.insert(53, (50432, 100864));
-        let script = r"\script\两湖区\巴陵县\npc\巴陵县_唐门弟子对话.lua";
+        loaded_worlds.insert(99, (52160, 102368));
+        loaded_worlds.insert(25, (3982 * 32, 5235 * 32));
 
-        // 1. Lv 5 Wood novice -> Talk -> select -> yes -> rejected ("十级"), no skill 45
-        let mut pv5 = ScriptPlayerView {
-            world: 53,
-            x: 50432,
-            y: 100864,
-            stats: {
-                let mut s = CharacterStats::new_wood(&tables);
-                s.level = 5;
-                s
-            },
-        };
-        let out = run_script(&root, &tables, &loaded_worlds, script, "yes", &mut pv5).unwrap();
-        let Some(LuaDialog::Select { text, options }) = out.dialog else {
-            panic!("expected reject Say dialog, got {:?}", out.dialog);
-        };
-        assert!(text.contains("十级"), "unexpected text: {text}");
-        assert!(options.is_empty());
-        assert_eq!(pv5.stats.faction, "");
-        assert_eq!(pv5.stats.have_magic(45), -1);
+        for (wid, pos, script) in [
+            (53, (50432, 100864), r"\script\两湖区\巴陵县\npc\巴陵县_唐门弟子对话.lua"),
+            (99, (52160, 102368), r"\script\西北南区\永乐镇\npc\永乐镇_唐门弟子对话.lua"),
+        ] {
+            // 1. Lv 5 Wood novice -> Talk -> select -> yes -> rejected ("cấp 10"), no skill 45
+            let mut pv5 = ScriptPlayerView {
+                world: wid,
+                x: pos.0,
+                y: pos.1,
+                stats: {
+                    let mut s = CharacterStats::new_wood(&tables);
+                    s.level = 5;
+                    s
+                },
+            };
+            let out = run_script(&root, &tables, &loaded_worlds, script, "yes", &mut pv5).unwrap();
+            let Some(LuaDialog::Select { text, options }) = out.dialog else {
+                panic!("expected reject Say dialog, got {:?}", out.dialog);
+            };
+            assert!(text.contains("cấp 10"), "unexpected text: {text}");
+            assert!(options.is_empty());
+            assert_eq!(pv5.stats.faction, "");
+            assert_eq!(pv5.stats.have_magic(45), -1);
 
-        // 2. Lv 10 Wood -> main (Talk) -> select -> yes -> go -> faction="唐门" + skill 45 added!
-        let mut pv10 = ScriptPlayerView {
-            world: 53,
-            x: 50432,
-            y: 100864,
-            stats: {
-                let mut s = CharacterStats::new_wood(&tables);
-                s.level = 10;
-                s
-            },
-        };
-        let out_main = run_script(&root, &tables, &loaded_worlds, script, "main", &mut pv10).unwrap();
-        assert!(matches!(out_main.dialog, Some(LuaDialog::Talk { callback, .. }) if callback == "select"));
+            // 2. Lv 10 Wood -> recruiter inducts into Tangmen (camp=3, task2=10*256, entry skill 45 only)
+            let mut pv10 = ScriptPlayerView {
+                world: wid,
+                x: pos.0,
+                y: pos.1,
+                stats: {
+                    let mut s = CharacterStats::new_wood(&tables);
+                    s.level = 10;
+                    s
+                },
+            };
+            let out_main = run_script(&root, &tables, &loaded_worlds, script, "main", &mut pv10).unwrap();
+            assert!(matches!(out_main.dialog, Some(LuaDialog::Talk { callback, .. }) if callback == "select"));
 
-        let out_sel = run_script(&root, &tables, &loaded_worlds, script, "select", &mut pv10).unwrap();
-        assert!(matches!(out_sel.dialog, Some(LuaDialog::Select { .. })));
+            let out_sel = run_script(&root, &tables, &loaded_worlds, script, "select", &mut pv10).unwrap();
+            assert!(matches!(out_sel.dialog, Some(LuaDialog::Select { .. })));
 
-        let out_yes = run_script(&root, &tables, &loaded_worlds, script, "yes", &mut pv10).unwrap();
-        let Some(LuaDialog::Select { options, .. }) = out_yes.dialog else {
-            panic!("expected confirm dialog at Lv 10");
-        };
-        assert_eq!(options[0].1, "go");
+            let out_yes = run_script(&root, &tables, &loaded_worlds, script, "yes", &mut pv10).unwrap();
+            let Some(LuaDialog::Select { options, .. }) = out_yes.dialog else {
+                panic!("expected confirm dialog at Lv 10");
+            };
+            assert_eq!(options[0].1, "go");
 
-        let out_go = run_script(&root, &tables, &loaded_worlds, script, "go", &mut pv10).unwrap();
-        assert_eq!(pv10.stats.faction, "唐门");
-        assert!(out_go.skills_changed);
-        assert_eq!(pv10.stats.have_magic(45), 0);
-        assert!(out_go.messages.iter().any(|m| m.contains("唐门") || m.contains("霹雳弹")));
+            let out_go = run_script(&root, &tables, &loaded_worlds, script, "go", &mut pv10).unwrap();
+            assert_eq!(pv10.stats.faction, "tangmen");
+            assert_eq!(pv10.stats.camp, 3);
+            assert_eq!(pv10.stats.cur_camp, 3);
+            assert!(out_go.skills_changed);
+            assert_eq!(pv10.stats.have_magic(45), 0);
+            assert_eq!(pv10.stats.have_magic(43), -1); // Lv.10 sect quest skill NOT granted in village
+            assert_eq!(pv10.stats.tasks.get(&2).copied(), Some(10 * 256));
+
+            // 3. Clicking "Đưa ta về Tổng đàn sư môn ngay!/go" warps to Tangmen (world 25)
+            let out_warp = run_script(&root, &tables, &loaded_worlds, script, "go", &mut pv10).unwrap();
+            assert_eq!(out_warp.warped, Some((25, 3982 * 32, 5235 * 32)));
+        }
+    }
+
+    #[test]
+    fn tianren_script_is_identical_across_all_5_starter_villages() {
+        let Some(root) = server_data() else { return };
+        let tables = PlayerTables::load(&root);
+        let mut loaded_worlds = HashMap::new();
+        loaded_worlds.insert(49, (1644 * 32, 3215 * 32));
+        let villages = [
+            (53, r"\script\两湖区\巴陵县\npc\巴陵县_天忍教徒对话.lua"),
+            (20, r"\script\西南北区\江津村\职能npc\西南北区--江津村-天忍教徒对话.lua"),
+            (99, r"\script\西北南区\永乐镇\npc\永乐镇_天忍教徒对话.lua"),
+            (100, r"\script\中原北区\朱仙镇\npc\朱仙镇_天忍教徒对话.lua"),
+            (101, r"\script\中原南区\稻香村\npc\稻香村_天忍教徒对话.lua"),
+        ];
+        let mut expected_main: Option<LuaDialog> = None;
+        for (wid, script) in villages {
+            let mut pv = ScriptPlayerView {
+                world: wid,
+                x: 50000,
+                y: 100000,
+                stats: {
+                    let mut s = CharacterStats::new_wood(&tables);
+                    s.series = 3; // Hỏa
+                    s.level = 10;
+                    s
+                },
+            };
+            let out_main = run_script(&root, &tables, &loaded_worlds, script, "main", &mut pv).unwrap();
+            if let Some(ref exp) = expected_main {
+                assert_eq!(out_main.dialog.as_ref(), Some(exp), "world {wid} dialog mismatch");
+            } else {
+                expected_main = out_main.dialog.clone();
+            }
+            let out_go = run_script(&root, &tables, &loaded_worlds, script, "go", &mut pv).unwrap();
+            assert_eq!(pv.stats.faction, "tianren", "world {wid}");
+            assert_eq!(pv.stats.camp, 2, "world {wid}");
+            assert_eq!(pv.stats.cur_camp, 2, "world {wid}");
+            assert!(out_go.skills_changed, "world {wid}");
+            assert_eq!(pv.stats.have_magic(135), 0, "world {wid}");
+            assert_eq!(pv.stats.have_magic(145), 0, "world {wid}");
+            assert_eq!(pv.stats.tasks.get(&4).copied(), Some(10 * 256), "world {wid}");
+            assert!(out_go.messages.iter().any(|m| m.contains("Thiên Nhẫn Giáo")));
+
+            let out_warp = run_script(&root, &tables, &loaded_worlds, script, "go", &mut pv).unwrap();
+            assert_eq!(out_warp.warped, Some((49, 1644 * 32, 3215 * 32)), "world {wid}");
+        }
     }
 
     #[test]
@@ -1101,5 +1471,328 @@ mod tests {
         assert!(fin.messages.iter().any(|m| m == "Chúc mừng ngươi đã học thành Khinh Công!"));
         assert_eq!(pv.stats.have_magic(210), 1);
         assert_eq!(pv.stats.tasks.get(&33).copied().unwrap_or(0), 10);
+
+        // Verify Vĩnh Lạc Trấn Võ Sư opens the exact same "Võ Sư:" dialog via shared template
+        let mut pv_yl = ScriptPlayerView {
+            world: 99,
+            x: 52160,
+            y: 102368,
+            stats: CharacterStats::new_wood(&tables),
+        };
+        let o_yl = run_script(
+            &root,
+            &tables,
+            &loaded_worlds,
+            r"\script\西北南区\永乐镇\npc\永乐镇武师.lua",
+            "main",
+            &mut pv_yl,
+        )
+        .unwrap();
+        assert_eq!(o_yl.dialog, o0.dialog);
+    }
+
+    #[test]
+    fn all_10_sect_masters_run_without_vng_event_errors() {
+        let Some(root) = server_data() else { return };
+        let tables = PlayerTables::load(&root);
+        let loaded_worlds = HashMap::new();
+        let masters = [
+            r"\script\两湖区\天王帮\寝宫\npc\twnpc10\twnpc10.lua",
+            r"\script\中原北区\少林派\方丈禅室\npc\路人_方丈玄因.lua",
+            r"\script\中原北区\天忍教\天忍教室内3\npc\trnpc09\trnpc09.lua",
+            r"\script\中原南区\丐帮\丐帮\npc\路人_何人我.lua",
+            r"\script\中原南区\武当派\紫霄大殿\npc\wdnpc02\wdnpc02.lua",
+            r"\script\江南区\五毒教\总寨\npc\路人_教主黑面郎君.lua",
+            r"\script\西北北区\昆仑派\正殿\npc\路人_璇玑子.lua",
+            r"\script\西南北区\唐门\会客大厅\npc\tmnpc07\tmnpc07.lua",
+            r"\script\西南北区\峨嵋派\正殿\npc\emnpc01\emnpc01.lua",
+            r"\script\西南南区\翠烟门\主房\npc\路人_尹含烟.lua",
+        ];
+        for script in masters {
+            let mut pv = ScriptPlayerView {
+                world: 189,
+                x: 51484,
+                y: 101995,
+                stats: {
+                    let mut s = CharacterStats::new_wood(&tables);
+                    s.level = 10;
+                    s
+                },
+            };
+            let out = run_script(&root, &tables, &loaded_worlds, script, "main", &mut pv)
+                .unwrap_or_else(|e| panic!("master {script} failed: {e}"));
+            assert!(out.dialog.is_some(), "master {script} produced no dialog");
+            if let Some(LuaDialog::Select { options, .. }) = out.dialog {
+                // Ensure DailogClass resolved Lua function callbacks (e.g. "oldentence", "common_talk") rather than "no"
+                if let Some((_, cb)) = options.iter().find(|(l, _)| l.contains("thỉnh")) {
+                    assert!(
+                        !cb.is_empty() && cb != "no",
+                        "master {script} unresolved callback: {cb}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn wudu_lv10_sangzhu_accept_and_complete() {
+        let Some(root) = server_data() else { return };
+        let tables = PlayerTables::load(&root);
+        let loaded_worlds = HashMap::new();
+        let script = r"\script\江南区\五毒教\墨蛛寨\npc\路人_桑珠.lua";
+
+        let mut pv = ScriptPlayerView {
+            world: 186,
+            x: 51111,
+            y: 102122,
+            stats: {
+                let mut s = CharacterStats::new_wood(&tables);
+                s.series = 1;
+                s.level = 10;
+                s.faction = "wudu".into();
+                s.tasks.insert(10, 10 * 256);
+                s
+            },
+        };
+
+        // 1. Talking to Tang Châu at Lv.10 offers the Lv.10 quest without crashing on nt_getCamp()
+        let out_main = run_script(&root, &tables, &loaded_worlds, script, "main", &mut pv)
+            .expect("Sangzhu main should not fail");
+        assert!(
+            matches!(out_main.dialog, Some(LuaDialog::Select { ref options, .. }) if options.iter().any(|(_, cb)| cb == "L10_get_yes")),
+            "expected Lv.10 quest Say dialog, got {:?}",
+            out_main.dialog
+        );
+
+        // 2. Accepting sets Task(10) = 10*256 + 10 and records quest note
+        let out_acc = run_script(&root, &tables, &loaded_worlds, script, "L10_get_yes", &mut pv)
+            .expect("L10_get_yes should not fail");
+        assert_eq!(pv.stats.tasks.get(&10).copied(), Some(10 * 256 + 10));
+        assert!(out_acc.notes_changed);
+        assert!(pv.stats.notes.iter().any(|n| n.contains("Tang Châu")));
+
+        // 3. Handing in 10 spiders ("86") + 10 arsenic ("220") advances via GetItemCount(86) & L10_prise
+        pv.stats.event_items.insert("86".into(), 10);
+        pv.stats.event_items.insert("220".into(), 1);
+        let out_check = run_script(&root, &tables, &loaded_worlds, script, "main", &mut pv)
+            .expect("Sangzhu hand-in check should not fail");
+        assert!(
+            matches!(out_check.dialog, Some(LuaDialog::Talk { ref callback, .. }) if callback == "L10_prise"),
+            "expected Talk -> L10_prise, got {:?}",
+            out_check.dialog
+        );
+
+        let out_done = run_script(&root, &tables, &loaded_worlds, script, "L10_prise", &mut pv)
+            .expect("L10_prise should not fail");
+        assert_eq!(pv.stats.tasks.get(&10).copied(), Some(20 * 256));
+        assert!(out_done.skills_changed);
+        assert!(pv.stats.have_magic(62) >= 0, "expected skill 62");
+        assert!(pv.stats.have_magic(60) >= 0, "expected skill 60");
+        assert!(pv.stats.have_magic(67) >= 0, "expected skill 67");
+    }
+
+    #[test]
+    fn all_117_worlds_dialog_npcs_and_callbacks_work() {
+        let Some(root) = server_data() else { return };
+        let tables = PlayerTables::load(&root);
+        let slots = crate::world::load_worlds(&root);
+        let mut loaded_worlds: HashMap<i32, (i32, i32)> = HashMap::new();
+        for s in &slots {
+            loaded_worlds.insert(s.id, (50432, 100864));
+        }
+        let mut total = 0usize;
+        let mut lua_err = Vec::new();
+        let mut empty_out = Vec::new();
+        let mut cb_err = Vec::new();
+        let mut seen_scripts: HashSet<String> = HashSet::new();
+
+        for slot in &slots {
+            let wid = slot.id;
+            let Some(map) = crate::region::load_map(&root, slot) else { continue };
+            for npc in &map.npcs {
+                if npc.kind != 3 {
+                    continue;
+                }
+                total += 1;
+                if npc.script.is_empty() || !seen_scripts.insert(npc.script.clone()) {
+                    continue;
+                }
+                let mut pv = ScriptPlayerView {
+                    world: wid,
+                    x: npc.x,
+                    y: npc.y,
+                    stats: {
+                        let mut s = CharacterStats::new_wood(&tables);
+                        s.level = 150;
+                        s.cash = 1_000_000;
+                        s
+                    },
+                };
+                match run_script(&root, &tables, &loaded_worlds, &npc.script, "main", &mut pv) {
+                    Ok(out) => {
+                        if out.dialog.is_none()
+                            && out.open_shop.is_none()
+                            && !out.open_box
+                            && !out.open_datau
+                            && out.messages.is_empty()
+                            && out.warped.is_none()
+                        {
+                            empty_out.push(format!("[W{wid}] {:?} ({})", npc.name, npc.script));
+                            continue;
+                        }
+                        let cbs: Vec<String> = match &out.dialog {
+                            Some(LuaDialog::Select { options, .. }) => {
+                                options.iter().map(|(_, c)| c.clone()).collect()
+                            }
+                            Some(LuaDialog::Talk { callback, .. }) => vec![callback.clone()],
+                            None => Vec::new(),
+                        };
+                        for (idx, cb) in cbs.iter().enumerate() {
+                            let trimmed = cb.trim();
+                            if trimmed.is_empty()
+                                || matches!(trimmed, "no" | "OnCancel" | "Cancel" | "NoChoice")
+                            {
+                                continue;
+                            }
+                            let mut pv2 = pv.clone();
+                            match run_script_with_arg(
+                                &root,
+                                &tables,
+                                &loaded_worlds,
+                                &npc.script,
+                                trimmed,
+                                idx as i64,
+                                &mut pv2,
+                            ) {
+                                Err(e) => cb_err.push(format!(
+                                    "[W{wid}] {:?} cb={trimmed:?} ({}) -> {e}",
+                                    npc.name, npc.script
+                                )),
+                                Ok(out2) => {
+                                    if matches!(wid, 53 | 20 | 99 | 100 | 101 | 174) {
+                                        if let Some(LuaDialog::Select { options: opts2, .. }) =
+                                            out2.dialog
+                                        {
+                                            for (idx2, (_, cb2)) in opts2.iter().enumerate() {
+                                                let t2 = cb2.trim();
+                                                if t2.is_empty()
+                                                    || matches!(
+                                                        t2,
+                                                        "no" | "OnCancel" | "Cancel" | "NoChoice"
+                                                    )
+                                                {
+                                                    continue;
+                                                }
+                                                let mut pv3 = pv2.clone();
+                                                if let Err(e2) = run_script_with_arg(
+                                                    &root,
+                                                    &tables,
+                                                    &loaded_worlds,
+                                                    &npc.script,
+                                                    t2,
+                                                    idx2 as i64,
+                                                    &mut pv3,
+                                                ) {
+                                                    cb_err.push(format!(
+                                                        "[W{wid}] {:?} cb={trimmed:?}->{t2:?} ({}) -> {e2}",
+                                                        npc.name, npc.script
+                                                    ));
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Err(e) => {
+                        lua_err.push(format!("[W{wid}] {:?} ({}) -> {e}", npc.name, npc.script));
+                    }
+                }
+            }
+        }
+        assert!(total >= 450, "expected >=450 dialog NPCs across all maps, got {total}");
+        assert!(lua_err.is_empty(), "Lua errors in dialog NPCs: {lua_err:#?}");
+        assert!(empty_out.is_empty(), "Empty dialog NPCs: {empty_out:#?}");
+        assert!(cb_err.is_empty(), "Callback errors in dialog NPCs: {cb_err:#?}");
+
+        // End-to-end check on Ba Lăng Huyện key NPCs: Xa Phu, Chủ Tiệm Tạp Hóa, Thuyền Phu.
+        let mk_pv = || ScriptPlayerView {
+            world: 53,
+            x: 51200,
+            y: 102400,
+            stats: {
+                let mut s = CharacterStats::new_wood(&tables);
+                s.level = 50;
+                s.cash = 10_000;
+                s
+            },
+        };
+
+        // 1. Xa Phu warps to Giang Tân Thôn (world 20)
+        let xaphu = r"\script\两湖区\巴陵县\npc\巴陵县_驿站车夫对话.lua";
+        let mut pv = mk_pv();
+        let o1 = run_script(&root, &tables, &loaded_worlds, xaphu, "main", &mut pv).unwrap();
+        let town_cb = match o1.dialog {
+            Some(LuaDialog::Select { options, .. }) => options
+                .into_iter()
+                .find(|(l, _)| l.contains("Thôn trấn"))
+                .expect("Xa Phu should offer Thôn trấn")
+                .1,
+            other => panic!("unexpected Xa Phu main dialog: {other:?}"),
+        };
+        let o2 = run_script_with_arg(&root, &tables, &loaded_worlds, xaphu, &town_cb, 0, &mut pv).unwrap();
+        let giangtan_cb = match o2.dialog {
+            Some(LuaDialog::Select { options, .. }) => options
+                .into_iter()
+                .find(|(l, _)| l.contains("Giang Tân Thôn"))
+                .expect("Xa Phu should offer Giang Tân Thôn")
+                .1,
+            other => panic!("unexpected Xa Phu town list: {other:?}"),
+        };
+        let o3 = run_script_with_arg(&root, &tables, &loaded_worlds, xaphu, &giangtan_cb, 0, &mut pv).unwrap();
+        assert_eq!(o3.warped.map(|(w, _, _)| w), Some(20));
+        assert_eq!(pv.world, 20);
+        assert_eq!(pv.stats.cash, 9_800);
+
+        // 2. Chủ Tiệm Tạp Hóa opens shop 38
+        let taphoa = r"\script\两湖区\巴陵县\npc\巴陵县_杂货店老板对话.lua";
+        let mut pv = mk_pv();
+        let o1 = run_script(&root, &tables, &loaded_worlds, taphoa, "main", &mut pv).unwrap();
+        let shop_cb = match o1.dialog {
+            Some(LuaDialog::Select { options, .. }) => options
+                .into_iter()
+                .find(|(l, _)| l.contains("Giao dịch"))
+                .expect("Tạp Hóa should offer Giao dịch")
+                .1,
+            other => panic!("unexpected Tạp Hóa main dialog: {other:?}"),
+        };
+        let o2 = run_script_with_arg(&root, &tables, &loaded_worlds, taphoa, &shop_cb, 0, &mut pv).unwrap();
+        assert_eq!(o2.open_shop, Some(38));
+
+        // 3. Thuyền Phu sails to Thiên Vương Đảo (world 59)
+        let thuyenphu = r"\script\两湖区\巴陵县\npc\巴陵县_长江码头船夫对话.lua";
+        let mut pv = mk_pv();
+        let o1 = run_script(&root, &tables, &loaded_worlds, thuyenphu, "main", &mut pv).unwrap();
+        let boat_cb = match o1.dialog {
+            Some(LuaDialog::Select { options, .. }) => options
+                .into_iter()
+                .find(|(l, _)| l.contains("Ngồi thuyền"))
+                .expect("Thuyền Phu should offer Ngồi thuyền")
+                .1,
+            other => panic!("unexpected Thuyền Phu main dialog: {other:?}"),
+        };
+        let o2 = run_script_with_arg(&root, &tables, &loaded_worlds, thuyenphu, &boat_cb, 0, &mut pv).unwrap();
+        let tvd_cb = match o2.dialog {
+            Some(LuaDialog::Select { options, .. }) => options
+                .into_iter()
+                .find(|(l, _)| l.contains("Thiên Vương Đảo"))
+                .expect("Thuyền Phu should offer Thiên Vương Đảo")
+                .1,
+            other => panic!("unexpected Thuyền Phu wharf list: {other:?}"),
+        };
+        let o3 = run_script_with_arg(&root, &tables, &loaded_worlds, thuyenphu, &tvd_cb, 0, &mut pv).unwrap();
+        assert_eq!(o3.warped.map(|(w, _, _)| w), Some(59));
+        assert_eq!(pv.world, 59);
     }
 }

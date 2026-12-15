@@ -1,0 +1,255 @@
+﻿SkillId	NameVi	DescVi
+1	Đánh thường (Trường binh)	Tấn công vật lý cơ bản bằng binh khí dài.
+2	Đánh xa (Ám khí)	Tấn công tầm xa cơ bản, không tiêu hao nội lực.
+3	Thiếu Lâm Kiếm pháp	Tăng hiệu quả sử dụng kiếm.
+4	Thiếu Lâm côn pháp	Tăng hiệu quả sử dụng côn.
+5	Thiếu Lâm thương pháp (##)	Tăng hiệu quả sử dụng thương.
+6	Thiếu Lâm đao pháp	Tăng hiệu quả sử dụng đao.
+7	Thiếu Lâm Chùy pháp (##)	Tăng hiệu quả sử dụng chùy.
+8	Thiếu Lâm quyền pháp	Tăng hiệu quả công kích tay không.
+9	Hỗn Nguyên Nhất Khí công	Nhập môn chiêu thức, tăng cường thể lực cho người luyện.
+10	Kim Cang Phục Ma	Võ công nhập môn, tấn công người đơn lẻ.
+11	Hoành Tảo Lục Hợp	Võ công cao cấp, tấn công cùng lúc nhiều đối thủ.
+12	Kim Cang Hộ Thể	Võ công trung cấp, tăng khả năng phòng ngự.
+13	Lập Địa Thành Phật	Thiền ca, có thể giải trừ điểm kinh nghiệm âm
+14	Hàng Long Bất Vũ	Võ công nhập môn, sát thương nhiều đối thủ trong phạm vị nhất định
+15	Bất động Minh Vương	Thiền ca, tăng khả năng chiến đấu
+16	La Hán Trận	Công thủ toàn diện. Phản đòn sát thương rất hiệu nghiệm.
+17	Long Trảo Hổ Trảo (##)	Chiêu thức cao cấp, tấn công đối phương đơn lẻ
+18	Huệ Nhãn chú	Thiền ca, tăng tỷ lệ công kích chính xác.
+19	Ma Ha Vô Lượng	Võ công trung cấp, hiệu quả chiến đấu cực cao.
+20	Sư Tử Hống	Thiền ca, khiến đối phương bị choáng giảm khả năng chiến đấu.
+21	Dịch Cân kinh	Chiêu thức tối cao, tăng toàn bộ kháng tính.
+22	Kim Ba	
+23	Thiên Vương thương pháp	Tăng hiệu quả sử dụng thương.
+24	Thiên Vương đao pháp	Tăng hiệu quả sử dụng đao.
+25	Thánh Vương Đao pháp (##)	
+26	Thiên Vương chùy pháp	Tăng hiệu quả sử dụng chùy.
+27	Thiên Vương Phủ pháp (##)	
+28	Thánh Vương Phủ pháp (##)	
+29	Trảm Long quyết	Chùy pháp nhập môn, khiến đối phương rất khó xoay sở.
+30	Hồi Phong Lạc Nhạn	Thương pháp nhập môn, một lần xuất liên tục 2 chiêu.
+31	Hàng Vân Quyết	Chùy Pháptrung cấp, khiến đối phương rất khó xoay sở..
+32	Vô Tâm Trảm	Đao pháp cao cấp, hiệu quả sát thương cực cao.
+33	Tĩnh Tâm Quyết	Sơ cấp tâm pháp, tăng độ chính xác công kích.
+34	Kinh Lôi Trảm	Đao pháp nhập môn, hiệu quả sát thương không cao.
+35	Dương Quan Tam Điệp	Thiên Vương Thương pháptrung cấp, một lần xuất liên tục 3 chiêu.
+36	Thiên Vương Chiến ý	Cao cấp tâm pháp, có thể tăng Sinh lực lên tối đa.
+37	Bát Phong Trảm	Đao pháp trung cấp, gây chút ít sát thương cho đối phương.
+38	Bàn Cổ Cửu Thức (##)	Chiêu thức cao cấp, khiến đối phương hoàn toàn bị choáng.
+39	Triêm Y Thập Bát Điệt (##)	Đặc thù tâm pháp, phản đòn cực kỳ hiệu quả.
+40	Đoạn Hồn Thích	Thiên Vương trung cấp chiêu thức, chiến đấu cực kỳ hiệu quả.
+41	Huyết Chiến Bát Phương	Đao pháp cao cấp, một lần xuất liên tục 3 chiêu..
+42	Kim Chung Tráo	Ngạnh công tâm pháp, nhanh chóng tăng cường khả năng phòng thủ
+43	Đường Môn ám khí	Tăng khả năng xử dụng ám khí.
+44	Đường Môn Đao pháp	Tăng hiệu quả sử dụng đao.
+45	Tích Lịch đơn	Võ công nhập môn, sát thương cùng lúc nhiều đối thủ.
+46	Đao Nhận cơ quan (##)	Đặt bẫy vật lý sát thương cùng lúc nhiều đối phương.
+47	Đoạt Hồn Tiêu	Trung cấp chiêu thức, cần trang bị ám khí Phi tiêu.
+48	Tâm Nhãn	Trấn phái tâm pháp, tăng khả năng công kích chính xác bằng ám khí
+49	Địa Diệm cơ quan (##)	Trung cấp Hãm Tĩnh thuật, tăng hiệu quả Hoả sát.
+50	Truy Tâm Tiễn	Trung cấp chiêu thức, cần trang bị phi đao.
+51	Thanh Mộc (##)	Đường Môn Độc môn nội công, tăng khả năng phòng Lôi.
+52	Âm Lôi Cơ quan (##)	Trung cấp Hãm Tĩnh thuật, tăng Lôi sát.
+53	Đánh thường (Đoản binh)	Tấn công vật lý cơ bản cận chiến.
+54	Mạn Thiên Hoa Vũ	Chiêu thức cao cấp,dùng ám khí tấn công đối phương trên diện rộng.
+55	Thối Độc Thuật	Đường Môn tuyệt kỹ, tăng hiệu quả Độc sát.
+56	Hàn Sương Cơ quan (##)	Cao cấp Hãm Tĩnh thuật, tăng hiệu quả Băng sát.
+57	Băng Phách Hàn Quang	Độc Môn kỳ thuật, dùng ám khí tăng Băng sát..
+58	Thiên La Địa Võng	Độc môn ám khí, tấn công đối phương trên diện rộng.
+59	Cửu Cung Địa Sát (##)	Cao cấp Hãm Tĩnh thuật, tấn công đối phương trên diện rộng.
+60	Ngũ Độc đao pháp	Tăng hiệu quả sử dụng đao.
+61	Ngũ Độc Bổng pháp (##)	
+62	Ngũ Độc chưởng pháp	Chưởng pháp nhập môn, tăng hiệu quả Độc sát.
+63	Độc Sa chưởng	Ngũ Độc võ công nhập môn, sát thương đối phương đơn lẻ.
+64	Băng Lam Huyền Tinh	Mật môn độc dược, khiến đối phương giảm khả năng phòng băng.
+65	Huyết Đao Độc Sát	Ngũ Độc trung cấp chiêu thức,dùng độc tấn công đối phương đơn lẻ.
+66	Tạp Nan Dược Kinh	Dụng độc tâm pháp, tăng hiệu quả kháng độc.
+67	Cửu Thiên Cuồng Lôi	Tà môn Chú thuật, khiến đối phương trên diện rộng giảm khả năng phòng Lôi.
+68	U Minh Khô Lâu	Trung cấp chiêu thức, Hoả sát cực cao.
+69	Vô Hình Độc	Độc môn tâm pháp, sát thương cùng lúc nhiều đối phương.
+70	Xích Diệm Thực Thiên	Mật môn độc dược, khiến đối phương giảm khả năng phòng hỏa.
+71	Thiên Cương Địa Sát	Ngũ Độc Chiêu thức cao cấp, sát thương Độc trên diện rộng.
+72	Xuyên Tâm Độc Thích	Mật môn độc dược, khiến đối phương giảm khả năng phòng độc.
+73	Vạn Độc Thực Tâm	Tà môn Chú thuật, khiến đối phương trên diện rộng giảm khả năng phòng độc.
+74	Chu Cáp Thanh Minh	Chiêu thức cao cấp, Độc sát cực kỳ lợi hại.
+75	Ngũ Độc Kỳ Kinh	Dụng độc tâm pháp, tăng tốc độ Độc sát.
+76	Di Hoa Tiếp Ngọc	Ngũ Độc Chú thuật, phản lại đòn tấn công của đối phương.
+77	Nga Mi kiếm pháp	Tăng hiệu quả sử dụng kiếm.
+78	Tiếp Dẫn Kiếm pháp (##)	
+79	Nga Mi chưởng pháp	Tăng hiệu quả công kích tay không.
+80	Phiêu Tuyết Xuyên Vân	Nga Mi võ công nhập môn, dùng băng sát thương đối phương.
+81	Thu Phong Diệp	Nga Mi Độc Môn Tâm pháp, tăng tốc độ hồi phục thể lực cho đồng đội.
+82	Tứ Tượng Đồng Quy	Trung cấp chiêu thức, Băng sát trên diện rộng
+83	Vọng Nguyệt	Độc Môn Tâm pháp, giúp đồng đội tăng tốc độ hồi phục Sinh lực.
+84	Phong Vũ Phiêu Hương	Kỳ thuật, giảm hiệu quả sử dụng phi tiêu của đối phương.
+85	Nhất Diệp Tri Thu	Sơ cấp võ công, Băng sát với đối thủ đơn lẻ.
+86	Lưu Thủy	Nga Mi Độc Môn Tâm pháp, tăng tốc độ di chuyển cho đồng đội.
+87	Băng Tâm Quyết	Nội công băng pháp, tăng khả năng phòng băng cho mình.
+88	Bất Diệt Bất Tuyệt	Chiêu thức cao cấp, dùng băng sát thương đối thủ đơn lẻ.
+89	Mộng Điệp	Độc Môn Tâm pháp, giúp đồng đội tăng đồng thời Sinh lực và Nội lực.
+90	Mê Tung ảo ảnh	Nhiếp Tâm Thuật, giảm khả năng xoay chuyển của đối phương.
+91	Phật Quang Phổ Chiếu	Nga Mi Tuyệt đỉnh võ công, sát thương trên diện rộng
+92	Phật Tâm Từ Hữu	Nga Mi Độc Môn Tâm pháp, giúp đồng đội tăng Sinh lực tối đa.
+93	Từ Hàng Phổ D	Nga Mi Kỳ thuật, giúp đồng đội tăng Sinh lực tối đa.
+94	Từ Hàng Phổ Độ11	
+95	Thúy Yên đao pháp	Tăng hiệu quả sử dụng đao.
+96	Thúy Yên Kiếm pháp (##)	
+97	Thúy Yên song đao	Tăng hiệu quả sử dụng đao.
+98	Bích Yên kiếm pháp (##)	
+99	Phong Hoa Tuyết Nguyệt	Thúy Yên nhập môn, dùng băng sát thương đối phương.
+100	Hộ Thể Hàn Băng	Thúy Yên Tâm pháp, phản lại đòn sát thương của đối phương.
+101	Trị liệu thuật	Sơ cấp y thuật, giúp đồng đội phục hồi chút ít sinh lực.
+102	Phong Quyển Tàn Tuyết	Thúy Yên trung cấp chiêu thức,sát thương trên diện rộng.
+103	Thiên Lý Băng Phong	Độc Môn Kỳ Công, Băng sát cực cao
+104	Băng Hồn	Sơ cấp Nội công, tăng khả năng kháng hỏa.
+105	Vũ Đả Lê Hoa	Thúy Yên trung cấp chiêu thức, Băng sát cực cao.
+106	Băng Tung Vụ ảnh 111	Thúy Yên Độc môn dị thuật, Băng sát cực cao.
+107	Nhiếp Tâm Thuật	Thúy Yên Độc môn dị thuật, khiến đối phương mê hoặc biến thành đồng đội của mình
+108	Mục Dã Lưu Tinh	Thúy Yên Chiêu thức cao cấp, Băng sát cực kỳ lợi hại
+109	Tuyết ảnh	Thúy Yên Cao cấp Nội công, tăng tốc độ di chuyển và xuất chiêu.
+110	Ngũ hành độn	Thúy Yên Cao cấp dị thuật, lợi dụng địa hình để ẩn thẩn.
+111	Bích Hải Triều Sinh	Chiêu thức cao cấp (Song đao) , Băng sát cực kỳ lợi hại.
+112	Bích Hải Triều Sinhb	
+113	Phù Vân Tán Tuyết	Thúy Yên trung cấp chiêu thức, Băng sát cực kỳ lợi hại.
+114	Băng Cốt Tuyết Tâm	Nội công chí cao, dùng băng baovây khiến đối phương không thể xoay sở.
+115	Cái Bang Bổng pháp	Tăng hiệu quả sử dụng đao.
+116	Cái Bang chưởng pháp	Tăng hiệu quả công kích tay không.
+117	Đầu Thạch Vấn Lộ	Võ công nhập môn, chỉ dùng để thăm dò hư thực của đối phương.
+118	Cô Mộc Độn Lôi	Cái Bang tuyệt kỹ, tăng khả năng phòng Lôi.
+119	Diên Môn Thác Bát	Bổng pháp nhập môn, công kích đối phương đơn lẻ.
+120	Bôn Lưu Đáo Hải	Cái Bang tuyệt kỹ, tăng khả năng phòng hỏa.
+121	Diệu Thủ Không Không	Có thể lấy trộm vật phẩm trong người đối phương.
+122	Kiến Nhân Thần Thủ	Chưởng Pháp nhập môn, sát thương đối thủ đơn lẻ.
+123	Khuê Mộc Tinh Chiếu	Cái Bang tuyệt kỹ, tăng khả năng phòng độc.
+124	Đả Cẩu bổng	Cái Bang tuyệt kỹ, tăng hiệu quả công kích Bổng pháp
+125	Bổng Đả ác Cẩu	Oao cấp chiêu thức, biến hóa khôn lường.
+126	Kim Ô ánh Tuyết	Cái Bang tuyệt kỹ, tăng khả năng phòng băng.
+127	Hoạt Bất Lưu Thủ 11	Cái Bang tuyệt kỹ, tự tăng tốc độ di chuyển
+128	Kháng Long Hữu Hối	Chiêu thức cao cấp, Cái Bang bang chủ nhờ nó mà vang danh thiên hạ.
+129	Hóa Hiểm Vi Di	Cái Bang tuyệt kỹ, tăng khả năng di chuyển chiến đấu.
+130	Túy Điệp Cuồng Vũ	Cái Bang mật kỹ, có thể tăng tất cả kháng tính.
+131	Thiên Nhẫn đao pháp	Tăng hiệu quả sử dụng đao.
+132	Thiên Nhẫn mâu pháp	Tăng hiệu quả sử dụng Kích.
+133	Thiên Nhẫn phủ pháp (##)	Tăng hiệu quả sử dụng đao.
+134	Thiên Nhẫn Chùy pháp	
+135	Tàn Dương Như Huyết	Võ công nhập môn, sát thương cùng lúc nhiều đối thủ.
+136	Hỏa Liên Phần Hoa	Thiên Nhẫn tuyệt kỹ, làm giảm khả năng phản đòn của đối phương
+137	ảo ảnh Phi Hồ	Thiên Nhẫn dị thuật, làm giảm khả năng chiến đấu của đối phưong
+138	Thôi sơn Điền Hải	Thiên Nhẫn trung cấp chiêu thức, tăng hiệu quả Hoả sát
+139	Hỗn Thủy Mạc Ngư	Mật truyền kỳ công, hút thể lực của đối phương về mình.
+140	Phi Hồng Vô Tích	Thiên Nhẫn dị thuật, làm giảm khả năng phòng ngự của đối phương.
+141	Liệt Hỏa Tình Thiên	Thiên Nhẫn trung cấp chiêu thức, sát thương trên diện rộng.
+142	Thâu Thiên Hoán Nhật	Mật truyền kỳ công, hút sinh lực đối phương về mình.
+143	Lịch Ma Đoạt Hồn	Thiên Nhẫn dị thuật, làm giảm khả năng chiến đấu của đối phương.
+144	Minh Tôn Bản Sinh (##)	Thiên Nhẫn Nội công, tăng hiệu quả Hoả sát
+145	Đơn Chỉ Liệt Diệm	Nhập môn võ công, tấn công cùng lúc nhiều đối thủ.
+146	Ngũ hành trận	Thiên Nhẫn kỳ trận, tăng khả năng phòng thủ cho đồng đội.
+147	Huyền Minh Hấp Tinh	Mật truyền kỳ công, hút Nội lực đối phương về mình.
+148	Ma Diệm Thất Sát	Thiên Nhẫn Chiêu thức cao cấp, Hoả sát cực lỳ lợi hại
+149	Thực Cốt Huyết Nhận	Thiên Nhẫn Kỳ thuật, tăng hiệu quả Hoả sát.
+150	Thiên Ma Giải Thể	Thiên Nhẫn Tâm pháp, giảm hiệu quả chiến đấu của đối phương
+151	Võ Đang kiếm pháp	Tăng hiệu quả sử dụng kiếm.
+152	Võ Đang quyền pháp	Tăng hiệu quả công kích tay không.
+153	Nộ Lôi Chỉ	Võ Đang võ công nhập môn, tấn công đối phương đơn lẻ.
+154	Âm Dương Khí (##)	Sơ cấp tâm pháp, tăng khả năng phòng Lôi.
+155	Thương Hải Minh Nguyệt	Kiếm pháp nhập môn, tấn công kẻ địch đơn lẻ.
+156	Thuần Dương Tâm pháp	Cơ bản Nội công, gia tăng Nội lực.
+157	Tọa Vọng Vô Ngã	Độc Môn Tâm pháp, dùng Nội lực bổ khuyết cho Sinh lực.
+158	Kiếm Phi Kinh Thiên	Trung cấp chiêu thức, sát thương trong phạm vi nhỏ.
+159	Thất Tinh Trận	Kỳ môn trận pháp, tăng hiệu quả chiến đấu cho đồng đội
+160	Thế Vân Tung	Tuyệt kỹ khinh công, tăng khả năng di chuyển
+161	Lưỡng Nghi Tâm pháp	Độc môn nội công, tăng tốc độ xuất chiêu.
+162	Huyền Nhất Vô Tượng	Chiêu thức cao cấp, tấn công kẻ địch đơn lẻ.
+163	Nhân Kiếm Hợp Nhất (##)	Cao cấp Kiếm pháp, chiến đấu cực kỳ lợi hại.
+164	Bác Cấp Nhi Phục	Trung cấp chiêu thức, tấn công cùng lúc nhiều đối thủ
+165	Vô Ngã Vô Kiếm	Quyền Pháp cao cấp, sát thương cục kỳ hiệu quả.
+166	Thái Cực Thần Công	Chí cao Tâm pháp,tăng khả năng chiến đấu toàn diện.
+167	Côn Lôn đao pháp	Tăng hiệu quả sử dụng đao.
+168	Côn Lôn kiếm pháp	Tăng hiệu quả sử dụng kiếm.
+169	Hô Phong Pháp	Côn Lôn pháp thuật nhập môn, sát thương rất hiệu quả
+170	Đại Lãng Thực Không	Độn thuật nhập môn, chống lại sát thưong hỏa rất hiệu quả.
+171	Thanh Phong phù	Sơ cấp chú thuật, tăng tốc độ di chuyển.
+172	Thiên Tế Tấn Lôi	Côn Lôn trung cấp pháp thuật, Lôi sát cực kỳ lợi hại.
+173	Thiên Thanh Địa Trọc	Nội gia Tâm pháp, tăng hiệu quả phòng thủ toàn diện.
+174	Ki Bán phù	Côn Lôn trung cấp phù pháp,giảm tốc độ di chuyển của đối phưong
+175	Khi Hàn Ngạo Tuyết	Nhiếp Hồn tâm thuật, khiến đối phương (nội công) giảm tốc độ xuất chiêu.
+176	Cuồng Phong Sậu Điện	Đao pháp cao cấp, hiệu quả chiến đấu cực cao.
+177	Bách Xuyên Nạp Hải	Nội gia Tâm pháp, giúp mình và đồng đội sát thương Vật lý và băng sát
+178	Nhất Khí Tam Thanh	Trung cấp Nội côngTâm pháp, tăng hiệu quả sử dụng đao.
+179	Cuồng Lôi Chấn Địa	Nhập môn pháp thuật, tấn công cùng lúc nhiều đối thủ
+180	Độc Tê Tị Tà	Cao cấp độn thuật, chống Băng sát rất hiệu quả.
+181	Khí Tâm phù	Trung cấp pháp thuật, công kích khiến đối phương hôn mê.
+182	Ngũ Lôi Chánh Pháp	Chiêu thức tối cao, Lôi sát trên diện rộng.
+183	Tuế Nguyệt Vô Tình phù	Độn thuật tối cao, chống sát thương vật lý rất hiệu quả.
+184	Kim Thiền Thoát Xác	Phú pháp tối cao, làm giảm hiệu quả chiến đấu ciủa đối phương.
+185	Lam Ba	
+186	Hồng Ba	
+187	Lục Ba	
+188	Bạch Ba	
+189	Vũ Đả Lê Hoa	
+190	Mục Dã Lưu Tinh	
+191	Quan Âm Tán Tuyết	
+192	Thất Thương Thần Quyền	
+193	Kiếm Phi Kinh Thiên	
+194	Thiên La Địa VõngPhi Đao	
+195	Thiên Cương Địa Sát	
+196	Ném đá	
+197	Ném lông	
+198	Thổi lông	
+199	Phun nước bọt	
+200	Phun nước độc	
+201	Bắn tên	
+202	La Hán Trận	Tuyệt kỹ trận pháp, giúp đồng đội tăng hiệu quả chiến đấu
+203	Vô Hình Độc	
+204	Thu Phong Diệp	
+205	Vọng Nguyệt	
+206	Lưu Thủy	
+207	Mộng Điệp	
+208	Phật Tâm Từ Hữu	
+209	Đả Cẩu bổng	
+210	Khinh Công	Nhảy vượt chướng ngại vật (nhấn Space hoặc đặt chuột phải).
+211	Thất Tinh Trận	
+212	Thanh Tâm Phạn Âm	
+213	Bất động Minh Vương	
+214	Huệ Nhãn chú	
+215	Nhân Kiếm Hợp Nhất	
+216	Kim Cang Phục Ma	Công kích vật lý
+217	Hoành Tảo Lục Hợp	Công kích vật lý
+218	Long Trảo Hổ Trảo	Công kích vật lý
+219	Hồi Phong Lạc Nhạn	Công kích vật lý
+220	Vô Tâm Trảm	Công kích vật lý
+221	Dương Quan Tam Điệp	Công kích vật lý
+222	Bát Phong Trảm	Công kích vật lý
+223	Bàn Cổ Cửu Thức	Công kích vật lý
+224	Đoạn Hồn Thích	Công kích vật lý
+225	Huyết Chiến Bát Phương	Công kích vật lý
+226	Ngũ hành trận	
+227	Thiên La Địa Võng tiểu Phi Đao	Độc Môn kỳ thuật, dùng ám khí tăng Băng sát..
+228	Thiên La Địa Võng	Độc Môn kỳ thuật, dùng ám khí tăng Băng sát..
+229	Công kích Côn bổng	Công kích vật lý
+230	Công kích Song chùy	Công kích vật lý
+231	Công kích tay không	Công kích vật lý
+232	Song đaocông kích	Công kích vật lý
+233	Tàn Dương Như Huyết npc	Võ công nhập môn, sát thương cùng lúc nhiều đối thủ.
+234	Độc Sa chưởng npc	Ngũ Độc võ công nhập môn, sát thương đối phương đơn lẻ.
+235	Truy Tâm Tiễn npc	Trung cấp chiêu thức, cần trang bị ám khí Phi tiêu.
+236	Phong Hoa Tuyết Nguyệt npc	Thúy Yên nhập môn, dùng băng sát thương đối phương.
+237	Hô Phong Pháp npc	Côn Lôn pháp thuật nhập môn, sát thương rất hiệu quả
+238	Kinh Lôi Trảm npc	Trung cấp chiêu thức, dùng Lôi sát thương đối phương
+239	Nộ Lôi Chỉ npc	Võ Đang võ công nhập môn, tấn công đối phương đơn lẻ.
+240	Tích Lịch đơn npc	Võ công nhập môn, sát thương cùng lúc nhiều đối thủ.
+241	Phiêu Tuyết Xuyên Vân npc	Nga Mi võ công nhập môn, dùng băng sát thương đối phương.
+242	Trảm Long quyết npc	Võ công nhập môn, dùng hỏa sát thương đối phương.
+243	Tứ Tượng Đồng Quy	Trung cấp chiêu thức, Băng sát trên diện rộng
+244	Ma Ha Vô Lượng npc	Cao cấp tuyệt kỹ, sát thương cực kỳ hiệu quả.
+245	Huyền Nhất Vô Tượng npc	Chiêu thức cao cấp, tấn công kẻ địch đơn lẻ.
+246	Bất Diệt Bất Tuyệt npc	Chiêu thức cao cấp, dùng băng sát thương đối thủ đơn lẻ.
+247	Đơn Chỉ Liệt Diệm npc	Chiêu thức cao cấp, dùng hỏa sát thương đối phương
+248	Thiên la Địa võng npc	Độc Môn kỳ thuật, dùng ám khí tăng Băng sát..
+249	Tiểu Lý Phi Đao	Đường Môn tuyệt kỹ, cần trang bị phi đao.
+250	Tiểu Lý Phi Đao	Đường Môn tuyệt kỹ, cần trang bị phi đao.
+251	Pháo Hoa	Vật không thể thiếu trong ngày lễ tiết.
+252	Phật Pháp Vô Biên	Cao cấp Nội công, khiến đối phương giảm khả năng xoay sở.
+253	Ngự Độc Thực Cốt	Cao cấp độc thuật, rút ngắn thời gian giãn cách trúng độc.
+254	Tam Muội Chân Hỏa	Cao cấp Tâm pháp, tăng hiệu quả Hoả sát.

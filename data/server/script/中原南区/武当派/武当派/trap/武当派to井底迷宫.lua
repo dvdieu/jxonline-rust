@@ -1,9 +1,10 @@
---ÖĞÔ­ÄÏÇø Îäµ±ÅÉto¾®µ×ÃÔ¹¬
---Trap ID£ºÖĞÔ­ÄÏÇø 3
+ï»¿--ä¸­åŸå—åŒº æ­¦å½“æ´¾toäº•åº•è¿·å®«
+--Trap IDï¼šä¸­åŸå—åŒº 3
 
 function main(sel)
 
-Msg2Player("ÄãÌøÈëÁË¾®µ×£¡")
+Msg2Player("Báº¡n nháº£y xuá»‘ng Ä‘Ã¡y giáº¿ng! ")
+SetFightState(1);
 NewWorld(82, 1593, 3193)
 
 AddTermini(148)

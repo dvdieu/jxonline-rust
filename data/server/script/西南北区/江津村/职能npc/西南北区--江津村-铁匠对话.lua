@@ -1,75 +1,39 @@
---Î÷ÄÏ±±Çø½­½ò´åÌú½³
---½­½ò´åĞÂÊÖÈÎÎñ£º»¢×ÓµÄµ¯¹­
+ï»¿--è¥¿å—åŒ—åŒºæ±Ÿæ´¥æ‘é“åŒ 
+--æ±Ÿæ´¥æ‘æ–°æ‰‹ä»»åŠ¡ï¼šè™å­çš„å¼¹å¼“
 --suyu
--------------------------------------------
-function UTaskMain()
+-- Update: Dan_Deng(2003-08-11)
 
-if(UTask_world18 == 0) then
-	UTask_world18_0()
-end;
+Include("\\script\\global\\global_tiejiang.lua")
 
-if(UTask_world18 == 1) then
-	UTask_world18_1()
-end;
+TIEJIANG_DIALOG = "<dec><npc>Gian hÃ ng cá»§a ta binh khÃ­ tinh xáº£o mÃ  giÃ¡ cáº£ láº¡i vá»«a pháº£i, Ä‘áº¡i hiá»‡p hÃ nh táº©u giang há»“ mÃ  khÃ´ng cÃ³ má»™t mÃ³n binh khÃ­ cho vá»«a tay sao? Mua má»™t mÃ³n Ä‘i nÃ o?"
 
-if(UTask_world18 == 2) then
-	UTask_world18_2()
-end;
-
-end;
-
--------------------------------------------
-function Default()
-	Say("Ìú½³£ºÎÒÆÌÀïµÄ±øÈĞÈ«¶¼ÊÇ¾«Ìú´ò¾Í£¬¶øÇÒ¼Û¸ñ¹«µÀ£¬´óÏÀĞĞ×ß½­ºş¡¢ĞĞÏÀÕÌÒå£¬Ã»¸ö³ÆÊÖµÄ±øÈĞÔõÃ´ĞĞ£¿ÂòÒ»°Ñ°É£¿", 2, "½»Ò×/yes", "²»½»Ò×/no");
-end;
-
--------------------------------------------
-function UTask_world18_0()
-	Default()
-end;
-
--------------------------------------------
-function UTask_world18_1()
-	Say("Ìú½³£ºÄãÀ´ÎÊĞ¡»¢×ÓµÄµ¯¹­Ñ½£¬ÎÒ»¹Ã»ÓĞ¶¯ÊÖ×öÄØ£¬ĞèÒªµÄÔ­ÁÏ»¹Ã»ÓĞÈ¥ÕÒ£¬ÎÒµÄÆÌ×ÓÓÖ×ß²»¿ª¡£ÕâÑù°É£¬Äã°ïÎÒÕÒµ½Ê÷è¾ºÍÅ£Æ¤£¬ÓĞÁËÔ­ÁÏÎÒÂíÉÏ¾ÍÄÜ×öºÃ¡£",0)
-	SetTask(46, 2)
-end;
-
--------------------------------------------
-function UTask_world18_2()
-	if((HaveItem("Ê÷è¾") ==1 ) and (HaveItem("Å£Æ¤") == 1)) then	--ÅĞ¶ÏÊÇ·ñÓĞµÀ¾ß
-		Talk(2,"","Ìú½³£ºÄãÕâÃ´¿ì¾ÍÕÒµ½ÁË£¡°ÑÊ÷è¾ºÍÅ£Æ¤½»¸øÎÒ°É£¬ÎÒÂíÉÏ¶¯ÊÖ×ö¡£","Ìú½³£º×öºÃÁË£¬Äã°ïÎÒ°Ñµ¯¹­´ø¸øĞ¡»¢×Ó°É¡£Ë³±ã¸æËßËû²»ÒªÌ«µ÷Æ¤Ó´¡£")
-		DelItem("Ê÷è¾")		--É¾µôÊ÷è¾
-		DelItem("Å£Æ¤")		--É¾µôÅ£Æ¤
-		AddEventItem("µ¯¹­")		--¸øÍæ¼Òµ¯¹­
-		Msg2Player("ÄãµÃµ½ÁËÒ»°Ñµ¯¹­¡£")
-		SetTask(46, 3)
-	else
-		Say("Ìú½³£ºÊ÷è¾ºÍÅ£Æ¤£¬ÕÒµ½ÁËÄÃ¸øÎÒ£¬ÎÒÂíÉÏ°ïĞ¡»¢×Ó×ö¸öµ¯¹­¡£",0)
-		Default()
-	end
-	
-end;
-
--------------------------------------------
-function yes()
-Sale(22);  				--µ¯³ö½»Ò×¿ò
-end;
-
--------------------------------------------
-function no()
-end;
-
--------------------------------------------
 function main(sel)
-
-UTask_world18 = GetTask(46);
-
-if ((GetCamp() == 0) and (UTask_world18 <= 2)) then
-	UTaskMain()
-else
-	Default()
-end;	
-	
+--	UTask_world18 = GetTask(46);
+	UTask_world45 = GetTask(45)
+	Uworld1000 = nt_getTask(1000)	
+	if(UTask_world45 == 10) then
+		Talk(1,"","NgÆ°Æ¡i Ä‘áº¿n há»i chiáº¿c nÃ¡ cho tiá»ƒu Há»• Tá»­ Ã ? Ta chÆ°a Ä‘á»™ng tay tá»›i! Äá»“ cáº§n thiáº¿t ta cÃ²n chÆ°a Ä‘i tÃ¬m.Ta láº¡i khÃ´ng thá»ƒ rá»i tiá»‡m. Tháº¿ nÃ y nhÃ©! NgÆ°Æ¡i giÃºp ta Ä‘i tÃ¬m cháº¡c cÃ¢y vÃ  da trÃ¢u.CÃ³ Ä‘á»§ rá»“i ta sáº½ láº­p tá»©c lÃ m ngay!")
+		SetTask(45, 20)
+		AddNote("Thá»£ rÃ¨n cáº§n nguyÃªn liá»‡u má»›i cÃ³ thá»ƒ báº¯t Ä‘áº§u lÃ m giÃ n nÃ¡! Báº¡n giÃºp anh ta tÃ¬m má»™t cháº¡c vÃ¢y vÃ  má»™t miáº¿ng da trÃ¢u.")
+		Msg2Player("Thá»£ rÃ¨n cáº§n nguyÃªn liá»‡u má»›i cÃ³ thá»ƒ báº¯t Ä‘áº§u lÃ m giÃ n nÃ¡! Báº¡n giÃºp anh ta tÃ¬m má»™t cháº¡c vÃ¢y vÃ  má»™t miáº¿ng da trÃ¢u.")
+	elseif(UTask_world45 == 20) then
+		if((HaveItem(177) ==1 ) and (HaveItem(178) == 1)) then	--åˆ¤æ–­æ˜¯å¦æœ‰é“å…·
+			Talk(2,"","Sao nhanh tháº¿? ÄÆ°a cháº¡c cÃ¢y vÃ  da trÃ¢u Ä‘Æ°a cho ta! Ta lÃ m ngay!","ÄÃ£ lÃ m xong. Thay ta Ä‘Æ°a cÃ¢y nÃ¡ cho Tiá»ƒu Há»• Tá»­!")
+			DelItem(177)		--åˆ æ‰æ ‘æˆ
+			DelItem(178)		--åˆ æ‰ç‰›çš®
+			AddEventItem(176)		--ç»™ç©å®¶å¼¹å¼“
+			Msg2Player("ÄÆ°á»£c má»™t giÃ n nÃ¡.")
+			AddNote("Thá»£ rÃ¨n Ä‘Ã£ lÃ m xong giÃ n nÃ¡ nhá» báº¡n Ä‘em Ä‘i cho Há»• Tá»­.")
+			Msg2Player("Thá»£ rÃ¨n Ä‘Ã£ lÃ m xong giÃ n nÃ¡ nhá» báº¡n Ä‘em Ä‘i cho Há»• Tá»­.")
+--			SetTask(46, 3)
+		else
+			tiejiang_village("<dec><npc>Chá»‰ cáº§n mang cháº¡c vÃ  da trÃ¢u Ä‘áº¿n cho ta thÃ¬ sáº½ cÃ³ ngay cÃ¢y nÃ¡ cho Tiá»ƒu Há»•, chá»‰ cáº§n Ä‘á»£i má»™t lÃºc lÃ  xong. NgÆ°Æ¡i muá»‘n loáº¡i vÅ© khÃ­ nÃ o khÃ¡c khÃ´ng?")
+		end
+	else
+		tiejiang_village();
+	end
 end;
 
--------------------------------------------
+function yes()
+	Sale(22);  				--å¼¹å‡ºäº¤æ˜“æ¡†
+end;

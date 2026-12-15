@@ -1,13 +1,14 @@
---Á½ºşÇø °ÍÁêÏØtoÎäÁêÉ½
---TrapID£ºÁ½ºşÇø 81
+ï»¿--ä¸¤æ¹–åŒº å·´é™µå¿toæ­¦é™µå±±
+--TrapIDï¼šä¸¤æ¹–åŒº 81
+-- Update: Dan_Deng(2003-08-21) é™ä½å‡ºæ‘ç­‰çº§è¦æ±‚ä¸º5çº§
 
 function main(sel)
-
-if (GetLevel() >= 10) then						--µÈ¼¶´ïµ½Ê®¼¶
+if (GetLevel() >= 5) then						--ç­‰çº§è¾¾åˆ°åçº§
+	SetFightState(1);
 	NewWorld(70, 1608 ,3230)
 else
-	Msg2Player("¶Ô²»Æğ£¬Ã»µ½Ê®¼¶µÄĞÂÊÖ²»ÄÜ³ö´å¡£")	
-	SetPos(1334, 3306)						--×ß³öTrapµã
+	Talk(1,"","PhÃ­a trÆ°á»›c nguy hiá»ƒm! Xin hÃ£y quay vá» rÃ¨n luyá»‡n thÃªm!")
+	SetPos(1334, 3306)						--èµ°å‡ºTrapç‚¹
 end
 
 AddTermini(47)

@@ -1,7 +1,10 @@
-----Î÷ÄÏ±±Çø ½­½ò´å Â·ÈË7¹ùÓÂ¶Ô»°
-
+ï»¿----è¥¿å—åŒ—åŒº æ±Ÿæ´¥æ‘ è·¯äºº7éƒ­å‹‡å¯¹è¯
+Include ("\\script\\event\\springfestival08\\allbrother\\findnpctask.lua")
 function main(sel)
-
-Say("¹ùÓÂ£ºÆäÊµÎÒÒ»Ö±¶¼ºÜÏ²»¶ºìÃ·£¬Ö»ÊÇ²»ºÃÒâË¼¿ª¿Ú£¬Èç¹ûËıÄÜÃ÷°×ÎÒµÄĞÄÒâ¸ÃÓĞ¶àºÃÄØ¡­¡­ºÓ±ßµÄÔÓ»õµêÀÏ°åÄÇ¶ùÓĞĞÂ½øµÄÍ·ÊÎ£¬²»Èç¸øºìÃ·ÂòÒ»¸ö·¢ô¢£¬ËıÒ»¶¨»áÏ²»¶µÄ¡£",0)
+if allbrother_0801_CheckIsDialog(196) == 1 then
+		allbrother_0801_FindNpcTaskDialog(196)
+		return 0;
+	end
+Say("Tháº­t tÃ¬nh ta ráº¥t thÃ­ch Há»“ng Mai nhÆ°ng láº¡i ngáº¡i ngÃ¹ng khÃ´ng dÃ¡m ngá» lá»i. Náº¿u Há»“ng Mai hiá»ƒu Ä‘Æ°á»£c lÃ²ng ta thÃ¬ tháº­t diá»…m phÃºc cho ta! Chá»§ tiá»‡m táº¡p hÃ³a á»Ÿ bá» sÃ´ng cÃ³ Ä‘á»“ trang sá»©c quÃ½ má»›i nháº­p vá». Chi báº±ng ta mua cho Há»“ng Mai 1 chiáº¿c trÃ¢m cÃ i tÃ³c. CÃ´ áº¥y nháº¥t Ä‘á»‹nh sáº½ ráº¥t thÃ­ch!",0)
 
 end;

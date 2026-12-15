@@ -2,8 +2,31 @@
 
 use jx_data::{DataRoot, TabFile};
 
-pub const EQUIP_SLOT_COUNT: usize = 10;
+pub const EQUIP_SLOT_COUNT: usize = 11;
 pub const BAG_CAPACITY: usize = 30;
+pub const ITEM_GENRE_EQUIP: u8 = 0;
+pub const ITEM_GENRE_MEDICINE: u8 = 1;
+pub const POTION_MAX_STACK: u16 = 99;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PotionEffect {
+    pub attr_id: u16, // 153 = life_potion_v, 154 = mana_potion_v, 95 = stamina_replenish_v, 109 = antidote
+    pub rate: i32,    // restored per GAME_UPDATE_TIME (10 frames)
+    pub frames: i32,  // total duration in frames (18 FPS)
+}
+
+#[derive(Clone, Debug)]
+pub struct PotionTemplate {
+    pub name: String,
+    pub detail: u8, // 0=HP, 1=MP, 2=Yellow (HP+MP), 3=Stamina, 4=Antidote
+    pub level: i32, // 1..=5
+    pub price: i32,
+    pub icon: String,
+    pub obj_idx: i32,
+    #[allow(dead_code)]
+    pub desc: String,
+    pub effects: Vec<PotionEffect>,
+}
 
 #[allow(dead_code)]
 pub const EQUIP_SLOT_NAMES: [&str; EQUIP_SLOT_COUNT] = [
@@ -17,9 +40,10 @@ pub const EQUIP_SLOT_NAMES: [&str; EQUIP_SLOT_COUNT] = [
     "Nhẫn 2",
     "Ngọc bội",
     "Giày",
+    "Ngựa",
 ];
 
-/// Exact VLTK (`KItemList::ms_ActivedEquip`) activator pairs for each of the 10 equipment slots.
+/// Exact VLTK (`KItemList::ms_ActivedEquip`) activator pairs for each equipment slot.
 pub const ACTIVATED_BY: [[usize; 2]; EQUIP_SLOT_COUNT] = [
     [3, 1], // 0 Mũ         <- Áo, Dây chuyền
     [4, 7], // 1 Dây chuyền <- Đai lưng, Nhẫn 2
@@ -31,6 +55,7 @@ pub const ACTIVATED_BY: [[usize; 2]; EQUIP_SLOT_COUNT] = [
     [5, 8], // 7 Nhẫn 2     <- Bao tay, Ngọc bội
     [9, 6], // 8 Ngọc bội   <- Giày, Nhẫn 1
     [2, 0], // 9 Giày       <- Vũ khí, Mũ
+    [3, 9], // 10 Ngựa      <- Áo, Giày
 ];
 
 /// Five-elements mutual generation (`KMath.cpp`: Kim 0 -> Thủy 2 -> Mộc 1 -> Hỏa 3 -> Thổ 4 -> Kim 0).
@@ -68,6 +93,7 @@ pub fn equip_slots_for_detail(detail: u8) -> &'static [usize] {
         7 => &[0],        // helm -> Mũ
         8 => &[5],        // cuff -> Bao tay
         9 => &[8],        // pendant -> Ngọc bội
+        10 => &[10],      // horse -> Ngựa
         _ => &[],
     }
 }
@@ -87,12 +113,16 @@ pub struct ItemTemplate {
     pub min_dmg: i32,
     pub max_dmg: i32,
     pub defense: i32,
+    /// `Durability` column in `settings/item/*.txt` (`0` for rings/amulets/pendants/horses that don't wear).
+    pub max_durability: i32,
 }
 
 #[derive(Clone, Debug)]
 pub struct ItemInstance {
     pub uid: u32,
     pub name: String,
+    pub genre: u8,
+    pub count: u16,
     pub detail: u8,
     pub particular: u8,
     pub series: u8, // 0 Kim, 1 Mộc, 2 Thủy, 3 Hỏa, 4 Thổ
@@ -100,21 +130,42 @@ pub struct ItemInstance {
     pub req_level: i32,
     /// `magic_requiresex` (38): `None` = unisex, `Some(0)` = Male, `Some(1)` = Female.
     pub req_sex: Option<u8>,
-    pub quality: u8, // 0 = normal (white), 1 = magic (blue)
+    pub quality: u8, // 0 = normal (white), 1 = magic (blue), 2 = gold (Hoàng Kim)
     pub price: i32,
     pub icon: String,
     pub obj_idx: i32,
     pub min_dmg: i32,
     pub max_dmg: i32,
     pub defense: i32,
+    /// Current durability (`-1` = indestructible / non-wearing; `0` = broken when `max_durability > 0`).
+    pub durability: i32,
+    /// Maximum durability from `settings/item/*.txt` (`0` = no durability system on this slot).
+    pub max_durability: i32,
     /// Up to 6 magic attributes: even indices (0, 2, 4) = dòng hiện, odd indices (1, 3, 5) = dòng ẩn.
     pub magic: Vec<MagicLine>,
+    /// Parallel frame durations for medicine attributes; empty for equipment.
+    pub magic_times: Vec<i32>,
 }
 
 impl ItemInstance {
+    pub fn is_indestructible(&self) -> bool {
+        self.magic.iter().any(|m| m.attr_id == 43) || (self.max_durability > 0 && self.durability < 0)
+    }
+
+    pub fn is_broken(&self) -> bool {
+        self.genre == ITEM_GENRE_EQUIP && self.max_durability > 0 && self.durability == 0
+    }
+
     pub fn protocol_fields(&self, active_count: u8) -> String {
         let magic_csv = if self.magic.is_empty() {
             "none".to_string()
+        } else if self.genre == ITEM_GENRE_MEDICINE && self.magic_times.len() == self.magic.len() {
+            self.magic
+                .iter()
+                .zip(self.magic_times.iter())
+                .map(|(m, &t)| format!("{}:{}:{}", m.attr_id, m.val, t))
+                .collect::<Vec<_>>()
+                .join(",")
         } else {
             self.magic
                 .iter()
@@ -130,7 +181,7 @@ impl ItemInstance {
         let name = self.name.replace(' ', "_");
         let req_sex = self.req_sex.map(|s| s as i32).unwrap_or(-1);
         format!(
-            "{} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {}",
+            "{} {} {} {} {} {} {} {} {} {} {} {} {} {} {} g{}:{}:{}:{} {}",
             self.uid,
             self.detail,
             self.particular,
@@ -146,6 +197,10 @@ impl ItemInstance {
             self.price,
             magic_csv,
             icon,
+            self.genre,
+            self.count,
+            self.durability,
+            self.max_durability,
             name
         )
     }
@@ -227,6 +282,7 @@ pub struct MagicAttrRow {
 pub struct ItemCatalog {
     pub templates: Vec<ItemTemplate>,
     pub magic_rows: Vec<MagicAttrRow>,
+    pub potions: Vec<PotionTemplate>,
 }
 
 fn splitmix(mut z: u64) -> u64 {
@@ -270,7 +326,8 @@ impl ItemCatalog {
                 let mut min_dmg = 0;
                 let mut max_dmg = 0;
                 let mut defense = 0;
-                for i in 1..=3 {
+                let mut max_durability = 0;
+                for i in 1..=7 {
                     let ty = tab.get_int(row, &format!("基础属性{i}类型"), 0);
                     let vmin = tab.get_int(row, &format!("基础属性{i}最小值"), 0);
                     let vmax = tab.get_int(row, &format!("基础属性{i}最大值"), vmin).max(vmin);
@@ -279,6 +336,7 @@ impl ItemCatalog {
                         28 => min_dmg += avg.max(0),
                         29 => max_dmg += avg.max(0),
                         30 => defense += avg.max(0),
+                        31 => max_durability += avg.max(0),
                         _ => {}
                     }
                 }
@@ -318,6 +376,7 @@ impl ItemCatalog {
                     min_dmg,
                     max_dmg,
                     defense,
+                    max_durability,
                 });
             }
         }
@@ -371,10 +430,544 @@ impl ItemCatalog {
             }
         }
 
+        let mut potions = Vec::new();
+        if let Ok(txt) = root.read_text(r"\settings\item\potion.txt") {
+            let mut lines = txt.lines();
+            if let Some(hdr_line) = lines.next() {
+                let hdr: Vec<&str> = hdr_line.trim_end_matches('\r').split('\t').map(str::trim).collect();
+                let col_eq = |name: &str| hdr.iter().position(|h| h.eq_ignore_ascii_case(name));
+                let col_prefix = |prefix: &str| hdr.iter().position(|h| h.starts_with(prefix));
+                let c_name = col_eq("名称");
+                let c_detail = col_eq("具体类别");
+                let c_level = col_eq("等级");
+                let c_price = col_eq("价格");
+                let c_icon = col_eq("动画文件名");
+                let c_obj = col_eq("对应物件索引");
+                let c_desc = col_eq("说明文字");
+                let eff_cols: Vec<(Option<usize>, Option<usize>, Option<usize>)> = (1..=5)
+                    .map(|i| {
+                        (
+                            col_eq(&format!("药品属性{i}")),
+                            col_eq(&format!("属性{i}数值")),
+                            col_prefix(&format!("属性{i}时间")),
+                        )
+                    })
+                    .collect();
+
+                let cell_str = |cells: &[&str], idx: Option<usize>| -> String {
+                    idx.and_then(|i| cells.get(i))
+                        .map(|s| s.trim().to_string())
+                        .unwrap_or_default()
+                };
+                let cell_i32 = |cells: &[&str], idx: Option<usize>| -> i32 {
+                    idx.and_then(|i| cells.get(i))
+                        .and_then(|s| s.trim().parse::<i32>().ok())
+                        .unwrap_or(0)
+                };
+
+                for line in lines {
+                    if line.trim().is_empty() {
+                        continue;
+                    }
+                    let cells: Vec<&str> = line.trim_end_matches('\r').split('\t').collect();
+                    let name = cell_str(&cells, c_name);
+                    if name.is_empty() {
+                        continue;
+                    }
+                    let detail = cell_i32(&cells, c_detail).clamp(0, 10) as u8;
+                    let level = cell_i32(&cells, c_level).max(1);
+                    let price = cell_i32(&cells, c_price).max(1);
+                    let icon = cell_str(&cells, c_icon);
+                    let obj_idx = cell_i32(&cells, c_obj).max(1);
+                    let desc = cell_str(&cells, c_desc);
+                    let mut effects = Vec::new();
+                    for &(ca, cv, ct) in &eff_cols {
+                        let attr_id = cell_i32(&cells, ca);
+                        let rate = cell_i32(&cells, cv);
+                        let frames = cell_i32(&cells, ct);
+                        if attr_id > 0 && rate > 0 {
+                            effects.push(PotionEffect {
+                                attr_id: attr_id as u16,
+                                rate,
+                                frames: frames.max(1),
+                            });
+                        }
+                    }
+                    potions.push(PotionTemplate {
+                        name,
+                        detail,
+                        level,
+                        price,
+                        icon,
+                        obj_idx,
+                        desc,
+                        effects,
+                    });
+                }
+            }
+        }
+
         Self {
             templates,
             magic_rows,
+            potions,
         }
+    }
+
+    pub fn potion(&self, detail: u8, level: i32) -> Option<&PotionTemplate> {
+        self.potions
+            .iter()
+            .find(|p| p.detail == detail && p.level == level)
+    }
+
+    pub fn make_potion(&self, uid: u32, detail: u8, level: i32, count: u16) -> Option<ItemInstance> {
+        let tpl = self.potion(detail, level)?;
+        Some(ItemInstance {
+            uid,
+            name: tpl.name.clone(),
+            genre: ITEM_GENRE_MEDICINE,
+            count: count.clamp(1, POTION_MAX_STACK),
+            detail: tpl.detail,
+            particular: 0,
+            series: 0,
+            level: tpl.level,
+            req_level: 1,
+            req_sex: None,
+            quality: 0,
+            price: tpl.price,
+            icon: tpl.icon.clone(),
+            obj_idx: tpl.obj_idx,
+            min_dmg: 0,
+            max_dmg: 0,
+            defense: 0,
+            durability: -1,
+            max_durability: 0,
+            magic: tpl
+                .effects
+                .iter()
+                .map(|e| MagicLine {
+                    attr_id: e.attr_id,
+                    val: e.rate,
+                })
+                .collect(),
+            magic_times: tpl.effects.iter().map(|e| e.frames).collect(),
+        })
+    }
+
+    pub fn hydrate_item(&self, it: &mut ItemInstance) {
+        if it.genre == ITEM_GENRE_MEDICINE {
+            self.hydrate_medicine(it);
+            return;
+        }
+        if it.genre == ITEM_GENRE_EQUIP && it.max_durability == 0 && it.detail < 10 {
+            let tpl = self
+                .templates
+                .iter()
+                .find(|t| t.detail == it.detail && t.name == it.name)
+                .or_else(|| {
+                    self.templates.iter().find(|t| {
+                        t.detail == it.detail && t.particular == it.particular && t.level == it.level
+                    })
+                })
+                .or_else(|| {
+                    self.templates
+                        .iter()
+                        .find(|t| t.detail == it.detail && t.level == it.level)
+                });
+            if let Some(tpl) = tpl {
+                if tpl.max_durability > 0 {
+                    it.max_durability = tpl.max_durability;
+                    if it.durability < 0 {
+                        it.durability = if it.is_indestructible() {
+                            -1
+                        } else {
+                            tpl.max_durability
+                        };
+                    } else {
+                        it.durability = it.durability.min(it.max_durability);
+                    }
+                }
+            }
+        }
+    }
+
+    pub fn hydrate_medicine(&self, it: &mut ItemInstance) {
+        if it.genre != ITEM_GENRE_MEDICINE {
+            return;
+        }
+        if let Some(tpl) = self.potion(it.detail, it.level) {
+            it.magic = tpl
+                .effects
+                .iter()
+                .map(|e| MagicLine {
+                    attr_id: e.attr_id,
+                    val: e.rate,
+                })
+                .collect();
+            it.magic_times = tpl.effects.iter().map(|e| e.frames).collect();
+            if it.icon.is_empty() {
+                it.icon = tpl.icon.clone();
+            }
+            if it.price <= 0 {
+                it.price = tpl.price;
+            }
+        }
+    }
+
+    pub fn make_horse(uid: u32, name: &str, level: i32, icon: &str) -> ItemInstance {
+        ItemInstance {
+            uid,
+            name: name.to_string(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
+            detail: 10,
+            particular: 0,
+            series: 0,
+            level,
+            req_level: 1,
+            req_sex: None,
+            quality: 2,
+            min_dmg: 0,
+            max_dmg: 0,
+            defense: 0,
+            durability: -1,
+            max_durability: 0,
+            price: 50000,
+            obj_idx: 40,
+            icon: icon.to_string(),
+            magic: vec![
+                MagicLine { attr_id: 111, val: 60 }, // Tốc độ di chuyển +60%
+                MagicLine { attr_id: 85, val: 500 }, // Sinh lực +500
+            ],
+            magic_times: Vec::new(),
+        }
+    }
+
+    /// Build the iconic VLTK 1 Hoàng Kim set (Định Quốc + An Bang + Hoàng Kim Vũ Khí).
+    pub fn make_gold_set(sex: u8, alloc_uid: &mut impl FnMut() -> u32) -> Vec<ItemInstance> {
+        let is_female = sex == 1;
+        let cap_icon = if is_female {
+            r"\spr\item\equip\cap\obj-fm-cap20-3.spr"
+        } else {
+            r"\spr\item\equip\cap\obj-ma-cap20-3.spr"
+        };
+        let armor_icon = if is_female {
+            r"\spr\item\equip\armor\obj-fm-cloth20-3.spr"
+        } else {
+            r"\spr\item\equip\armor\obj-ma-cloth20-3.spr"
+        };
+        vec![
+            ItemInstance {
+                uid: alloc_uid(),
+                name: "Định Quốc Ô Sa Phát Quán".to_string(),
+                genre: ITEM_GENRE_EQUIP,
+                count: 1,
+                detail: 7,
+                particular: 0,
+                series: 0,
+                level: 10,
+                req_level: 1,
+                req_sex: Some(sex),
+                quality: 2,
+                price: 500_000,
+                icon: cap_icon.to_string(),
+                obj_idx: 18,
+                min_dmg: 0,
+                max_dmg: 0,
+                defense: 120,
+                durability: -1, // Có dòng 43: Không thể phá hủy
+                max_durability: 25,
+                magic: vec![
+                    MagicLine { attr_id: 85, val: 200 },  // Sinh lực tối đa +200
+                    MagicLine { attr_id: 114, val: 15 },  // Kháng tất cả +15%
+                    MagicLine { attr_id: 139, val: 1 },   // Kỹ năng vốn có +1
+                    MagicLine { attr_id: 43, val: 1 },    // Không thể phá hủy
+                ],
+                magic_times: Vec::new(),
+            },
+            ItemInstance {
+                uid: alloc_uid(),
+                name: "Định Quốc Thanh Sa Trường Sam".to_string(),
+                genre: ITEM_GENRE_EQUIP,
+                count: 1,
+                detail: 2,
+                particular: 0,
+                series: 2,
+                level: 10,
+                req_level: 1,
+                req_sex: Some(sex),
+                quality: 2,
+                price: 800_000,
+                icon: armor_icon.to_string(),
+                obj_idx: 22,
+                min_dmg: 0,
+                max_dmg: 0,
+                defense: 260,
+                durability: 60,
+                max_durability: 60,
+                magic: vec![
+                    MagicLine { attr_id: 85, val: 260 },  // Sinh lực tối đa +260
+                    MagicLine { attr_id: 114, val: 20 },  // Kháng tất cả +20%
+                    MagicLine { attr_id: 104, val: 25 },  // Phòng thủ vật lý +25%
+                    MagicLine { attr_id: 113, val: 40 },  // Thời gian phục hồi +40%
+                ],
+                magic_times: Vec::new(),
+            },
+            ItemInstance {
+                uid: alloc_uid(),
+                name: "Thiên Quang Băng Hàn Kiếm".to_string(),
+                genre: ITEM_GENRE_EQUIP,
+                count: 1,
+                detail: 0,
+                particular: 0,
+                series: 2,
+                level: 10,
+                req_level: 1,
+                req_sex: None,
+                quality: 2,
+                price: 1_200_000,
+                icon: r"\spr\item\equip\closeweapon\obj-sword24.spr".to_string(),
+                obj_idx: 4,
+                min_dmg: 85,
+                max_dmg: 145,
+                defense: 0,
+                durability: 80,
+                max_durability: 80,
+                magic: vec![
+                    MagicLine { attr_id: 115, val: 30 },  // Tốc độ xuất chiêu +30%
+                    MagicLine { attr_id: 126, val: 120 }, // Sát thương vật lý +120%
+                    MagicLine { attr_id: 123, val: 65 },  // Băng sát ngoại công +65
+                    MagicLine { attr_id: 136, val: 8 },   // Hút sinh lực 8%
+                    MagicLine { attr_id: 137, val: 6 },   // Hút nội lực 6%
+                    MagicLine { attr_id: 139, val: 2 },   // Kỹ năng vốn có +2
+                ],
+                magic_times: Vec::new(),
+            },
+            ItemInstance {
+                uid: alloc_uid(),
+                name: "An Bang Băng Tinh Thạch Hạng Liên".to_string(),
+                genre: ITEM_GENRE_EQUIP,
+                count: 1,
+                detail: 4,
+                particular: 0,
+                series: 2,
+                level: 10,
+                req_level: 1,
+                req_sex: None,
+                quality: 2,
+                price: 900_000,
+                icon: r"\spr\item\equip\nick\obj-neck15.spr".to_string(),
+                obj_idx: 26,
+                min_dmg: 0,
+                max_dmg: 0,
+                defense: 0,
+                durability: -1,
+                max_durability: 0,
+                magic: vec![
+                    MagicLine { attr_id: 114, val: 25 },  // Kháng tất cả +25%
+                    MagicLine { attr_id: 85, val: 180 },  // Sinh lực tối đa +180
+                    MagicLine { attr_id: 89, val: 180 },  // Nội lực tối đa +180
+                    MagicLine { attr_id: 139, val: 1 },   // Kỹ năng vốn có +1
+                ],
+                magic_times: Vec::new(),
+            },
+            ItemInstance {
+                uid: alloc_uid(),
+                name: "An Bang Kê Huyết Thạch Giới Chỉ".to_string(),
+                genre: ITEM_GENRE_EQUIP,
+                count: 1,
+                detail: 3,
+                particular: 0,
+                series: 3,
+                level: 10,
+                req_level: 1,
+                req_sex: None,
+                quality: 2,
+                price: 650_000,
+                icon: r"\spr\item\equip\ring\obj-ring10.spr".to_string(),
+                obj_idx: 25,
+                min_dmg: 0,
+                max_dmg: 0,
+                defense: 0,
+                durability: -1,
+                max_durability: 0,
+                magic: vec![
+                    MagicLine { attr_id: 85, val: 150 },  // Sinh lực tối đa +150
+                    MagicLine { attr_id: 102, val: 30 },  // Kháng hỏa +30%
+                    MagicLine { attr_id: 110, val: 40 },  // Thời gian choáng -40%
+                    MagicLine { attr_id: 134, val: 12 },  // Chuyển hóa sát thương thành nội lực +12%
+                ],
+                magic_times: Vec::new(),
+            },
+            ItemInstance {
+                uid: alloc_uid(),
+                name: "Định Quốc Xích Quyên Nhuyễn Hài".to_string(),
+                genre: ITEM_GENRE_EQUIP,
+                count: 1,
+                detail: 5,
+                particular: 0,
+                series: 4,
+                level: 10,
+                req_level: 1,
+                req_sex: None,
+                quality: 2,
+                price: 700_000,
+                icon: r"\spr\item\equip\boots\obj-shoes20.spr".to_string(),
+                obj_idx: 28,
+                min_dmg: 0,
+                max_dmg: 0,
+                defense: 95,
+                durability: 50,
+                max_durability: 50,
+                magic: vec![
+                    MagicLine { attr_id: 111, val: 40 },  // Tốc độ di chuyển +40%
+                    MagicLine { attr_id: 150, val: 25 },  // Né tránh +25%
+                    MagicLine { attr_id: 106, val: 40 },  // Thời gian làm chậm -40%
+                    MagicLine { attr_id: 85, val: 160 },  // Sinh lực tối đa +160
+                ],
+                magic_times: Vec::new(),
+            },
+        ]
+    }
+
+    /// Build sect-specific Hoàng Kim weapons matching authentic VLTK 1 `EqtLimit` requirements.
+    pub fn make_sect_gold_weapons(faction: &str, alloc_uid: &mut impl FnMut() -> u32) -> Vec<ItemInstance> {
+        let mk = |uid: u32, name: &str, detail: u8, particular: u8, series: u8, icon: &str| ItemInstance {
+            uid,
+            genre: 0,
+            count: 1,
+            name: name.to_string(),
+            detail,
+            particular,
+            series,
+            level: 10,
+            req_level: 1,
+            req_sex: None,
+            quality: 2,
+            price: 1_200_000,
+            icon: icon.to_string(),
+            obj_idx: 4,
+            min_dmg: 85,
+            max_dmg: 145,
+            defense: 0,
+            durability: 80,
+            max_durability: 80,
+            magic: vec![
+                MagicLine { attr_id: 115, val: 30 },
+                MagicLine { attr_id: 126, val: 120 },
+                MagicLine { attr_id: 123, val: 65 },
+                MagicLine { attr_id: 136, val: 8 },
+                MagicLine { attr_id: 137, val: 6 },
+                MagicLine { attr_id: 139, val: 2 },
+            ],
+            magic_times: Vec::new(),
+        };
+        match faction {
+            "唐门" => vec![
+                mk(alloc_uid(), "Thiên Quang Đơn Chỉ Phi Đao", 1, 1, 1, r"\spr\item\equip\rangeweapon\obj-adart12.spr"),
+                mk(alloc_uid(), "Thiên Quang Hoa Vũ Mạn Thiên (Nỏ)", 1, 2, 1, r"\spr\item\equip\rangeweapon\obj-adart26.spr"),
+                mk(alloc_uid(), "Băng Hàn Phi Tinh Tiêu", 1, 0, 1, r"\spr\item\equip\rangeweapon\obj-adart04.spr"),
+            ],
+            "五毒教" => vec![
+                mk(alloc_uid(), "U Minh Huyết Sát Đao", 0, 1, 1, r"\spr\item\equip\closeweapon\obj-blade24.spr"),
+            ],
+            "少林派" => vec![
+                mk(alloc_uid(), "Mộng Long Huyền Thiết Đao", 0, 1, 0, r"\spr\item\equip\closeweapon\obj-blade24.spr"),
+                mk(alloc_uid(), "Phục Ma Kim Cang Côn", 0, 2, 0, r"\spr\item\equip\closeweapon\obj-staff13.spr"),
+            ],
+            "天王帮" => vec![
+                mk(alloc_uid(), "Kế Nghiệp Hỏa Long Thương", 0, 3, 0, r"\spr\item\equip\closeweapon\obj-spear23.spr"),
+                mk(alloc_uid(), "Hám Thiên Phá Quân Đao", 0, 1, 0, r"\spr\item\equip\closeweapon\obj-blade24.spr"),
+                mk(alloc_uid(), "Ngự Long Lôi Chùy", 0, 4, 0, r"\spr\item\equip\closeweapon\obj-staff04.spr"),
+            ],
+            "翠烟门" => vec![
+                mk(alloc_uid(), "Tê Hoàng Phụng Nghi Đao", 0, 1, 2, r"\spr\item\equip\closeweapon\obj-blade24.spr"),
+                mk(alloc_uid(), "Bích Hải Song Đao", 0, 5, 2, r"\spr\item\equip\closeweapon\obj-blade24.spr"),
+            ],
+            "丐帮" => vec![
+                mk(alloc_uid(), "Địch Khái Đả Cẩu Bổng", 0, 2, 3, r"\spr\item\equip\closeweapon\obj-staff13.spr"),
+            ],
+            "天忍教" => vec![
+                mk(alloc_uid(), "Ma Sát Huyết Long Thương", 0, 3, 3, r"\spr\item\equip\closeweapon\obj-spear23.spr"),
+            ],
+            "昆仑派" => vec![
+                mk(alloc_uid(), "Sương Tinh Huyền Thiết Đao", 0, 1, 4, r"\spr\item\equip\closeweapon\obj-blade24.spr"),
+                mk(alloc_uid(), "Lôi Khung Thái Ất Kiếm", 0, 0, 4, r"\spr\item\equip\closeweapon\obj-sword24.spr"),
+            ],
+            _ => vec![
+                mk(alloc_uid(), "Thiên Quang Băng Hàn Kiếm", 0, 0, 2, r"\spr\item\equip\closeweapon\obj-sword24.spr"),
+            ],
+        }
+    }
+
+    /// Roll one random iconic Hoàng Kim equipment piece (for Shop / Boss loot).
+    pub fn roll_gold_equip(uid: u32, sex: u8, seed: u64) -> ItemInstance {
+        let mut dummy = uid;
+        let mut pool = Self::make_gold_set(sex, &mut || {
+            let id = dummy;
+            dummy = dummy.wrapping_add(1);
+            id
+        });
+        pool.push(ItemInstance {
+            uid,
+            name: "Định Quốc Ngân Tàm Yêu Đái".to_string(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
+            detail: 6,
+            particular: 0,
+            series: 1,
+            level: 10,
+            req_level: 1,
+            req_sex: None,
+            quality: 2,
+            price: 600_000,
+            icon: r"\spr\item\equip\sash\obj-sash20.spr".to_string(),
+            obj_idx: 29,
+            min_dmg: 0,
+            max_dmg: 0,
+            defense: 80,
+            durability: 40,
+            max_durability: 40,
+            magic: vec![
+                MagicLine { attr_id: 85, val: 180 },
+                MagicLine { attr_id: 101, val: 30 },
+                MagicLine { attr_id: 108, val: 40 },
+                MagicLine { attr_id: 135, val: 15 },
+            ],
+            magic_times: Vec::new(),
+        });
+        pool.push(ItemInstance {
+            uid,
+            name: "An Bang Điền Hoàng Thạch Ngọc Bội".to_string(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
+            detail: 9,
+            particular: 0,
+            series: 4,
+            level: 10,
+            req_level: 1,
+            req_sex: None,
+            quality: 2,
+            price: 650_000,
+            icon: r"\spr\item\equip\waist\obj-waist10.spr".to_string(),
+            obj_idx: 31,
+            min_dmg: 0,
+            max_dmg: 0,
+            defense: 0,
+            durability: -1,
+            max_durability: 0,
+            magic: vec![
+                MagicLine { attr_id: 85, val: 160 },
+                MagicLine { attr_id: 103, val: 30 },
+                MagicLine { attr_id: 105, val: 30 },
+                MagicLine { attr_id: 135, val: 20 },
+            ],
+            magic_times: Vec::new(),
+        });
+        let idx = (splitmix(seed ^ 0x474F_4C44) as usize) % pool.len();
+        let mut item = pool.swap_remove(idx);
+        item.uid = uid;
+        item
     }
 
     pub fn roll_money_drop(npc_level: i16, seed: u64) -> i32 {
@@ -469,10 +1062,19 @@ impl ItemCatalog {
         }
         let quality = if magic.is_empty() { 0 } else { 1 };
         let price = tpl.price.saturating_mul(1 + (magic.len() as i32 + 1) / 2);
+        let max_durability = tpl.max_durability;
+        let indestructible = magic.iter().any(|m| m.attr_id == 43);
+        let durability = if max_durability > 0 && !indestructible {
+            max_durability
+        } else {
+            -1
+        };
 
         Some(ItemInstance {
             uid,
             name: tpl.name.clone(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
             detail: tpl.detail,
             particular: tpl.particular,
             series,
@@ -486,7 +1088,10 @@ impl ItemCatalog {
             min_dmg: tpl.min_dmg,
             max_dmg: tpl.max_dmg,
             defense: tpl.defense,
+            durability,
+            max_durability,
             magic,
+            magic_times: Vec::new(),
         })
     }
 }
@@ -553,5 +1158,84 @@ mod tests {
             saw_item && saw_lv1_wearable && saw_visible_and_hidden,
             "expected Grade-1 Lv1-wearable drops with visible & hidden magic lines"
         );
+    }
+
+    #[test]
+    fn builds_hoang_kim_equipment_sets_for_both_genders() {
+        for sex in [0u8, 1u8] {
+            let mut next = 100u32;
+            let set = ItemCatalog::make_gold_set(sex, &mut || {
+                let id = next;
+                next += 1;
+                id
+            });
+            assert_eq!(set.len(), 6);
+            assert!(set.iter().all(|it| it.quality == 2 && it.magic.len() >= 4));
+            assert!(set.iter().all(|it| it.req_sex.is_none() || it.req_sex == Some(sex)));
+        }
+        let rolled = ItemCatalog::roll_gold_equip(999, 0, 42);
+        assert_eq!(rolled.uid, 999);
+        assert_eq!(rolled.quality, 2);
+    }
+
+    #[test]
+    fn loads_all_25_potions_from_potion_txt() {
+        let Some(root) = server_data() else { return };
+        let cat = ItemCatalog::load(&root);
+        assert_eq!(cat.potions.len(), 25, "expected 25 rows in potion.txt");
+
+        let hp1 = cat.potion(0, 1).expect("Kim Sáng Tiểu");
+        assert_eq!(hp1.price, 50);
+        assert_eq!(hp1.effects, vec![PotionEffect { attr_id: 153, rate: 10, frames: 100 }]);
+        assert!(hp1.icon.ends_with("obj-potion01.spr"));
+
+        let hp4 = cat.potion(0, 4).expect("Hồi Thiên Đơn");
+        assert_eq!(hp4.price, 1000);
+        assert_eq!(hp4.effects, vec![PotionEffect { attr_id: 153, rate: 50, frames: 200 }]);
+
+        let hp5 = cat.potion(0, 5).expect("Cửu Chuyển");
+        assert_eq!(hp5.price, 2000);
+        assert_eq!(hp5.effects, vec![PotionEffect { attr_id: 153, rate: 500, frames: 100 }]);
+
+        let mp1 = cat.potion(1, 1).expect("Ngưng Thần Tiểu");
+        assert_eq!(mp1.price, 50);
+        assert_eq!(mp1.effects, vec![PotionEffect { attr_id: 154, rate: 5, frames: 200 }]);
+
+        let mp4 = cat.potion(1, 4).expect("Đại Bổ Tán");
+        assert_eq!(mp4.price, 1000);
+        assert_eq!(mp4.effects, vec![PotionEffect { attr_id: 154, rate: 50, frames: 200 }]);
+
+        let y1 = cat.potion(2, 1).expect("Thừa Tiên Mật Tiểu");
+        assert_eq!(y1.price, 80);
+        assert_eq!(
+            y1.effects,
+            vec![
+                PotionEffect { attr_id: 153, rate: 10, frames: 100 },
+                PotionEffect { attr_id: 154, rate: 6, frames: 100 },
+            ]
+        );
+
+        let y5 = cat.potion(2, 5).expect("Ngũ Hoa Ngọc Lộ Hoàn");
+        assert_eq!(y5.price, 3000);
+        assert!(y5.icon.ends_with("obj-potion13.spr"));
+        assert_eq!(
+            y5.effects,
+            vec![
+                PotionEffect { attr_id: 153, rate: 500, frames: 100 },
+                PotionEffect { attr_id: 154, rate: 500, frames: 100 },
+            ]
+        );
+        let stack = cat.make_potion(500, 2, 5, 5).expect("make_potion");
+        let fields = stack.protocol_fields(0);
+        assert!(fields.contains("153:500:100,154:500:100"));
+        assert!(fields.contains(" g1:5:-1:0 "));
+
+        // Verify base attribute type 31 (durability) loads for melee/range/armor/helm/belt/boot/cuff
+        for d in [0u8, 1, 2, 5, 6, 7, 8] {
+            assert!(
+                cat.templates.iter().any(|t| t.detail == d && t.max_durability > 0),
+                "expected positive max_durability for detail {d}"
+            );
+        }
     }
 }

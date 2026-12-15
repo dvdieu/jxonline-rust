@@ -1,55 +1,10 @@
---Î÷ÄÏ±±Çø ½­½ò´å æäÕ¾³µ·ò¶Ô»°
+ï»¿--è¥¿å—åŒ—åŒº æ±Ÿæ´¥æ‘ é©¿ç«™è½¦å¤«å¯¹è¯
+-- Update: Dan_Deng(2003-08-21) é™ä½å‡ºæ‘ç­‰çº§è¦æ±‚ä¸º5çº§
 
 CurStation = 8;
-AddStation(1)			-- ¼ÇÂ¼½ÇÉ«Ôø¾­µ½¹ı·ïÏè
-AddStation(2)			-- ¼ÇÂ¼½ÇÉ«Ôø¾­µ½¹ı³É¶¼
-AddStation(4)			-- ¼ÇÂ¼½ÇÉ«Ôø¾­µ½¹ıãê¾©
-AddStation(5)			-- ¼ÇÂ¼½ÇÉ«Ôø¾­µ½¹ıÏåÑô
-AddStation(6)			-- ¼ÇÂ¼½ÇÉ«Ôø¾­µ½¹ıÑïÖİ
-
-Include("\\Script\\Global\\station.lua");
+Include("\\script\\global\\station.lua")
+--Include("\\script\\global\\skills_table.lua")
 
 function main(sel)
-
-if (GetLevel() >= 10) then			--µÈ¼¶´ïµ½Ê®¼¶
-	Say("³µ·ò£ºÒª×ø³µÈ¥ÄÄ¶ù£¿", 5, "¾­¹ıµÄµØµã/WayPointFun", "Â·¾­µÄ³ÇÊĞ/StationFun", "·µ»ØµÄµØµã/TownPortalFun","Ç°ÍùÎå´óéTÅÉ/wuda", "²»ÓÃÁË/OnCancel");
-else		
-	Say("³µ·ò£º¶Ô²»Æğ£¬Ã»µ½Ê®¼¶µÄĞÂÊÖ²»ÄÜ×ø³µ³ö´å¡£", 0)
-end
-
-end;
-
-function wuda()
-Say("ÄãÏëÈ¥ÄÄ‚€éTÅÉ?",6,"Îä®”ÅÉ/wud","ÌìÍõÍ/tiw","¶ëáÒÅÉ/emi","ÌÆéT/tag","ÌìÈÌ/tir","•º•r²»È¥/canc")
-end
-
-function wud()
-Say("Äãµ½ÁË")
-NewWorld(81, 1574, 3224)
-end
-
-function tiw()
-Say("Äãµ½ÁË")
-NewWorld(59, 1425, 3472)
-end
-
-
-function emi()
-Say("Äãµ½ÁË")
-NewWorld(13, 1898, 4978)
-end
-
-function tag()
-Say("Äãµ½ÁË")
-NewWorld(25, 3982, 5235)
-end
-
-
-function tir()
-Say("Äãµ½ÁË")
-NewWorld(49, 1644, 3215)
-end
-
-function  OnCancel()
-   Say("³µ·ò£ºÃ»µÃÇ®×øÉ¶×Ó³µ£¡",0)
+	NewcomerStationCommon("Muá»‘n ngá»“i xe Ä‘i Ä‘Ã¢u? ");
 end;

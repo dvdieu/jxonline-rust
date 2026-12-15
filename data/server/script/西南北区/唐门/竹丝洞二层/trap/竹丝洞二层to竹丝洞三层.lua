@@ -1,43 +1,18 @@
---Œ˜ƒœ±±«¯ ÷ÒÀø∂¥∂˛≤„to÷ÒÀø∂¥»˝≤„
---Trap ID£∫Œ˜ƒœ±±«¯ 9
+Ôªø--Ë•øÂçóÂåóÂå∫ Á´π‰∏ùÊ¥û‰∫åÂ±ÇtoÁ´π‰∏ùÊ¥û‰∏âÂ±Ç
+--Trap IDÔºöË•øÂçóÂåóÂå∫ 9
+-- Update: Dan_Deng(2003-08-13)
 
 function main(sel)
-
-UTask_tm = GetTask(2);
-
-if (UTask_tm == 65) then			--Ã∆√≈µ‹◊”£¨Ω”µΩ≥ˆ ¶»ŒŒÒ£¨√ª”–‘ø≥◊
-	if ( HaveItem("‘ø≥◊»˝") == 1) then	--‘ø≥◊∂™µÙ∫Û÷ÿ–¬¥Úπ÷£¨µ´ «”÷ºÒ∆¡À“‘«∞µƒ‘ø≥◊
-		DelItem("‘ø≥◊»˝")
+	UTask_tm = GetTask(2)
+	if (UTask_tm >= 60*256+60) and (GetFaction() == "tangmen") then		-- Ëøá‰∫ÜËøô‰∏ÄÊ≠•ÁöÑÊú¨Èó®ÂºüÂ≠êÂèØ‰ª•Ëá™Áî±ÁªÉÁ∫ß
+		SetFightState(1)
 		NewWorld(28, 1551, 3192)
-		SetTask(2, 67)
+	elseif ((UTask_tm == 60*256+40) and (HaveItem(100) == 1)) then			--‰ªªÂä°‰∏≠Âπ∂‰∏îÊúâÈí•Âåô
+		DelItem(100)
+		SetFightState(1)
+		NewWorld(28, 1551, 3192)
+		SetTask(2, 60*256+60)
 	else
-		SetPos(1606, 3207)
-		Say("ƒ„√ª”–Ω¯»Î÷ÒÀø∂¥µ⁄»˝≤„µƒ‘ø≥◊°£", 0)
-	end	
-end;
-
-if (UTask_tm == 66) then
-	if ( HaveItem("‘ø≥◊»˝") == 1) then
-		DelItem("‘ø≥◊»˝")
-		NewWorld(28, 1551, 3192)
-		SetTask(2, 67)
-	else		
-		SetPos(1606, 3207)
-		Say("ƒ„µƒ‘ø≥◊µÙ¡À£¨√ª”–‘ø≥◊Ω¯≤ª¡Àµ⁄»˝≤„°£", 2, "Œ“’“’“/find", "÷ÿ–¬‘Ÿ¥Ú/redo")
-	end		
-end;
-
-if (UTask_tm > 66) then					
-	NewWorld(28, 1551, 3192)
-end;
-
-end;
-
-
-function find()
-end;
-
-
-function redo()
-SetTask(2, 65)	
+		Talk(1,"","Kh√¥ng c√≥ ch√¨a kh√≥a, b·∫°n kh√¥ng th·ªÉ v√†o T·∫ßng 3 Tr√∫c T∆° ƒë·ªông.")
+	end
 end;

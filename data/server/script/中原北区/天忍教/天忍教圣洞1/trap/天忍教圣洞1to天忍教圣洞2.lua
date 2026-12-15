@@ -1,29 +1,24 @@
---description: ÖĞÔ­±±Çø ÌìÈÌ½ÌÊ¥¶´1toÌìÈÌ½ÌÊ¥¶´2 ÌìÈÌ½Ì³öÊ¦ÈÎÎñ
+ï»¿--description: ä¸­åŸåŒ—åŒº å¤©å¿æ•™åœ£æ´1toå¤©å¿æ•™åœ£æ´2 å¤©å¿æ•™å‡ºå¸ˆä»»åŠ¡
 --author: yuanlan	
 --date: 2003/5/20
---Trap ID£ºÖĞÔ­±±Çø 7
+--Trap IDï¼šä¸­åŸåŒ—åŒº 7
+-- Update: Dan_Deng(2003-08-14)
 
 function main(sel)
-
-UTask_tr = GetTask(4);
-
-if (UTask_tr == 66) then
-	Task0021 = GetTaskTemp(21)
-	Task0022 = GetTaskTemp(22)
-	Task0023 = GetTaskTemp(23)
-	Task0024 = GetTaskTemp(24)
-	if (Task0021 == 1) and (Task0022 == 1) and (Task0023 == 1) and (Task0024 == 1) then	
+	UTask_tr = GetTask(4)
+	UTask_tr60tmp = GetTask(28)
+	if (UTask_tr60tmp == 15) then		-- bin: 1000 + 0100 + 0010 + 0001
+		SetFightState(1)
 		NewWorld(52, 1729, 3225)
-		SetTask(4, 67)
+		SetTask(4, 60*256+70)
+		SetTask(28,0)	-- å°†å­å˜é‡å¤ä½é‡Šæ”¾
+--		AddNote("å¾—åˆ°å››å¥å£è¯€ï¼Œè¿›å…¥åœ£æ´ç¬¬äºŒå±‚ã€‚")
+	elseif (UTask_tr >= 60*256+70) and (GetFaction() == "tianren") then
+		SetFightState(1)
+		NewWorld(52, 1729, 3225)
 	else
-		Msg2Player("Ã»ÓĞµÃµ½ÍêÕûµÄ<color=Red>ËÄ¾ä¿ÚÁî<color>£¬ÎŞ·¨½øÈëÊ¥¶´µÚ¶ş²ã¡£")
-		SetPos(1767, 3186)						--ÉèÖÃ×ß³öTrapµã
+		Talk(1,"","ChÆ°a láº¥y Ä‘Æ°á»£c <color=Red>bá»‘n cÃ¢u kháº©u quyáº¿t<color>, khÃ´ng thá»ƒ vÃ o táº§ng hai cá»§a ThÃ¡nh Äá»™ng.")
+		SetPos(1767, 3186)						--è®¾ç½®èµ°å‡ºTrapç‚¹
+		AddNote("Muá»‘n vÃ o táº§ng hai, pháº£i láº¥y Ä‘Æ°á»£c bá»‘n cÃ¢u kháº©u quyáº¿t. ")
 	end	
-end	
-
-if (UTask_tr > 66) then
-	NewWorld(52, 1729, 3225)					
-end	
-
-
 end;

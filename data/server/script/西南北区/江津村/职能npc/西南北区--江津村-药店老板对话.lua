@@ -1,52 +1,34 @@
---Î÷ÄÏ±±Çø ½­½ò´å Ò©µêÀÏ°å¶Ô»°
---½­½ò´åĞÂÊÖÈÎÎñ£ºÎâÀÏµùµÄÒ©
+ï»¿--è¥¿å—åŒ—åŒº æ±Ÿæ´¥æ‘ è¯åº—è€æ¿å¯¹è¯ï¼ˆæ±Ÿæ´¥æ‘æ–°æ‰‹ä»»åŠ¡ï¼šå´è€çˆ¹çš„è¯ï¼‰
 --suyu
--------------------------------------------
-function UTaskMain()
+-- Update: Dan_Deng(2003-08-11)
+Include("\\script\\task\\newtask\\education\\jiaoyutasknpc.lua")
+Include("\\script\\task\\newtask\\newtask_head.lua")
 
-	Say("Ò©µêÀÏ°å£ºÊÇÎâÀÏµùÍĞÄãÀ´ÂòÒ©µÄÃ´£¿ÎÒÔç¾Í¸øËû×¼±¸ºÃÁË£¬Ê®¿Å´¨±´ÍèÒ»¹²ÎÆÒø¶ş°ÙÁ½¡£»ØÈ¥¸úÀÏÒ¯×ÓËµÈÃËû×¢ÒâÉíÌåÑ½¡£",2,"Âò/buy","²»Âò/no")
 
+function main(sel)
+	UTask_world21 = GetTask(49);
+	Uworld1000 = nt_getTask(1000)	
+	if ((UTask_world21 == 1) and (HaveItem(179) == 0)) then
+		Say("NgÃ´ LÃ£o ThÃ¡i nhá» ngÆ°Æ¡i Ä‘áº¿n mua thuá»‘c Ã ? Ta Ä‘Ã£ chuáº©n bá»‹ sáºµn cho ngÆ°Æ¡i 10 viÃªn XuyÃªn Bá»‘i hoÃ n, tá»•ng cá»™ng 200 lÆ°á»£ng. Nháº¯n vá»›i LÃ£o thÃ¡i hÃ£y giá»¯ gÃ¬n sá»©c khá»e!",3,"Mua XuyÃªn Bá»‘i hoÃ n/buy","Mua má»™t Ã­t thuá»‘c khÃ¡c/yes","KhÃ´ng mua Ä‘Ã¢u/no")
+	else
+		Say("NgÆ°Æ¡i Ä‘Ã£ Äƒn 5 cá»‘c táº¡p lÆ°Æ¡ng, khÃ´ng phÃ¡t há»a nhá»©c Ä‘áº§u má»›i láº¡! Chá»— ta tuy nhá» nhÆ°ng tuyá»‡t Ä‘á»‘i khÃ´ng thiáº¿u thá»© gÃ¬! NgÆ°Æ¡i cÃ³ muá»‘n mua Ã­t thuá»‘c khÃ´ng?", 3, "Giao dá»‹ch/yes", "Ta Ä‘áº¿n nháº­n nhiá»‡m vá»¥ SÆ¡ nháº­p/yboss","KhÃ´ng giao dá»‹ch/no");
+	end
 end;
 
--------------------------------------------
-function Default()
-	Say("Ò©µêÀÏ°å£ºÈË³ÔÎå¹ÈÔÓÁ¸£¬Ë­Ã»¸öÍ·ÌÛÄÔÈÈ£¿ÎÒÕâµêËäĞ¡£¬¿ÉÊÇ¾ø¶ÔÉÙ²»ÁË£¡ÄãÒªÂòµãÊ²Ã´Ò©£¿", 2, "½»Ò×/yes", "²»½»Ò×/no");
+function buy()
+	if(GetCash() >= 200)then
+		Pay(200)
+		AddEventItem(179) --å¾—åˆ°è¯
+		Msg2Player("NgÆ°Æ¡i Ä‘Æ°á»£c mÆ°á»i viÃªn XuyÃªn Bá»‘i hoÃ n")
+		AddNote("Mua Ä‘Æ°á»£c XuyÃªn Bá»‘i hoÃ n")
+	else
+		Talk(1,"","Thuá»‘c cá»§a ngÆ°Æ¡i ta giá»¯ láº¡i Ä‘Ã¢y, Ä‘á»£i cÃ³ Ä‘á»§ tiá»n rá»“i hÃ£y quay láº¡i láº¥y thuá»‘c!")
+	end
 end;
 
--------------------------------------------
 function yes()
-	Sale(24);  			--µ¯³ö½»Ò×¿ò
+	Sale(24)						--å¼¹å‡ºäº¤æ˜“æ¡†
 end;
 
--------------------------------------------
 function no()
 end;
-
--------------------------------------------
-function buy()
-
-if(GetCash() >= 200)then
-	Pay(200)
-	AddEventItem("´¨±´Íè") --µÃµ½Ò©
-	SetTask(49, 2)
-	Msg2Player("ÄãµÃµ½Ê®¿Å´¨±´Íè¡£")
-else
-	Say("Ò©µêÀÏ°å£ºÒ©ÎÒ¸øÄãÁô×Å£¬µÈÇ®´Õ¹»ÁËÔÙ¹ıÀ´È¡Ò©°É¡£", 0)
-end
-
-end;
-
--------------------------------------------
-function main(sel)
-
-UTask_world21 = GetTask(49);
-
-if ((GetCamp() == 0) and (UTask_world21 == 1)) then
-	UTaskMain()
-else
-	Default()
-end;	
-	
-end;
-
--------------------------------------------

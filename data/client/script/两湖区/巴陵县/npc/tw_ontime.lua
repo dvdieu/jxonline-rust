@@ -1,10 +1,8 @@
---Á½ºşÇø ÌìÍõ°ïÈëÃÅÈÎÎñÄğ¾Æ¼ÆÊ±½Å±¾
+ï»¿--ä¸¤æ¹–åŒº å¤©ç‹å¸®å…¥é—¨ä»»åŠ¡é…¿é…’è®¡æ—¶è„šæœ¬
+-- Update: Dan_Deng(2003-08-16)
 
 function OnTimer()
-
-StopTimer()						--½áÊø¼ÆÊ±
-Msg2Player("Äğ¾ÆÊ±¼äÒÑµ½£¡");
-SetTask(13, 1);
-
+	StopTimer()						--ç»“æŸè®¡æ—¶
+	Msg2Player("Giá» náº¥u rÆ°á»£u Ä‘Ã£ Ä‘áº¿n! ")
+	SetTask(38,SetByte(GetTask(38),1,80))
 end;
-

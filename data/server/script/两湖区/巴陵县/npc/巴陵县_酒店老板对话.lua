@@ -1,55 +1,55 @@
---description: Á½ºşÇø °ÍÁêÏØ ¾ÆµêÀÏ°å¶Ô»° 
+ï»¿--description: ä¸¤æ¹–åŒº å·´é™µå¿ é…’åº—è€æ¿å¯¹è¯ å¤©ç‹å…¥é—¨ä»»åŠ¡
 --author: yuanlan	
 --date: 2003/4/24
+-- Update: Dan_Deng(2003-08-16)
 
+Include("\\script\\global\\timerhead.lua")
 
 function main(sel)
-
-UTask_tw = GetTask(3);
-
-if (UTask_tw == 2) then 							--ÌìÍõ°ïÈëÃÅÈÎÎñ
-Talk(4, "", "Íæ¼Ò£ºÀÏ°å£¬ÄãÕâÀïÊ²Ã´¾Æ×îºÃ£¿", "¾ÆµêÀÏ°å£º±¾µØ×îºÃµÄ¾Æ·Ç<color=Red>¡°ÅîÀ³´º¡±<color>ÄªÊô£¬Ö»ÊÇÄğÔìÕâÖÖ¾ÆºÜ·Ñ¹¦·ò£¬¶øÇÒÔ­ÁÏÒ²ºÜÄÑÕÒ£¬ËùÒÔ¼ÛÇ®²»±ãÒË¡£", "Íæ¼Ò£ºÖ»Òª¾ÆºÃ¾ÍĞĞ£¬ÎÒÏëÂòÒ»Ì³£¬Òª¶àÉÙÒø×Ó£¿", "¾ÆµêÀÏ°å£ºÒø×ÓÔÙ¶àÒ²Ã»ÓÃ£¬±¾µêÒÑ¾­ºÜ¾ÃÃ»ÓĞÄğÔìÕâÖÖ¾ÆÁË£¬ÒòÎªÈ±ÉÙÔ­ÁÏ<color=Red>ÁéÖ¥<color>¡¢<color=Red>Ğş²Î<color>ºÍ<color=Red>ºÎÊ×ÎÚ<color>¡£Èç¹ûÄãÄÜÅªµ½ÕâÈıÖÖÔ­ÁÏ£¬ÎÒ¾Í°ïÄãÄğÖÆÒ»Ì³¡£ÌıËµÕâÈıÖÖÒ©²ÄÉú³¤ÔÚ<color=Red>ÎäÁêÉ½µÄ¶«±±²¿<color>£¬Ö»²»¹ıÄÇÀïÓĞºÜ¶à³ÔÈËµÄ¹ÖÊŞ£¬ËùÒÔÃ»ÈË¸ÒÈ¥ËÍËÀ¡£")
-SetTask(3, 4)
-return
-end;		
-
-
-if (UTask_tw == 4) then 
-	if ( HaveItem("ÁéÖ¥") == 0  or  HaveItem("Ğş²Î") == 0  or  HaveItem("ºÎÊ×ÎÚ") == 0 ) then	--Ã»ÓĞÕÒÆëÈıÑùÔ­ÁÏ
-		Say("¾ÆµêÀÏ°å£ºÖ»ÒªÄãÕÒµ½<color=Red>ÁéÖ¥<color>¡¢<color=Red>Ğş²Î<color>ºÍ<color=Red>ºÎÊ×ÎÚ<color>£¬ÎÒ¾Í°ïÄãÄğÔìÒ»Ì³<color=Red>ÅîÀ³´º<color>¡£ÌıËµÕâÈıÖÖÒ©²ÄÉú³¤ÔÚ<color=Red>ÎäÁêÉ½µÄ¶«±±²¿<color>£¬Ö»²»¹ıÄÇÀïÓĞºÜ¶à³ÔÈËµÄ¹ÖÊŞ£¬ËùÒÔÃ»ÈË¸ÒÈ¥ËÍËÀ¡£", 0)			
-	else												--ÕÒÆëÈıÑù¶«Î÷
-		Talk(2, "", "Íæ¼Ò£ºÀÏ°å£¬ÎÒÒÑ¾­ÕÒÆëÁËËùĞèµÄÈıÖÖÔ­ÁÏ£¬ÇëÄãÎªÎÒÄğÖÆ'ÅîÀ³´º'°É¡£", "¾ÆµêÀÏ°å£ººÃ£¬²»¹ıÄãÒªµÈÒ»¸öÊ±³½ÔÙÀ´ÄÃ¡£") 
-		DelItem("ÁéÖ¥") 
-		DelItem("Ğş²Î") 
-		DelItem("ºÎÊ×ÎÚ") 
-		SetTask(3, 6)
-		SetTimer(14400, 1)									--¿ªÆô¼ÆÊ±Æ÷
-	end	
-return	
-end;		
-
-
-if (UTask_tw == 6) then 
-	UTask_twsub01 = GetTask(13);
-	if (UTask_twsub01 == 1) then 									--Ê±¼ä»¹Ã»µ½	
-		AddEventItem("ÅîÀ³´º")
-		Msg2Player("µÃµ½ÃÀ¾Æ¡°ÅîÀ³´º¡±Ò»Ì³¡£")
-		SetTask(3, 8)
+	Uworld38 = GetByte(GetTask(38),1)
+	if (Uworld38 == 20) then 							--å¤©ç‹å¸®å…¥é—¨ä»»åŠ¡
+		Talk(4,"","Chá»§ quÃ¡n! á»ŸÄ‘Ã¢y loáº¡i rÆ°á»£u nÃ o lÃ  ngon nháº¥t?","RÆ°á»£u ngon nháº¥t á»Ÿ Ä‘Ã¢y lÃ  <color=Red>Bá»“ng Lai XuÃ¢n<color>, náº¥u loáº¡i rÆ°á»£u nÃ y tá»‘n ráº¥t nhiá»u cÃ´ng sá»©c, hÆ¡n ná»¯a nguyÃªn liá»‡u ráº¥t khÃ³ tÃ¬m, vÃ¬ tháº¿ giÃ¡ cáº£ sáº½ khÃ´ng ráº». ","Chá»‰ cáº§n rÆ°á»£u ngon lÃ  Ä‘Æ°á»£c, ta muá»‘n mua má»™t hÅ©, háº¿t bao nhiÃªu tiá»n?","CÃ³ bao nhiÃªu tiá»n cÅ©ng khÃ´ng Ä‘á»§, bá»Ÿi vÃ¬ quÃ¡n chÃºng ta tá»« lÃ¢u rá»“i khÃ´ng cÃ²n bÃ¡n loáº¡i rÆ°á»£u nÃ y ná»¯a, vÃ¬ thiáº¿u cÃ¡c loáº¡i nguyÃªn liá»‡u <color=Red>Linh Chi<color>, <color=Red>Huyá»n SÃ¢m<color> vÃ  <color=Red>HÃ  Thá»§ Ã”<color>. Náº¿u khÃ¡ch quan cÃ³ thá»ƒ giÃºp ta tÃ¬m ba mÃ³n nguyÃªn liá»‡u nÃ y, ta sáº½ lÃ m giÃºp má»™t hÅ© ")
+		SetTask(38,SetByte(GetTask(38),1,40))
+		AddNote("Äá»‘i thoáº¡i vá»›i chá»§ quÃ¡n rÆ°á»£u Ba LÄƒng huyá»‡n, biáº¿t Ä‘Æ°á»£c cáº§n tÃ¬m ba loáº¡i nguyÃªn liá»‡u Ä‘á»ƒ náº¥u rÆ°á»£u: Linh Chi, Huyá»n SÃ¢m, HÃ  Thá»§ Ã”. ")
+		Msg2Player("Biáº¿t Ä‘Æ°á»£c cáº§n tÃ¬m ba loáº¡i nguyÃªn liá»‡u Ä‘á»ƒ náº¥u rÆ°á»£u: Linh Chi, Huyá»n SÃ¢m, HÃ  Thá»§ Ã”. ")
+	elseif (Uworld38 == 40) then
+		if (HaveItem(116) == 1) and (HaveItem(135) == 1) and (HaveItem(144) == 1) then
+			if (GetTimerId() > 0) then		-- å¦æœ‰è®¡æ—¶å™¨åœ¨è¿è¡Œä¸­
+				Talk(1,"","NgÆ°Æ¡i Ä‘ang mang nhiá»‡m vá»¥ cáº¥p bÃ¡ch nhÆ° tháº¿, mÃ  cÃ²n cháº¡y lung tung Ã ?")
+				return
+			end
+			Talk(2,"","Chá»§ quÃ¡n! Ta Ä‘Ã£ tÃ¬m Ä‘á»§ ba loáº¡i nguyÃªn liá»‡u rá»“i, Ã´ng giÃºp ta náº¥u rÆ°á»£u Bá»“ng Lai XuÃ¢n Ä‘i!","ÄÆ°á»£c! NhÆ°ng pháº£i chá» má»™t giá» Ä‘á»“ng há»“ má»›i xong. ")
+			DelItem(116)
+			DelItem(135)
+			DelItem(144)
+			SetTask(38,SetByte(GetTask(38),1,60))
+			SetTimer(1 * CTime * FramePerSec, 1)									--å¼€å¯è®¡æ—¶å™¨
+			AddNote("Quay láº¡i quÃ¡n rÆ°á»£u Ba LÄƒng huyá»‡n, Ä‘Æ°a nguyÃªn liá»‡u, biáº¿t Ä‘Æ°á»£c cáº§n pháº£i Ä‘á»£i má»™t giá». ")
+			Msg2Player("ÄÆ°a nguyÃªn liá»‡u, biáº¿t Ä‘Æ°á»£c cáº§n pháº£i Ä‘á»£i má»™t giá». ")
+		else
+			Talk(1,"","Nghe nÃ³i ba loáº¡i cÃ¢y thuá»‘c nÃ y sinh trÆ°á»Ÿng táº¡i <color=Red>phÃ­a ÄÃ´ng Báº¯c VÅ© LÄƒng sÆ¡n<color>, nhÆ°ng á»Ÿ Ä‘Ã³ cÃ³ ráº¥t nhiá»u quÃ¡i thÃº Äƒn thá»‹t ngÆ°á»i, vÃ¬ tháº¿ khÃ´ng ai cÃ³ can Ä‘áº£m Ä‘áº¿n Ä‘Ã³. ")
+		end
+	elseif (Uworld38 == 60) then			-- ä¸ºè®¡æ—¶å™¨å®¹é”™åŠ å…¥æ‰‹åŠ¨è¶…æ—¶å¤„ç†
+		i = GetRestSec(1)
+		if (i > 0) then
+			Talk(1,"","ChÆ°a Ä‘áº¿n lÃºc Ä‘Ã¢u, rÆ°á»£u náº¥u chÆ°a xong, ngÆ°Æ¡i cÃ²n pháº£i Ä‘á»£i: "..i.."GiÃ¢y, ")
+		else
+			StopTimer()						--ç»“æŸè®¡æ—¶
+			SetTask(38,SetByte(GetTask(38),1,80))
+			TWenroll_getitem()
+		end
+	elseif (Uworld38 == 80) and (HaveItem(90) == 0) then
+		TWenroll_getitem()
+	elseif (Uworld38 >= 80) then		-- å®Œæˆæ­¤ä»»åŠ¡å
+		Talk(1,"","Tháº¿ nÃ o?Bá»“ng Lai XuÃ¢n cá»§a bá»•n tiá»‡m khÃ´ng pháº£i lÃ  hÆ° danh chá»©?")
 	else
-		Say("¾ÆµêÀÏ°å£ºÊ±¼äÎ´µ½£¬¾Æ»¹Ã»ÓĞÄğºÃ£¬Äã»¹ÒªµÈ£º"..GetRestTime(), 0)		
+		Talk(1,"","NÆ¡i Ä‘Ã¢y chÃºng ta cÃ³ Ä‘á»§ thá»©c Äƒn, háº£i sáº£n phong phÃº. KhÃ¡ch quan muá»‘n Äƒn gÃ¬? Muá»‘n uá»‘ng rÆ°á»£u gÃ¬?")
 	end
-return	
 end;
 
-
-Say("¾ÆµêÀÏ°å£ºÎÒÃÇÕâ¶ùÊÇÖøÃûµÄÓãÃ×Ö®Ïç£¬ºÓ²ú·á¸»£¬¿Í¹ÙÒª³ÔµãÊ²Ã´ÏÊ»õ£¿ºÈµãÊ²Ã´¾Æ£¿",0);
-
-
-end;
-
-
-
-
-
-
-	
+function TWenroll_getitem()
+	AddEventItem(90)
+	Msg2Player("Láº¥y Ä‘Æ°á»£c má»™t hÅ© rÆ°á»£u Bá»“ng Lai XuÃ¢n. ")
+--	SetTask(3, 8)
+	AddNote("Má»™t giá» sau, quay láº¡i quÃ¡n rÆ°á»£u láº¥y Ä‘Æ°á»£c Bá»“ng Lai XuÃ¢n. ")
+end

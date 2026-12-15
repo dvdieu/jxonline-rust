@@ -1,8 +1,12 @@
 use std::collections::HashMap;
 
 use jx_data::{DataRoot, IniFile, TabFile};
+use jx_role::QuickPotionRef;
 
-use crate::item::{accrues, equip_slots_for_detail, ItemInstance, ACTIVATED_BY, BAG_CAPACITY, EQUIP_SLOT_COUNT};
+use crate::item::{
+    accrues, equip_slots_for_detail, ItemCatalog, ItemInstance, PotionTemplate, ACTIVATED_BY,
+    BAG_CAPACITY, EQUIP_SLOT_COUNT, ITEM_GENRE_MEDICINE, POTION_MAX_STACK,
+};
 
 #[derive(Clone, Debug)]
 pub struct SeriesGrowth {
@@ -38,11 +42,166 @@ impl Default for SeriesGrowth {
     }
 }
 
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum SkillElement {
+    Cold,
+    Poison,
+    Light,
+    Fire,
+}
+
 #[derive(Clone, Debug)]
 pub struct SkillDef {
     pub req_level: i32,
     pub max_level: i32,
     pub attack_radius: i32,
+    pub eqt_limit: i32,
+    pub horse_limit: i32,
+    pub skill_style: i32,
+    pub missles_form: i32,
+    pub child_skill_num: i32,
+    #[allow(dead_code)]
+    pub is_physical: bool,
+    #[allow(dead_code)]
+    pub time_per_cast: i32,
+    #[allow(dead_code)]
+    pub time_per_cast_on_horse: i32,
+    pub is_aura: bool,
+    pub target_self: bool,
+    pub target_ally: bool,
+    pub target_enemy: bool,
+}
+
+/// Authentic VLTK 1 `EqtLimit` weapon requirement labels (`detail * 100 + particular`).
+pub fn weapon_limit_name(eqt_limit: i32) -> Option<&'static str> {
+    match eqt_limit {
+        -2 => None,
+        -1 => Some("Tay không (Tháo vũ khí)"),
+        0 => Some("Kiếm"),
+        1 => Some("Đao"),
+        2 => Some("Côn / Bổng"),
+        3 => Some("Thương"),
+        4 => Some("Chùy"),
+        5 => Some("Song Đao"),
+        100 => Some("Phi Tiêu"),
+        101 => Some("Phi Đao"),
+        102 => Some("Tụ Tiễn (Nỏ)"),
+        _ => None,
+    }
+}
+
+impl SkillDef {
+    pub fn check_weapon(&self, equipped_weapon_code: i32) -> Result<(), &'static str> {
+        if self.eqt_limit == -2 || self.eqt_limit == equipped_weapon_code {
+            Ok(())
+        } else {
+            Err(weapon_limit_name(self.eqt_limit).unwrap_or("Vũ khí môn phái"))
+        }
+    }
+
+    pub fn check_horse(&self, on_horse: bool) -> Result<(), &'static str> {
+        match self.horse_limit {
+            1 if on_horse => Err("Kỹ năng này không thể thi triển khi đang cưỡi ngựa! Hãy bấm [M] để xuống ngựa."),
+            2 if !on_horse => Err("Kỹ năng này phải cưỡi ngựa mới thi triển được! Hãy bấm [M] để lên ngựa."),
+            _ => Ok(()),
+        }
+    }
+
+    pub fn is_passive(&self) -> bool {
+        self.skill_style == 3
+    }
+
+    pub fn is_buff_or_heal(&self) -> bool {
+        self.skill_style == 2 || self.is_aura || ((self.target_self || self.target_ally) && !self.target_enemy)
+    }
+
+    pub fn aoe_radius(&self) -> f64 {
+        if self.is_passive() || self.is_buff_or_heal() {
+            return 0.0;
+        }
+        match self.missles_form {
+            3 | 4 | 5 | 6 | 12 => {
+                if self.req_level >= 150 {
+                    260.0
+                } else if self.req_level >= 80 {
+                    220.0
+                } else {
+                    170.0
+                }
+            }
+            7 => 160.0,
+            _ if self.req_level >= 150 => 220.0,
+            _ if self.req_level >= 80 => 180.0,
+            _ => 0.0,
+        }
+    }
+
+    pub fn mana_cost(&self, level: i32) -> i32 {
+        let lv = level.max(1);
+        if self.req_level >= 150 {
+            28 + lv
+        } else if self.req_level >= 120 {
+            22 + lv
+        } else if self.req_level >= 80 {
+            16 + lv / 2
+        } else if self.req_level >= 50 {
+            10 + lv / 2
+        } else if self.req_level >= 20 {
+            6 + lv / 3
+        } else {
+            4
+        }
+    }
+
+    pub fn scaled_damage(&self, base_dmg: i32, level: i32) -> i32 {
+        let lv = level.max(1);
+        let tier_pct = if self.req_level >= 150 {
+            260
+        } else if self.req_level >= 120 {
+            220
+        } else if self.req_level >= 80 {
+            200
+        } else if self.req_level >= 50 {
+            150
+        } else if self.req_level >= 30 {
+            125
+        } else {
+            105
+        };
+        let flat = if self.req_level >= 150 {
+            lv * 18
+        } else if self.req_level >= 80 {
+            lv * 14
+        } else {
+            lv * 8
+        };
+        let combo_mult = if self.skill_style == 1 && self.missles_form == 12 && self.child_skill_num > 1 {
+            100 + ((self.child_skill_num - 1).min(3) * 15)
+        } else {
+            100
+        };
+        ((((base_dmg * tier_pct) / 100 + flat) * combo_mult) / 100).max(1)
+    }
+
+    pub fn element_effect(skill_id: u16) -> Option<SkillElement> {
+        match skill_id {
+            // Cold / Slow (Nga Mi, Thúy Yên, Đường Môn băng, Côn Lôn bùa làm chậm)
+            56 | 57 | 80 | 82 | 88 | 90 | 91 | 99..=111 | 174 | 175 | 328 | 336 | 337 | 345 | 380 | 1061..=1065 => {
+                Some(SkillElement::Cold)
+            }
+            // Poison / DoT (Ngũ Độc & bùa Ngũ Độc, Đường Môn độc)
+            45 | 54 | 55 | 63..=76 | 302 | 303 | 351 | 353 | 355 | 384 | 390 | 1066 | 1067 | 1069..=1072 => {
+                Some(SkillElement::Poison)
+            }
+            // Lightning / Stun (Thiếu Lâm Sư Tử Hống, Thiên Vương Đoạn Hồn Thích, Võ Đang, Côn Lôn, Đường Môn lôi)
+            20 | 40 | 153..=190 | 349 | 365 | 368 | 372 | 375 | 392 | 393 | 394 | 1078..=1081 => {
+                Some(SkillElement::Light)
+            }
+            // Fire / Burn (Cái Bang, Thiên Nhẫn & bùa Thiên Nhẫn, Đường Môn hỏa)
+            116..=150 | 347 | 357 | 359 | 361 | 362 | 364 | 391 | 1073..=1077 => Some(SkillElement::Fire),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Clone)]
@@ -114,13 +273,44 @@ impl PlayerTables {
                 let sid = id as u16;
                 let req_level = tab.get_int(row, "ReqLevel", 0).max(0);
                 let raw_max = tab.get_int(row, "MaxLevel", 0);
-                let max_level = if raw_max <= 0 { 1 } else { raw_max };
+                let max_level = if raw_max <= 0 { 20 } else { raw_max };
                 let attack_radius = tab.get_int(row, "AttackRadius", 75).max(50);
+                let eqt_limit = tab.get_int(row, "EqtLimit", -2);
+                let horse_limit = tab.get_int(row, "HorseLimit", 0);
+                let skill_style = tab.get_int(row, "SkillStyle", 0);
+                let missles_form = tab.get_int(row, "MisslesForm", 1);
+                let child_skill_num = tab.get_int(row, "ChildSkillNum", 1);
+                let is_physical = tab.get_int(row, "IsPhysical", 0) != 0;
+                let time_per_cast = tab.get_int(row, "TimePerCast", 0);
+                let time_per_cast_on_horse = tab.get_int(row, "TimePerCastOnHorse", 0);
+                let is_aura = tab.get_int(row, "IsAura", 0) != 0;
+                let target_self = tab.get_int(row, "TargetSelf", 0) != 0;
+                let target_ally = tab.get_int(row, "TargetAlly", 0) != 0;
+                let target_enemy = tab.get_int(row, "TargetEnemy", 1) != 0;
                 let name = tab.get(row, "SkillName").unwrap_or("").trim().to_string();
                 if !name.is_empty() {
                     skill_by_name.insert(name, sid);
                 }
-                skills.insert(sid, SkillDef { req_level, max_level, attack_radius });
+                skills.insert(
+                    sid,
+                    SkillDef {
+                        req_level,
+                        max_level,
+                        attack_radius,
+                        eqt_limit,
+                        horse_limit,
+                        skill_style,
+                        missles_form,
+                        child_skill_num,
+                        is_physical,
+                        time_per_cast,
+                        time_per_cast_on_horse,
+                        is_aura,
+                        target_self,
+                        target_ally,
+                        target_enemy,
+                    },
+                );
             }
         }
 
@@ -156,6 +346,60 @@ impl PlayerTables {
 
     pub fn skill_range(&self, id: u16) -> i32 {
         self.skills.get(&id).map(|d| d.attack_radius).unwrap_or(75)
+    }
+
+    pub fn skill_def(&self, id: u16) -> Option<&SkillDef> {
+        self.skills.get(&id)
+    }
+}
+
+/// Canonical official VLTK 1 skill IDs for all 10 sects (matching `skills_table.lua` & F5 grid order).
+pub fn sect_skill_list(faction: &str) -> &'static [u16] {
+    match faction {
+        // Thiếu Lâm (18 skills: 10x–120x + Khinh Công)
+        "少林派" | "shaolin" | "thieulam" => &[
+            14, 10, 8, 4, 6, 15, 16, 20, 271, 11, 19, 273, 21, 318, 319, 321, 709, 210,
+        ],
+        // Thiên Vương (21 skills: 10x–120x + Khinh Công)
+        "天王帮" | "tianwang" | "thienvuong" => &[
+            34, 30, 29, 26, 23, 24, 33, 37, 35, 31, 40, 42, 32, 36, 41, 324, 322, 323, 325, 708, 210,
+        ],
+        // Đường Môn (20 skills — exact VLTK 1 F5 grid order: 10x..60x + 5-element traps + 90x + 120x + Khinh Công)
+        "唐门" | "tangmen" | "duongmon" => &[
+            45, 43, 347, 303, 50,
+            47, 54, 343, 345, 349,
+            249, 341, 58, 48, 351,
+            339, 342, 302, 710, 210,
+        ],
+        // Ngũ Độc (22 skills: 10x–120x + Khinh Công)
+        "五毒教" | "wudu" | "ngudoc" => &[
+            63, 65, 62, 60, 67, 70, 66, 68, 384, 64, 69, 356, 73, 72, 71, 75, 74, 353, 355, 390, 711, 210,
+        ],
+        // Nga Mi (19 skills: 10x–120x + Khinh Công)
+        "峨嵋派" | "emei" | "ngami" => &[
+            85, 80, 77, 79, 93, 385, 82, 89, 86, 92, 88, 252, 91, 282, 328, 380, 332, 712, 210,
+        ],
+        // Thúy Yên (16 skills: 10x–120x + Khinh Công)
+        "翠烟门" | "cuiyan" | "thuyyen" => &[
+            99, 102, 95, 97, 269, 105, 113, 100, 109, 108, 114, 111, 336, 337, 713, 210,
+        ],
+        // Cái Bang (16 skills: 10x–120x + Khinh Công)
+        "丐帮" | "gaibang" | "caibang" => &[
+            122, 119, 116, 115, 129, 274, 124, 277, 128, 125, 130, 360, 357, 359, 714, 210,
+        ],
+        // Thiên Nhẫn (19 skills: 10x–120x + Khinh Công)
+        "天忍教" | "tianren" | "thiennhan" => &[
+            135, 145, 132, 131, 136, 137, 141, 138, 140, 364, 143, 142, 150, 148, 361, 362, 391, 715, 210,
+        ],
+        // Võ Đang (16 skills: 10x–120x + Khinh Công)
+        "武当派" | "wudang" | "vodang" => &[
+            153, 155, 152, 151, 159, 164, 158, 160, 157, 165, 166, 267, 365, 368, 716, 210,
+        ],
+        // Côn Lôn (23 skills: 10x–120x + Khinh Công)
+        "昆仑派" | "kunlun" | "conlon" => &[
+            169, 179, 167, 168, 392, 171, 174, 178, 172, 393, 173, 175, 181, 176, 90, 275, 182, 630, 372, 375, 394, 717, 210,
+        ],
+        _ => &[210],
     }
 }
 
@@ -207,6 +451,63 @@ pub struct PlayerSkill {
     pub level: i32,
 }
 
+pub const GAME_UPDATE_TIME: i32 = 10;
+
+/// Active potion HoT state matching `KState` (`m_LifeState` / `m_ManaState` in `KNpc.cpp` & `KNpcAttribModify.cpp`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct PotionState {
+    /// Amount restored every `GAME_UPDATE_TIME` (10) frames (`nValue[0]`).
+    pub rate: i32,
+    /// Remaining frames at 18 FPS (`nTime`).
+    pub remaining_frames: i32,
+}
+
+impl PotionState {
+    /// Exact `KNpcAttribModify::LifePotionV` / `ManaPotionV` stacking formula:
+    /// `nTime = max(nY1, nY2); nValue[0] = (nX1 * nY1 + nX2 * nY2) / nTime;`
+    pub fn apply(&mut self, add_rate: i32, add_frames: i32) {
+        if add_rate <= 0 || add_frames <= 0 {
+            return;
+        }
+        let x1 = self.rate as i64;
+        let y1 = self.remaining_frames.max(0) as i64;
+        let x2 = add_rate as i64;
+        let y2 = add_frames as i64;
+        let new_time = y1.max(y2);
+        let new_rate = (x1 * y1 + x2 * y2) / new_time;
+        self.remaining_frames = new_time as i32;
+        self.rate = new_rate as i32;
+    }
+
+    /// Tick 1 server frame (18 FPS), matching `KNpc::ProcessState`:
+    /// decrements `remaining_frames`; whenever `remaining_frames % 10 == 0`, returns `rate`.
+    pub fn tick_frame(&mut self) -> (i32, bool) {
+        if self.remaining_frames <= 0 {
+            return (0, false);
+        }
+        self.remaining_frames -= 1;
+        let heal = if self.remaining_frames % GAME_UPDATE_TIME == 0 {
+            self.rate
+        } else {
+            0
+        };
+        let ended = if self.remaining_frames == 0 {
+            self.rate = 0;
+            true
+        } else {
+            false
+        };
+        (heal, ended)
+    }
+
+    pub fn clear(&mut self) {
+        self.rate = 0;
+        self.remaining_frames = 0;
+    }
+}
+
+pub const STORE_BOX_CAPACITY: usize = 60;
+
 #[derive(Clone, Debug)]
 pub struct CharacterStats {
     pub series: u8,
@@ -240,15 +541,35 @@ pub struct CharacterStats {
     pub tasks: HashMap<i32, i32>,
     pub task_temps: HashMap<i32, i32>,
     pub event_items: HashMap<String, i32>,
+    pub notes: Vec<String>,
     pub equipped: [Option<ItemInstance>; EQUIP_SLOT_COUNT],
     pub bag: Vec<ItemInstance>,
+    pub store_box: Vec<ItemInstance>,
+    pub store_cash: i32,
+    pub portals: i32,
     pub equip_hp_bonus: i32,
     pub equip_mp_bonus: i32,
     pub equip_sp_bonus: i32,
     pub equip_ws_bonus: i32,
     pub equip_speed_bonus: i32,
     pub horse: bool,
-    pub potions: [i32; 3],
+    pub quick_potions: [Option<QuickPotionRef>; 3],
+    pub life_potion: PotionState,
+    pub mana_potion: PotionState,
+    pub stamina_potion: PotionState,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum AbradeKind {
+    Attack,
+    Defend,
+}
+
+fn abrade_hash(mut z: u64) -> u64 {
+    z = z.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    z ^ (z >> 31)
 }
 
 #[derive(Default, Clone, Debug)]
@@ -265,6 +586,7 @@ pub struct EquipBonuses {
     pub str_b: i32,
     pub dex_b: i32,
     pub vit_b: i32,
+    pub eng_b: i32,
     pub ar: i32,
     pub speed_pct: i32,
     pub dmg_pct: i32,
@@ -318,20 +640,83 @@ impl CharacterStats {
             tasks: HashMap::new(),
             task_temps: HashMap::new(),
             event_items: HashMap::new(),
+            notes: Vec::new(),
             equipped: [const { None }; EQUIP_SLOT_COUNT],
             bag: Vec::new(),
+            store_box: Vec::new(),
+            store_cash: 0,
+            portals: 5,
             equip_hp_bonus: 0,
             equip_mp_bonus: 0,
             equip_sp_bonus: 0,
             equip_ws_bonus: 0,
             equip_speed_bonus: 0,
             horse: false,
-            potions: [5, 5, 2],
+            quick_potions: [
+                Some(QuickPotionRef { detail: 0, level: 1 }),
+                Some(QuickPotionRef { detail: 1, level: 1 }),
+                Some(QuickPotionRef { detail: 2, level: 1 }),
+            ],
+            life_potion: PotionState::default(),
+            mana_potion: PotionState::default(),
+            stamina_potion: PotionState::default(),
         }
     }
 
     pub fn is_basic_attack(skill_id: u16) -> bool {
         matches!(skill_id, 1 | 2 | 53)
+    }
+
+    /// Authentic Kingsoft weapon code (`-1` unarmed, `detail * 100 + particular` when equipped).
+    pub fn equipped_weapon_code(&self) -> i32 {
+        match &self.equipped[2] {
+            None => -1,
+            Some(w) => (w.detail as i32) * 100 + (w.particular as i32),
+        }
+    }
+
+    pub fn is_dead(&self) -> bool {
+        self.life <= 0
+    }
+
+    /// Record a quest journal entry (`AddNote`), keeping the latest 30 distinct entries.
+    pub fn add_note(&mut self, raw: &str) {
+        let trimmed = raw.trim();
+        if trimmed.is_empty() {
+            return;
+        }
+        if self.notes.last().is_some_and(|last| last == trimmed) {
+            return;
+        }
+        self.notes.push(trimmed.to_string());
+        if self.notes.len() > 30 {
+            let drop_n = self.notes.len() - 30;
+            self.notes.drain(0..drop_n);
+        }
+    }
+
+    /// Original `KNpc::DeathPunish(enumDEATH_MODE_NPC_KILL)`:
+    /// - EXP loss: 2% of current level's `next_exp` if `level <= 10`, else 4% (clamped to `self.exp`, never de-levels).
+    /// - Money loss: loses `cash / 2`; half of the lost amount (`lost_money / 2`) drops on the ground.
+    /// Returns `(lost_exp, lost_money, dropped_money)`.
+    pub fn apply_npc_death_punish(&mut self) -> (i32, i32, i32) {
+        let lost_exp = if self.exp > 0 {
+            let pct: i64 = if self.level <= 10 { 2 } else { 4 };
+            let sub = ((self.next_exp as i64) * pct / 100) as i32;
+            let actual = self.exp.min(sub);
+            self.exp -= actual;
+            actual
+        } else {
+            0
+        };
+        let lost_money = self.cash / 2;
+        let dropped_money = if lost_money > 0 {
+            self.cash -= lost_money;
+            lost_money / 2
+        } else {
+            0
+        };
+        (lost_exp, lost_money, dropped_money)
     }
 
     pub fn learn_magic(&mut self, skill_id: u16, level: i32) {
@@ -360,10 +745,13 @@ impl CharacterStats {
         let Some(item) = self.equipped.get(slot).and_then(Option::as_ref) else {
             return 0;
         };
+        if item.is_broken() {
+            return 0;
+        }
         let mut count = u8::from(accrues(self.series, item.series));
         for &act_slot in &ACTIVATED_BY[slot] {
             if let Some(other) = self.equipped.get(act_slot).and_then(Option::as_ref) {
-                if accrues(other.series, item.series) {
+                if !other.is_broken() && accrues(other.series, item.series) {
                     count += 1;
                 }
             }
@@ -375,6 +763,9 @@ impl CharacterStats {
         let mut b = EquipBonuses::default();
         for (slot, item_opt) in self.equipped.iter().enumerate() {
             let Some(item) = item_opt else { continue };
+            if item.is_broken() {
+                continue;
+            }
             let active = self.equip_active_count(slot) as usize;
             b.base_min_dmg += item.min_dmg;
             b.base_max_dmg += item.max_dmg.max(item.min_dmg);
@@ -394,6 +785,7 @@ impl CharacterStats {
                     97 => b.str_b += line.val,
                     98 => b.dex_b += line.val,
                     99 => b.vit_b += line.val,
+                    100 => b.eng_b += line.val,
                     101 => b.rpois += line.val,
                     102 => b.rfire += line.val,
                     103 => b.rlight += line.val,
@@ -416,21 +808,65 @@ impl CharacterStats {
                 }
             }
         }
+        for s in &self.skills {
+            if s.level <= 0 {
+                continue;
+            }
+            let lv = s.level;
+            match s.id {
+                // Weapon masteries across all 10 sects
+                3..=12 | 21 | 29 | 34 | 36 | 43 | 44 | 77 | 79 | 95 | 97 | 114 | 132 | 151 | 167 | 168 => {
+                    b.dmg_pct += lv * 3;
+                    b.ar += lv * 10;
+                }
+                // Heart / Defense / 120x Passive skills (Tâm Nhãn, Kim Chung Tráo, Dịch Cân, Băng Tâm, 120x)
+                20 | 42 | 48 | 51 | 55 | 87 | 92 | 252..=254 | 708 | 709 | 711 | 714 | 717 => {
+                    b.hp += lv * 15;
+                    b.mp += lv * 10;
+                    b.rphy += lv / 2;
+                    b.rcold += lv / 2;
+                    b.rfire += lv / 2;
+                    b.rlight += lv / 2;
+                    b.rpois += lv / 2;
+                }
+                // Movement passives / auras (Lưu Thủy, Thê Vân Tung, Thanh Phong Phù, Mê Ảnh Tung)
+                86 | 160 | 172 | 710 => {
+                    b.speed_pct += lv * 2;
+                }
+                _ => {}
+            }
+        }
         b
+    }
+
+    /// True when wielding a non-broken ranged weapon (`detail == 1`: phi tiêu, phi đao, tụ tiễn).
+    pub fn has_ranged_weapon(&self) -> bool {
+        self.equipped[2]
+            .as_ref()
+            .is_some_and(|w| !w.is_broken() && w.detail == 1)
     }
 
     pub fn damage_min(&self) -> i32 {
         let eb = self.compute_equip_bonuses();
-        let eff_str = self.strength + eb.str_b;
+        // Mirrors KPlayer::SetNpcPhysicsDamage(): ranged weapons scale with Dexterity / 5, melee & unarmed with Strength / 5.
+        let scaling_stat = if self.has_ranged_weapon() {
+            self.dexterity + eb.dex_b
+        } else {
+            self.strength + eb.str_b
+        };
         let eq = (eb.base_min_dmg * (100 + eb.dmg_pct) + 50) / 100 + eb.flat_dmg;
-        eff_str / 5 + 1 + eq
+        scaling_stat / 5 + 1 + eq
     }
 
     pub fn damage_max(&self) -> i32 {
         let eb = self.compute_equip_bonuses();
-        let eff_str = self.strength + eb.str_b;
+        let scaling_stat = if self.has_ranged_weapon() {
+            self.dexterity + eb.dex_b
+        } else {
+            self.strength + eb.str_b
+        };
         let eq = (eb.base_max_dmg * (100 + eb.dmg_pct) + 50) / 100 + eb.flat_dmg;
-        eff_str / 5 + 1 + eq
+        scaling_stat / 5 + 1 + eq
     }
 
     pub fn attack_rating(&self) -> i32 {
@@ -462,7 +898,7 @@ impl CharacterStats {
         let g = &tables.series[(self.series as usize).min(4)];
         let eb = self.compute_equip_bonuses();
         let new_hp = eb.hp + eb.vit_b * g.life_per_vitality;
-        let new_mp = eb.mp;
+        let new_mp = eb.mp + eb.eng_b * g.mana_per_energy;
         let new_sp = eb.sp + eb.vit_b * g.stamina_per_vitality;
         let new_ws = if eb.speed_pct > 0 {
             (tables.walk_speed * eb.speed_pct / 100).max(1)
@@ -491,6 +927,42 @@ impl CharacterStats {
         self.equip_speed_bonus = new_rs;
     }
 
+    /// Abrade worn equipment matching original `KItemSet.cpp` (`Attack`: Weapon 1/256;
+    /// `Defend`: Head/Body/Belt/Cuff/Foot 1/64). Returns `(changed, notices)`.
+    pub fn abrade_equipped(&mut self, kind: AbradeKind, seed: u64) -> (bool, Vec<String>) {
+        let slots: &[(usize, u64)] = match kind {
+            AbradeKind::Attack => &[(2, 256)],
+            AbradeKind::Defend => &[(0, 64), (3, 64), (4, 64), (5, 64), (9, 64)],
+        };
+        let mut changed = false;
+        let mut notices = Vec::new();
+        for &(slot, range) in slots {
+            let Some(item) = self.equipped.get_mut(slot).and_then(Option::as_mut) else {
+                continue;
+            };
+            if item.max_durability <= 0 || item.durability <= 0 || item.is_indestructible() {
+                continue;
+            }
+            let roll = abrade_hash(seed ^ ((slot as u64).wrapping_add(1).wrapping_mul(0x517C_C1B7)));
+            if roll % range == 0 {
+                item.durability = (item.durability - 1).max(0);
+                changed = true;
+                if item.durability == 0 {
+                    notices.push(format!(
+                        "Trang bị [{}] đã hỏng (độ bền 0/{})!",
+                        item.name, item.max_durability
+                    ));
+                } else if item.durability <= 3 {
+                    notices.push(format!(
+                        "Trang bị [{}] sắp hỏng (độ bền {}/{})!",
+                        item.name, item.durability, item.max_durability
+                    ));
+                }
+            }
+        }
+        (changed, notices)
+    }
+
     pub fn equip_from_bag(&mut self, uid: u32, tables: &PlayerTables) -> Result<String, &'static str> {
         let idx = self
             .bag
@@ -498,6 +970,9 @@ impl CharacterStats {
             .position(|i| i.uid == uid)
             .ok_or("no_item")?;
         let item = &self.bag[idx];
+        if item.genre == ITEM_GENRE_MEDICINE {
+            return Err("is_medicine");
+        }
         if self.level < item.req_level {
             return Err("req_level");
         }
@@ -544,6 +1019,157 @@ impl CharacterStats {
         Some(self.bag.remove(idx))
     }
 
+    pub fn clear_potion_states(&mut self) {
+        self.life_potion.clear();
+        self.mana_potion.clear();
+        self.stamina_potion.clear();
+    }
+
+    /// Runs every server frame (18 FPS), applying `m_LifeState`/`m_ManaState` ticks every `GAME_UPDATE_TIME` (10) frames.
+    pub fn tick_potions(&mut self) -> bool {
+        if self.is_dead() {
+            let had = self.life_potion.remaining_frames > 0
+                || self.mana_potion.remaining_frames > 0
+                || self.stamina_potion.remaining_frames > 0;
+            self.clear_potion_states();
+            return had;
+        }
+        let mut changed = false;
+        let (hp_heal, hp_end) = self.life_potion.tick_frame();
+        if hp_heal > 0 && self.life < self.life_max {
+            self.life = (self.life + hp_heal).min(self.life_max);
+            changed = true;
+        } else if hp_end {
+            changed = true;
+        }
+        let (mp_heal, mp_end) = self.mana_potion.tick_frame();
+        if mp_heal > 0 && self.mana < self.mana_max {
+            self.mana = (self.mana + mp_heal).min(self.mana_max);
+            changed = true;
+        } else if mp_end {
+            changed = true;
+        }
+        let (sp_heal, sp_end) = self.stamina_potion.tick_frame();
+        if sp_heal > 0 && self.stamina < self.stamina_max {
+            self.stamina = (self.stamina + sp_heal).min(self.stamina_max);
+            changed = true;
+        } else if sp_end {
+            changed = true;
+        }
+        changed
+    }
+
+    pub fn potion_count(&self, detail: u8, level: i32) -> i32 {
+        self.bag
+            .iter()
+            .filter(|i| i.genre == ITEM_GENRE_MEDICINE && i.detail == detail && i.level == level)
+            .map(|i| i.count as i32)
+            .sum()
+    }
+
+    pub fn quick_potion_count(&self, slot_idx: usize) -> i32 {
+        self.quick_potions
+            .get(slot_idx)
+            .and_then(|o| *o)
+            .map(|q| self.potion_count(q.detail, q.level))
+            .unwrap_or(0)
+    }
+
+    pub fn add_potion<'a>(
+        &mut self,
+        catalog: &'a ItemCatalog,
+        detail: u8,
+        level: i32,
+        qty: u16,
+        next_uid: &mut impl FnMut() -> u32,
+    ) -> Result<&'a PotionTemplate, &'static str> {
+        let tpl = catalog.potion(detail, level).ok_or("no_potion")?;
+        if qty == 0 {
+            return Err("bad_qty");
+        }
+        let existing_space: usize = self
+            .bag
+            .iter()
+            .filter(|i| i.genre == ITEM_GENRE_MEDICINE && i.detail == detail && i.level == level)
+            .map(|i| POTION_MAX_STACK.saturating_sub(i.count) as usize)
+            .sum();
+        let free_slots = BAG_CAPACITY.saturating_sub(self.bag.len());
+        if existing_space + free_slots * (POTION_MAX_STACK as usize) < qty as usize {
+            return Err("bag_full");
+        }
+
+        let mut rem = qty;
+        for it in &mut self.bag {
+            if rem == 0 {
+                break;
+            }
+            if it.genre == ITEM_GENRE_MEDICINE
+                && it.detail == detail
+                && it.level == level
+                && it.count < POTION_MAX_STACK
+            {
+                let add = (POTION_MAX_STACK - it.count).min(rem);
+                it.count += add;
+                rem -= add;
+            }
+        }
+        while rem > 0 {
+            let chunk = rem.min(POTION_MAX_STACK);
+            if let Some(stack) = catalog.make_potion(next_uid(), detail, level, chunk) {
+                self.bag.push(stack);
+            }
+            rem -= chunk;
+        }
+        if detail <= 2 {
+            let slot_idx = detail as usize;
+            if self.quick_potions[slot_idx].is_none() || self.quick_potion_count(slot_idx) == 0 {
+                self.quick_potions[slot_idx] = Some(QuickPotionRef { detail, level });
+            }
+        }
+        Ok(tpl)
+    }
+
+    pub fn consume_potion(&mut self, detail: u8, level: i32) -> bool {
+        let Some((idx, _)) = self
+            .bag
+            .iter()
+            .enumerate()
+            .filter(|(_, i)| {
+                i.genre == ITEM_GENRE_MEDICINE
+                    && i.detail == detail
+                    && i.level == level
+                    && i.count > 0
+            })
+            .min_by_key(|(_, i)| i.count)
+        else {
+            return false;
+        };
+        self.bag[idx].count -= 1;
+        if self.bag[idx].count == 0 {
+            self.bag.remove(idx);
+        }
+        true
+    }
+
+    pub fn apply_potion_template(&mut self, tpl: &PotionTemplate) -> Result<(), &'static str> {
+        if self.is_dead() {
+            return Err("player_dead");
+        }
+        for eff in &tpl.effects {
+            match eff.attr_id {
+                153 => self.life_potion.apply(eff.rate, eff.frames),
+                154 => self.mana_potion.apply(eff.rate, eff.frames),
+                95 => self.stamina_potion.apply(eff.rate, eff.frames),
+                109 => {}
+                _ => {}
+            }
+        }
+        if self.move_state == MoveState::Sit {
+            self.move_state = MoveState::Stand;
+        }
+        Ok(())
+    }
+
     pub fn inv_lines(&self) -> String {
         let mut out = String::new();
         for (slot, item_opt) in self.equipped.iter().enumerate() {
@@ -565,6 +1191,10 @@ impl CharacterStats {
     /// Walking recovers +1, standing/sitting recover +2.
     /// When sitting (`do_sit` in `KNpc::ProcessState`), recovers 0.3% max HP & MP (min 1) per tick.
     pub fn tick_update(&mut self) {
+        if self.is_dead() {
+            self.move_state = MoveState::Stand;
+            return;
+        }
         match self.move_state {
             MoveState::Run => {
                 if self.fight_state == 0 {
@@ -598,6 +1228,9 @@ impl CharacterStats {
 
     /// Runs every 20 ticks (~1.11s): recovers mana naturally, and recovers HP only when out of combat.
     pub fn tick_regen(&mut self, in_combat: bool) -> bool {
+        if self.is_dead() {
+            return false;
+        }
         let eb = self.compute_equip_bonuses();
         let mut changed = false;
         if !in_combat && self.life > 0 && self.life < self.life_max {
@@ -707,6 +1340,7 @@ impl CharacterStats {
         let eff_str = self.strength + eb.str_b;
         let eff_dex = self.dexterity + eb.dex_b;
         let eff_vit = self.vitality + eb.vit_b;
+        let eff_eng = self.energy + eb.eng_b;
         let run = if self.move_state == MoveState::Run && (self.fight_state == 0 || self.stamina > 0) { 1 } else { 0 };
         let sit = if self.move_state == MoveState::Sit { 1 } else { 0 };
         let faction = if self.faction.is_empty() {
@@ -714,8 +1348,14 @@ impl CharacterStats {
         } else {
             self.faction.replace(' ', "_")
         };
+        let qpot = |opt: Option<QuickPotionRef>| -> String {
+            match opt {
+                Some(q) => format!("{}:{}", q.detail, q.level),
+                None => "none".to_string(),
+            }
+        };
         format!(
-            "stat series={} level={} exp={} next={} hp={} hpmax={} mp={} mpmax={} sp={} spmax={} str={} dex={} vit={} eng={} attr={} spoint={} ws={} rs={} dmg={} dmgmax={} ar={} def={} rphy={} rcold={} rlight={} rfire={} rpois={} run={} sit={} fight={} sex={} faction={} cash={} horse={} pot1={} pot2={} pot3={}\n",
+            "stat series={} level={} exp={} next={} hp={} hpmax={} mp={} mpmax={} sp={} spmax={} str={} dex={} vit={} eng={} attr={} spoint={} ws={} rs={} dmg={} dmgmax={} ar={} def={} rphy={} rcold={} rlight={} rfire={} rpois={} run={} sit={} fight={} sex={} faction={} cash={} camp={} curcamp={} horse={} pot1={} pot2={} pot3={} qpot1={} qpot2={} qpot3={} hpot={} mpot={} portals={}\n",
             self.series,
             self.level,
             self.exp,
@@ -729,7 +1369,7 @@ impl CharacterStats {
             eff_str,
             eff_dex,
             eff_vit,
-            self.energy,
+            eff_eng,
             self.attr_points,
             self.skill_points,
             self.walk_speed,
@@ -749,10 +1389,18 @@ impl CharacterStats {
             self.sex,
             faction,
             self.cash,
+            self.camp,
+            self.cur_camp,
             if self.horse { 1 } else { 0 },
-            self.potions[0],
-            self.potions[1],
-            self.potions[2],
+            self.quick_potion_count(0),
+            self.quick_potion_count(1),
+            self.quick_potion_count(2),
+            qpot(self.quick_potions[0]),
+            qpot(self.quick_potions[1]),
+            qpot(self.quick_potions[2]),
+            self.life_potion.remaining_frames.max(0),
+            self.mana_potion.remaining_frames.max(0),
+            self.portals.max(0),
         )
     }
 
@@ -769,6 +1417,7 @@ impl CharacterStats {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::item::ITEM_GENRE_EQUIP;
     use std::path::Path;
 
     fn load_tables() -> Option<PlayerTables> {
@@ -918,6 +1567,8 @@ mod tests {
         stats.bag.push(ItemInstance {
             uid: 101,
             name: "铁匕首".into(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
             detail: 0,
             particular: 0,
             series: 3, // Hỏa (được Mộc của nhân vật kích 1 dòng ẩn!)
@@ -931,11 +1582,16 @@ mod tests {
             min_dmg: 4,
             max_dmg: 7,
             defense: 0,
+            durability: 20,
+            max_durability: 20,
             magic: vec![MagicLine { attr_id: 85, val: 15 }],
+            magic_times: Vec::new(),
         });
         stats.bag.push(ItemInstance {
             uid: 102,
             name: "草鞋".into(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
             detail: 5,
             particular: 0,
             series: 0,
@@ -949,7 +1605,10 @@ mod tests {
             min_dmg: 0,
             max_dmg: 0,
             defense: 12,
+            durability: 20,
+            max_durability: 20,
             magic: vec![MagicLine { attr_id: 111, val: 15 }], // +15% walk/run speed -> +1..+2
+            magic_times: Vec::new(),
         });
 
         stats.equip_from_bag(101, &tables).expect("equip weapon");
@@ -988,6 +1647,8 @@ mod tests {
         stats.bag.push(ItemInstance {
             uid: 201,
             name: "测试铁甲".into(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
             detail: 2, // armor -> slot 3
             particular: 0,
             series: 0, // Metal
@@ -1001,17 +1662,22 @@ mod tests {
             min_dmg: 0,
             max_dmg: 0,
             defense: 40,
+            durability: 15,
+            max_durability: 15,
             magic: vec![
                 MagicLine { attr_id: 85, val: 20 },  // idx 0: Dòng hiện -> Sinh +20 (always active)
                 MagicLine { attr_id: 101, val: 15 }, // idx 1: Dòng ẩn 1 -> Kháng độc +15%
                 MagicLine { attr_id: 89, val: 30 },  // idx 2: Dòng hiện -> Nội +30 (always active)
                 MagicLine { attr_id: 102, val: 18 }, // idx 3: Dòng ẩn 2 -> Kháng hỏa +18%
             ],
+            magic_times: Vec::new(),
         });
         // Belt (slot 4) of Earth (4) activates Armor's 1st hidden line (Earth -> Metal).
         stats.bag.push(ItemInstance {
             uid: 202,
             name: "测试腰带".into(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
             detail: 6, // belt -> slot 4
             particular: 0,
             series: 4, // Earth
@@ -1025,12 +1691,17 @@ mod tests {
             min_dmg: 0,
             max_dmg: 0,
             defense: 5,
+            durability: 15,
+            max_durability: 15,
             magic: vec![],
+            magic_times: Vec::new(),
         });
         // Ring (detail 3 -> fills slot 6 Nhẫn 1 first; second ring goes into slot 7 Nhẫn 2!) of Earth (4).
         stats.bag.push(ItemInstance {
             uid: 203,
             name: "测试绿戒1".into(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
             detail: 3,
             particular: 0,
             series: 2,
@@ -1044,11 +1715,16 @@ mod tests {
             min_dmg: 0,
             max_dmg: 0,
             defense: 0,
+            durability: -1,
+            max_durability: 0,
             magic: vec![],
+            magic_times: Vec::new(),
         });
         stats.bag.push(ItemInstance {
             uid: 204,
             name: "测试土戒2".into(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
             detail: 3,
             particular: 0,
             series: 4, // Earth in slot 7 activates Armor's 2nd hidden line!
@@ -1062,7 +1738,10 @@ mod tests {
             min_dmg: 0,
             max_dmg: 0,
             defense: 0,
+            durability: -1,
+            max_durability: 0,
             magic: vec![],
+            magic_times: Vec::new(),
         });
 
         stats.equip_from_bag(201, &tables).unwrap();
@@ -1098,6 +1777,8 @@ mod tests {
         stats.bag.push(ItemInstance {
             uid: 301,
             name: "铜项链".into(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
             detail: 4, // amulet -> slot 1
             particular: 0,
             series: 0,
@@ -1111,11 +1792,16 @@ mod tests {
             min_dmg: 0,
             max_dmg: 0,
             defense: 5,
+            durability: -1,
+            max_durability: 0,
             magic: vec![],
+            magic_times: Vec::new(),
         });
         stats.bag.push(ItemInstance {
             uid: 302,
             name: "沙弥服".into(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
             detail: 2, // armor -> slot 3
             particular: 0,
             series: 0,
@@ -1129,7 +1815,10 @@ mod tests {
             min_dmg: 0,
             max_dmg: 0,
             defense: 10,
+            durability: 15,
+            max_durability: 15,
             magic: vec![],
+            magic_times: Vec::new(),
         });
 
         assert_eq!(stats.equip_from_bag(301, &tables), Err("req_sex"));
@@ -1138,5 +1827,210 @@ mod tests {
 
         assert_eq!(stats.equip_from_bag(302, &tables), Ok("沙弥服".to_string()));
         assert!(stats.equipped[3].is_some());
+    }
+
+    #[test]
+    fn equipment_durability_abrades_and_broken_gear_loses_bonuses() {
+        use crate::item::MagicLine;
+
+        let Some(tables) = load_tables() else { return };
+        let mut stats = CharacterStats::new_wood(&tables);
+        let base_dmg = stats.damage_min();
+        let base_hp = stats.life_max;
+
+        stats.bag.push(ItemInstance {
+            uid: 401,
+            name: "铁匕首".into(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
+            detail: 0,
+            particular: 0,
+            series: 0,
+            level: 1,
+            req_level: 1,
+            req_sex: None,
+            quality: 1,
+            price: 100,
+            icon: String::new(),
+            obj_idx: 9,
+            min_dmg: 10,
+            max_dmg: 15,
+            defense: 0,
+            durability: 1,
+            max_durability: 20,
+            magic: vec![MagicLine { attr_id: 85, val: 50 }],
+            magic_times: Vec::new(),
+        });
+        stats.equip_from_bag(401, &tables).unwrap();
+        assert_eq!(stats.damage_min(), base_dmg + 10);
+        assert_eq!(stats.life_max, base_hp + 50);
+
+        // Abrade until weapon durability hits 0 (1/256 per attack)
+        let mut broke = false;
+        for seed in 0..5000u64 {
+            let (changed, notices) = stats.abrade_equipped(AbradeKind::Attack, seed);
+            if changed {
+                broke = notices.iter().any(|n| n.contains("đã hỏng"));
+                break;
+            }
+        }
+        assert!(broke, "expected weapon to abrade to 0 durability");
+        assert_eq!(stats.equipped[2].as_ref().unwrap().durability, 0);
+        assert!(stats.equipped[2].as_ref().unwrap().is_broken());
+        stats.recalc_equip_bonuses(&tables);
+        assert_eq!(stats.damage_min(), base_dmg);
+        assert_eq!(stats.life_max, base_hp);
+    }
+
+    #[test]
+    fn npc_death_punish_matches_original_minhphung_formula() {
+        let Some(tables) = load_tables() else { return };
+        let mut stats = CharacterStats::new_wood(&tables);
+        // Level <= 10: loses 2% of next_exp, loses 50% cash, drops half of lost cash
+        stats.level = 5;
+        stats.next_exp = 1000;
+        stats.exp = 500;
+        stats.cash = 400;
+        let (lost_exp, lost_money, dropped_money) = stats.apply_npc_death_punish();
+        assert_eq!((lost_exp, lost_money, dropped_money), (20, 200, 100));
+        assert_eq!(stats.exp, 480);
+        assert_eq!(stats.cash, 200);
+
+        // Level > 10: loses 4% of next_exp, clamped at 0 exp (never de-levels)
+        stats.level = 15;
+        stats.next_exp = 10000;
+        stats.exp = 150;
+        stats.cash = 3; // lost = 1, dropped = 0
+        let (lost_exp, lost_money, dropped_money) = stats.apply_npc_death_punish();
+        assert_eq!((lost_exp, lost_money, dropped_money), (150, 1, 0));
+        assert_eq!(stats.exp, 0);
+        assert_eq!(stats.cash, 2);
+    }
+
+    #[test]
+    fn potion_hot_and_stacking_merge_match_original_minhphung_formula() {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/server");
+        let Ok(root) = DataRoot::open(path) else { return };
+        let tables = PlayerTables::load(&root);
+        let catalog = ItemCatalog::load(&root);
+        let mut stats = CharacterStats::new_wood(&tables);
+        stats.life_max = 10_000;
+        stats.mana_max = 10_000;
+        stats.life = 100;
+        stats.mana = 50;
+
+        let mut next_uid = 1u32;
+        stats
+            .add_potion(&catalog, 0, 1, 5, &mut || {
+                let id = next_uid;
+                next_uid += 1;
+                id
+            })
+            .unwrap();
+        assert_eq!(stats.quick_potion_count(0), 5);
+        assert!(stats.consume_potion(0, 1));
+        assert_eq!(stats.quick_potion_count(0), 4);
+
+        let hp1 = catalog.potion(0, 1).unwrap();
+        stats.move_state = MoveState::Sit;
+        stats.apply_potion_template(hp1).unwrap();
+        // Sitting canceled on potion drink (KItemList.cpp:1077-1080)
+        assert_eq!(stats.move_state, MoveState::Stand);
+        // No instant heal on drink
+        assert_eq!(stats.life, 100);
+
+        // Tick 20 frames -> 2 ticks * 10 HP = +20 HP, 80 frames left
+        for _ in 0..20 {
+            stats.tick_potions();
+        }
+        assert_eq!(stats.life, 120);
+        assert_eq!(stats.life_potion.remaining_frames, 80);
+
+        // Drink 2nd Kim Sáng Tiểu at 80 frames left:
+        // nTime = max(80, 100) = 100; nRate = (10*80 + 10*100) / 100 = 18
+        stats.apply_potion_template(hp1).unwrap();
+        assert_eq!(stats.life_potion.remaining_frames, 100);
+        assert_eq!(stats.life_potion.rate, 18);
+        for _ in 0..100 {
+            stats.tick_potions();
+        }
+        assert_eq!(stats.life, 120 + 180);
+        assert_eq!(stats.life_potion.remaining_frames, 0);
+
+        // Ngũ Hoa Ngọc Lộ Hoàn heals both HP and MP over 100 frames (500 per 10 frames)
+        let y5 = catalog.potion(2, 5).unwrap();
+        stats.apply_potion_template(y5).unwrap();
+        for _ in 0..100 {
+            stats.tick_potions();
+        }
+        assert_eq!(stats.life, 300 + 5000);
+        assert_eq!(stats.mana, 50 + 5000);
+
+        // Dead player cannot drink and dying clears active HoT states
+        stats.apply_potion_template(y5).unwrap();
+        assert!(stats.life_potion.remaining_frames > 0);
+        stats.life = 0;
+        assert_eq!(stats.apply_potion_template(hp1), Err("player_dead"));
+        stats.tick_potions();
+        assert_eq!(stats.life_potion.remaining_frames, 0);
+        assert_eq!(stats.mana_potion.remaining_frames, 0);
+    }
+
+    #[test]
+    fn ranged_weapon_scales_with_dexterity_and_energy_gear_scales_mana() {
+        use crate::item::MagicLine;
+
+        let Some(tables) = load_tables() else { return };
+        let mut stats = CharacterStats::new_wood(&tables);
+        // Wood starter: str=20 (20/5=4), dex=35 (35/5=7), eng=25, mana_max=38, mana_per_energy=3
+        assert_eq!(stats.damage_min(), 20 / 5 + 1);
+        assert_eq!(stats.mana_max, 38);
+
+        // Equip ranged weapon (detail = 1, phi tiêu) with min=10, max=14 and +10 Nội công (attr 100)
+        stats.bag.push(ItemInstance {
+            uid: 501,
+            name: "飞镖".into(),
+            genre: ITEM_GENRE_EQUIP,
+            count: 1,
+            detail: 1, // ranged weapon -> slot 2
+            particular: 0,
+            series: 1,
+            level: 1,
+            req_level: 1,
+            req_sex: None,
+            quality: 1,
+            price: 100,
+            icon: String::new(),
+            obj_idx: 9,
+            min_dmg: 10,
+            max_dmg: 14,
+            defense: 0,
+            durability: 20,
+            max_durability: 20,
+            magic: vec![MagicLine { attr_id: 100, val: 10 }],
+            magic_times: Vec::new(),
+        });
+        stats.equip_from_bag(501, &tables).unwrap();
+
+        assert!(stats.has_ranged_weapon());
+        // Ranged weapon scales with dex / 5 (= 7), not str / 5 (= 4)
+        assert_eq!(stats.damage_min(), 35 / 5 + 1 + 10);
+        assert_eq!(stats.damage_max(), 35 / 5 + 1 + 14);
+        // +10 Nội công -> +30 mana_max for Wood (mana_per_energy = 3) and eng=35 in stat_line
+        assert_eq!(stats.mana_max, 38 + 30);
+        assert!(stats.stat_line(&tables).contains("eng=35 "));
+
+        // Adding 5 dex points increases ranged damage by +1 (5 / 5)
+        stats.attr_points = 5;
+        stats.add_stat(StatKind::Dexterity, 5, &tables).unwrap();
+        assert_eq!(stats.damage_min(), 40 / 5 + 1 + 10);
+        assert_eq!(stats.damage_max(), 40 / 5 + 1 + 14);
+
+        // Unequip reverts to unarmed (str / 5) and base mana_max
+        stats.unequip_slot(2, &tables).unwrap();
+        assert!(!stats.has_ranged_weapon());
+        assert_eq!(stats.damage_min(), 20 / 5 + 1);
+        assert_eq!(stats.mana_max, 38);
+        assert!(stats.stat_line(&tables).contains("eng=25 "));
     }
 }

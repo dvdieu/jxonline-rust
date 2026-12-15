@@ -1,68 +1,40 @@
---Á½ºşÇø °ÍÁêÏØ Â·ÈË5ÓÎ¿Í¶Ô»°
---°ÍÁêÏØĞÂÊÖÈÎÎñ£º¹ÅÀÏÌ«µÄ±¦±´
+ï»¿--ä¸¤æ¹–åŒº å·´é™µå¿ è·¯äºº5æ¸¸å®¢å¯¹è¯
+--å·´é™µå¿æ–°æ‰‹ä»»åŠ¡ï¼šå¤è€å¤ªçš„å®è´
 --suyu
--------------------------------------------
-function UTaskMain()
+-- Update: Dan_Deng(2003-08-10)
 
-if(HaveItem("×Ö»­") == 1)then
-	Say("ÓÎ¿Í£ºÍÛ°¡°¡£¬ÕâÊÇÊ²Ã´£¡ÄêÇáÈËÄãÊÖÉÏÄÃµÄ×Ö»­ÄÜ²»ÄÜÂô¸øÎÒÑ½£¬¼Û¸ñºÃÉÌÁ¿£¬ÕâÊÇ·¶ÎÄÕı¹«µÄÄ«±¦Ñ½£¡",2,"Âô/yes","²»Âô/no")
-else
-	Say("ÓÎ¿Í£º°¦¡­¡­ÎÒºÎÊ±²ÅÄÜÕÒµ½·¶ÎÄÕı¹«µÄÄ«±¦ÄØ£¿", 0)
-end;
-
-end;
-
--------------------------------------------
-function Default()
-
-i = random(0,3)
-
-if (i == 0) then
-	Say("ÓÎ¿Í£ºÕâ¶´Í¥ºşÓÖ½Ğ¡°ÔÆÃÎÔó¡±£¬±±Á¬³¤½­£¬ÄÏ½ÓÏæ¡¢×Ê¡¢ãä¡¢ÛºËÄË®£¬ºÅ³Æ¡°°Ë°ÙÀï¶´Í¥ºş¡±¡£",0)
-end;
-
-if (i == 1) then
-	Say("ÓÎ¿Í£º¶´Í¥ºşºÆå«ÓØ»Ø£¬É½ÂÍÍ»Ø££¬×î´óµÄÌØµãÊÇºşÍâÓĞºş£¬ºşÖĞÓĞÉ½£¬Óæ·«µãµã£¬Â«Ò¶ÇàÇà£¬Ë®ÌìÒ»É«£¬Å¸ğØÏè·É¡£´ºÇïËÄÊ±Ö®¾°²»Í¬£¬Ò»ÈÕÖ®ÖĞ±ä»¯ÍòÇ§¡£",0)
-end;
-
-if (i == 2) then
-	Say("ÓÎ¿Í£º·¶ÎÄÕı¹«ÔøÔÚ¡¶ÔÀÑôÂ¥¼Ç¡·ÖĞĞ´µÀ£º¡°Óè¹Û·ò°ÍÁêÊ¤×´£¬ÔÚ¶´Í¥Ò»ºş¡£ÏÎÔ¶É½£¬ÍÌ³¤½­£¬ºÆºÆÌÀÌÀ£¬ºáÎŞ¼ÊÑÄ£»³¯êÍÏ¦Òõ£¬ÆøÏóÍòÇ§¡±£¬Õâ±Ì²¨ÍòÇêµÄ¶´Í¥ºşÕæ²»À¢Îª¡°ÌìÏÂµÚÒ»ºş¡±°¡£¡",0)
-end;
-
-if (i == 3) then
-	Say("ÓÎ¿Í£º°¦¡­¡­ÎÒºÎÊ±²ÅÄÜÕÒµ½·¶ÎÄÕı¹«µÄÄ«±¦ÄØ£¿",0)
-end;
-
-end;
-
--------------------------------------------
-function yes()
-
-	i = random(0, 5);
-	j = 100 * (10 + i);
-
-	Say("ÓÎÈË£ºÄã´ğÓ¦Âô¸øÎÒµÄ£¬²»Òª·´»ÚÅ¶£¡ÈÃÎÒ¿´¿´ÎÒÉíÉÏ»¹ÓĞ¶àÉÙÇ®£¬Ò»ÎåÒ»Ê®Ê®Îå¶şÊ®¡­¡­ºÃÁË¸øÄã"..j.."Á½Òø×ÓºÃÁË¡£", 0 )
-	DelItem("×Ö»­")
-	Earn(j)
-	SetTask(47, 3)
-end;
-
--------------------------------------------
-function no()
-	Say("ÓÎ¿Í£ºÇóÇóÄãÔÙ¿¼ÂÇ¿¼ÂÇ£¬ºÃºÃ¿¼ÂÇÒ»ÏÂ£¬ÎÒÕæµÄºÜÏëÒªÕâ·ù×Ö»­¡£",0)
-end;
-
--------------------------------------------
 function main(sel)
-
-UTask_world19 = GetTask(47);
-
-if ((GetCamp() == 0) and (UTask_world19 == 2)) then
-	UTaskMain()
-else
-	Default()
-end;	
-	
+	UTask_world19 = GetTask(47);
+	if (UTask_world19 == 2) then
+		if HaveItem(183) == 1 then
+			Say("Ã” Ã´ Ã´! CÃ¡i gÃ¬ kia! Báº¡n tráº» cÃ³ bá»©c thÆ° phÃ¡p kia, cÃ³ thá»ƒ nhÆ°á»£ng láº¡i cho ta Ä‘Æ°á»£c khÃ´ng, giÃ¡ cáº£ cÃ³ thá»ƒ thÆ°Æ¡ng lÆ°á»£ng, bá»©c thÆ° phÃ¡p nÃ y lÃ  cá»§a Pháº¡m VÄƒn ChÃ­nh CÃ´ng ná»•i tiáº¿ng Ä‘áº¥y!",2,"BÃ¡n /yes","KhÃ´ng bÃ¡n /no")
+		else
+			Talk(1,"","Ã”i!...Bao giá» thÃ¬ ta má»›i cÃ³ thá»ƒ tÃ¬m Ä‘Æ°á»£c má»™t bá»©c thÆ° phÃ¡p quÃ½ nhÆ° tháº¿ nÃ y?")
+		end
+	else
+		i = random(0,3)
+		if (i == 0) then
+			Talk(1,"","Äá»™ng ÄÃ¬nh há»“ nÃ y cÃ²n Ä‘Æ°á»£c gá»i lÃ  'VÃ¢n Má»™ng Tráº¡ch', phÃ­a Báº¯c giÃ¡p TrÆ°á»ng Giang, Nam giÃ¡p bá»‘n con sÃ´ng TÆ°Æ¡ng, TÆ°, NguyÃªn, Phong, danh hiá»‡u lÃ  'BÃ¡t BÃ¡ch LÃ½ Äá»™ng ÄÃ¬nh Há»“'. ")
+		elseif (i == 1) then
+			Talk(1,"","Äá»™ng ÄÃ¬nh há»“ rá»™ng mÃªnh mÃ´ng, nÃºi non chÃ³t vÃ³t, Ä‘áº·c Ä‘iá»ƒm lá»›n nháº¥t lÃ  ngoÃ i há»“ cÃ³ há»“, trong há»“ cÃ³ nÃºi,cÃ¡ nhiá»u vÃ´ sá»‘, lau sáº­y um tÃ¹m, nÆ°á»›c trá»i má»™t sáº¯c, háº£i Ã¢u bay lÆ°á»£n. XuÃ¢n thu tá»© quÃ½ luÃ´n thay Ä‘á»•i. ")
+		elseif (i == 2) then
+			Talk(1,"","Du khÃ¡ch?Pháº¡m VÄƒn ChÃ­nh CÃ´ng trong bÃ i 'Nháº¡c dÆ°Æ¡ng láº§u kÃ½' cÃ³ viáº¿t?'Dá»¯ quan phu Ba LÄƒng tháº¯ng tráº¡ng,táº¡i Äá»™ng ÄÃ¬nh nháº¥t há»“. HÃ m viá»…n sÆ¡n, ThÃ´n TrÆ°á»ng Giang, háº¡o háº¡o thang thang, hoÃ nh vÃ´ táº¿ nhai?triá»u huy tá»‹ch Ã¢m, khÃ­ tÆ°á»£ng váº¡n thiÃªn',Äá»™ng ÄÃ¬nh há»“ nÃ y xá»©ng Ä‘Ã¡ng Ä‘Æ°á»£c tÃ´n lÃ  'ThiÃªn háº¡ Ä‘á»‡ nháº¥t Äá»™ng'!")
+		else
+			Talk(1,"","Ã”i!...Bao giá» thÃ¬ ta má»›i cÃ³ thá»ƒ tÃ¬m Ä‘Æ°á»£c má»™t bá»©c thÆ° phÃ¡p quÃ½ nhÆ° tháº¿ nÃ y?")
+		end
+	end
 end;
 
--------------------------------------------
+function yes()
+	i = 100 * (random(0,5)+10)
+	Talk(2,"","Náº¿u ngÆ°Æ¡i Ä‘Ã£ Ä‘á»“ng Ã½ bÃ¡n cho ta, thÃ¬ khÃ´ng Ä‘Æ°á»£c Ä‘á»•i Ã½ Ä‘áº¥y! Äá»ƒ xem ta cÃ²n bao nhiÃªu tiá»n, 5, 10, 15, 20... ","Tá»‘t rá»“i, Ä‘Æ°a ngÆ°Æ¡i "..i.."ngÃ¢n lÆ°á»£ng.")
+	DelItem(183)
+	Earn(i)
+	SetTask(47, 3)
+	Msg2Player("ÄÆ°a bá»©c thÆ° phÃ¡p cho ngÆ°á»i du khÃ¡ch, láº¥y Ä‘Æ°á»£c "..i.."ngÃ¢n lÆ°á»£ng.")
+	AddNote("ÄÆ°a bá»©c thÆ° phÃ¡p cho nguá»i du khÃ¡ch, hoÃ n thÃ nh nhiá»‡m vá»¥. ")
+end;
+
+function no()
+	Talk(1,"","CÃ³ thá»ƒ nghÄ© láº¡i khÃ´ng? Ta tháº­t lÃ²ng ráº¥t muá»‘n cÃ³ bá»©c thÆ° phÃ¡p nÃ y. ")
+end;

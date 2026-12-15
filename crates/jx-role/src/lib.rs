@@ -1,0 +1,213 @@
+pub mod bishop;
+pub mod client;
+pub mod protocol;
+pub mod schema;
+
+pub use bishop::{
+    BishopToGs, GsToBishop, DEFAULT_BISHOP_CLIENT_PORT, DEFAULT_BISHOP_GS_PORT,
+};
+pub use client::{ClientError, GoddessClient};
+pub use protocol::{Request, Response};
+pub use schema::{
+    crc32, normalize_series_sex, role_crc32, series_starter_stats, starter_role_data,
+    AccountRecord, ItemData, MagicLineData, QuickPotionRef, RoleData, RoleSummary, SkillData,
+    EQUIP_SLOTS, MAX_ROLES_PER_ACCOUNT, SCHEMA_VERSION,
+};
+
+#[cfg(test)]
+mod tests {
+    use std::collections::BTreeMap;
+
+    use super::*;
+
+    fn sample_role() -> RoleData {
+        let mut equipped = [const { None }; EQUIP_SLOTS];
+        equipped[3] = Some(ItemData {
+            uid: 42,
+            name: "锁子甲".into(),
+            genre: 0,
+            count: 1,
+            detail: 2,
+            particular: 0,
+            series: 0,
+            level: 1,
+            req_level: 1,
+            req_sex: None,
+            quality: 1,
+            price: 400,
+            icon: r"\spr\item\equip\armor\obj-ma-cloth13-1.spr".into(),
+            obj_idx: 23,
+            min_dmg: 0,
+            max_dmg: 0,
+            defense: 90,
+            durability: 20,
+            max_durability: 20,
+            magic: vec![
+                MagicLineData { attr_id: 85, val: 20 },
+                MagicLineData { attr_id: 101, val: 15 },
+            ],
+        });
+        let mut tasks = BTreeMap::new();
+        tasks.insert(33, 10);
+        let mut task_temps = BTreeMap::new();
+        task_temps.insert(30, 50);
+        let mut event_items = BTreeMap::new();
+        event_items.insert("key_a".into(), 2);
+
+        RoleData {
+            version: SCHEMA_VERSION,
+            name: "Huy".into(),
+            account: "huy".into(),
+            world: 53,
+            x: 51456,
+            y: 100480,
+            rev_pos: (53, 0),
+            series: 1,
+            sex: 0,
+            level: 10,
+            exp: 250,
+            next_exp: 2000,
+            life: 120,
+            life_max: 120,
+            mana: 80,
+            mana_max: 80,
+            stamina: 110,
+            stamina_max: 110,
+            strength: 25,
+            dexterity: 40,
+            vitality: 22,
+            energy: 25,
+            attr_points: 5,
+            skill_points: 1,
+            faction: "唐门".into(),
+            camp: 3,
+            cur_camp: 3,
+            rank: 0,
+            cash: 150,
+            fight_state: 1,
+            skills: vec![
+                SkillData { id: 53, level: 1 },
+                SkillData { id: 210, level: 1 },
+            ],
+            tasks,
+            task_temps,
+            event_items,
+            notes: vec![],
+            equipped,
+            bag: vec![ItemData {
+                uid: 43,
+                name: "金创药（小）".into(),
+                genre: 1,
+                count: 5,
+                detail: 0,
+                particular: 0,
+                series: 0,
+                level: 1,
+                req_level: 1,
+                req_sex: None,
+                quality: 0,
+                price: 50,
+                icon: r"\spr\item\medecine\obj-potion01.spr".into(),
+                obj_idx: 18,
+                min_dmg: 0,
+                max_dmg: 0,
+                defense: 0,
+                durability: -1,
+                max_durability: 0,
+                magic: vec![MagicLineData { attr_id: 153, val: 10 }],
+            }],
+            store_box: Vec::new(),
+            store_cash: 0,
+            portals: 5,
+            quick_potions: [
+                Some(QuickPotionRef { detail: 0, level: 1 }),
+                Some(QuickPotionRef { detail: 1, level: 1 }),
+                Some(QuickPotionRef { detail: 2, level: 1 }),
+            ],
+            saved_at_unix: 1700000000,
+        }
+    }
+
+    #[test]
+    fn role_json_round_trip_and_crc_stability() {
+        let mut role = sample_role();
+        let expected_crc = role_crc32(&role);
+        let req = Request::SaveRole {
+            role: Box::new(role.clone()),
+            crc32: expected_crc,
+            lock_owner: "gs-1".into(),
+            unlock: false,
+        };
+        let encoded = serde_json::to_string(&req).unwrap();
+        let decoded: Request = serde_json::from_str(&encoded).unwrap();
+        let Request::SaveRole { role: back, crc32: got_crc, .. } = decoded else {
+            panic!("unexpected decoded request");
+        };
+        assert_eq!(*back, role);
+        assert_eq!(got_crc, role_crc32(&back));
+        assert_eq!(back.max_item_uid(), 43);
+        assert_eq!(back.bag[0].genre, 1);
+        assert_eq!(back.bag[0].count, 5);
+        assert_eq!(back.quick_potions[2], Some(QuickPotionRef { detail: 2, level: 1 }));
+
+        // Backwards-compatibility: legacy JSON without genre/count/quick_potions still loads cleanly.
+        let mut legacy_val: serde_json::Value = serde_json::to_value(&role).unwrap();
+        let obj = legacy_val.as_object_mut().unwrap();
+        obj.remove("quick_potions");
+        for it in obj.get_mut("bag").unwrap().as_array_mut().unwrap() {
+            let io = it.as_object_mut().unwrap();
+            io.remove("genre");
+            io.remove("count");
+        }
+        let legacy: RoleData = serde_json::from_value(legacy_val).unwrap();
+        assert_eq!(legacy.quick_potions, [None, None, None]);
+        assert_eq!(legacy.bag[0].genre, 0);
+        assert_eq!(legacy.bag[0].count, 1);
+
+        role.cash += 1;
+        assert_ne!(role_crc32(&role), expected_crc);
+    }
+
+    #[test]
+    fn starter_role_and_bishop_messages_round_trip() {
+        assert_eq!(normalize_series_sex(0, 1), (0, 0)); // Kim -> Nam only
+        assert_eq!(normalize_series_sex(2, 0), (2, 1)); // Thủy -> Nữ only
+        assert_eq!(normalize_series_sex(1, 1), (1, 1));
+        assert_eq!(normalize_series_sex(3, 0), (3, 0));
+        assert_eq!(normalize_series_sex(9, 1), (4, 1));
+
+        for series in 0..=4u8 {
+            let r1 = starter_role_data("Huy", "KiemKhach", series, 1, 53);
+            let r2 = starter_role_data("huy", "KiemKhach", series, 1, 53);
+            assert_eq!(r1, r2);
+            assert_eq!(r1.account, "huy");
+            assert_eq!(r1.series, series);
+            assert_eq!(r1.sex, if series == 0 { 0 } else { 1 });
+            assert_eq!(r1.world, 53);
+            assert_eq!(r1.level, 1);
+            assert_eq!(r1.life, r1.life_max);
+            assert_eq!(r1.mana, r1.mana_max);
+            assert_eq!(role_crc32(&r1), role_crc32(&r2));
+            assert_eq!(r1.skills.len(), 3);
+        }
+
+        let reg = GsToBishop::Register {
+            server_id: "gs-1".into(),
+            public_host: "127.0.0.1".into(),
+            public_port: 6666,
+            maps: vec![53, 54],
+            capacity: 500,
+        };
+        let reg_json = serde_json::to_string(&reg).unwrap();
+        assert_eq!(serde_json::from_str::<GsToBishop>(&reg_json).unwrap(), reg);
+
+        let permit = BishopToGs::PermitPlayerLogin {
+            token: "abc123".into(),
+            account: "huy".into(),
+            role: "Huy".into(),
+            world: 53,
+        };
+        let permit_json = serde_json::to_string(&permit).unwrap();
+        assert_eq!(serde_json::from_str::<BishopToGs>(&permit_json).unwrap(), permit);
+    }
+}
