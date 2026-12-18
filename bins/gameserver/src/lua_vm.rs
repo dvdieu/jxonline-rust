@@ -19,6 +19,25 @@ const LUA_TFUNCTION: c_int = 6;
 
 const CTX_GLOBAL: &[u8] = b"__jx_ctx\0";
 
+const LUA_SANDBOX: &str = r#"
+local _os_date, _os_time, _os_clock, _os_difftime = os.date, os.time, os.clock, os.difftime
+os = { date = _os_date, time = _os_time, clock = _os_clock, difftime = _os_difftime }
+io = nil
+package = nil
+require = nil
+debug = nil
+dofile = nil
+loadfile = nil
+load = nil
+loadstring = nil
+module = nil
+collectgarbage = nil
+newproxy = nil
+coroutine = nil
+jit = nil
+ffi = nil
+"#;
+
 const LUA4_PRELUDE: &str = r#"
 strfind = string.find
 strsub = string.sub
@@ -109,10 +128,6 @@ GetNpcName = function() return "" end
 CheckStoreBoxState = function() return 0 end
 CalcEquiproomItemCount = function() return 0 end
 GetMateName = function() return "" end
-GetTeamSize = function() return 0 end
-IsCaptain = function() return 0 end
-GetTeam = function() return 0 end
-GetTeamMember = function() return 0 end
 daiyitoushi_main = function()
     Say("Đái nghệ đầu sư: Hiện tại tính năng chuyển môn phái chưa mở, mong hiệp sĩ chuyên tâm tu luyện võ công bản môn.", 0)
 end
@@ -203,6 +218,47 @@ type FnGetTop = unsafe extern "C" fn(*mut c_void) -> c_int;
 type FnSetTop = unsafe extern "C" fn(*mut c_void, c_int);
 type FnGetI = unsafe extern "C" fn(*mut c_void, c_int, i64) -> c_int;
 type FnRawLen = unsafe extern "C" fn(*mut c_void, c_int) -> usize;
+type FnSetHook = unsafe extern "C" fn(*mut c_void, Option<unsafe extern "C" fn(*mut c_void, *mut c_void)>, c_int, c_int);
+type FnError = unsafe extern "C" fn(*mut c_void) -> c_int;
+type FnGC = unsafe extern "C" fn(*mut c_void, c_int, c_int) -> c_int;
+
+const LUA_MASKCOUNT: c_int = 8;
+const LUA_GCCOUNT: c_int = 3;
+const LUA_HOOK_COUNT: c_int = 10_000; // instructions per hook call
+const MAX_HOOK_ISLAND_KB: c_int = 65_536; // 64 MB memory ceiling
+// Remaining hook islands (each = 10k instructions) for the current eval call.
+thread_local! {
+    static LUA_BUDGET_ISLANDS: std::cell::Cell<i64> = const { std::cell::Cell::new(200) };
+}
+fn reset_lua_budget() {
+    LUA_BUDGET_ISLANDS.with(|b| b.set(200)); // 2M VM instructions per call
+}
+unsafe extern "C" fn lua_guard_hook(l: *mut c_void, _ar: *mut c_void) {
+    let exhausted = LUA_BUDGET_ISLANDS.with(|b| {
+        let v = b.get();
+        if v <= 0 {
+            true
+        } else {
+            b.set(v - 1);
+            false
+        }
+    });
+    let over_mem = match lua_lib() {
+        Ok(lib) => (lib.gc)(l, LUA_GCCOUNT, 0) > MAX_HOOK_ISLAND_KB,
+        Err(_) => false,
+    };
+    if exhausted || over_mem {
+        if let Ok(lib) = lua_lib() {
+            let msg: &[u8] = if over_mem {
+                b"script memory limit exceeded"
+            } else {
+                b"script instruction budget exceeded"
+            };
+            (lib.pushlstring)(l, msg.as_ptr() as *const c_char, msg.len());
+            (lib.error)(l);
+        }
+    }
+}
 
 struct LuaLib {
     _lib: &'static Library,
@@ -228,6 +284,9 @@ struct LuaLib {
     settop: FnSetTop,
     geti: FnGetI,
     rawlen: FnRawLen,
+    sethook: FnSetHook,
+    error: FnError,
+    gc: FnGC,
 }
 
 unsafe impl Send for LuaLib {}
@@ -308,6 +367,9 @@ fn lua_lib() -> Result<&'static LuaLib, String> {
                 settop: sym!(b"lua_settop\0"),
                 geti: sym!(b"lua_geti\0"),
                 rawlen: sym!(b"lua_rawlen\0"),
+                sethook: sym!(b"lua_sethook\0"),
+                error: sym!(b"lua_error\0"),
+                gc: sym!(b"lua_gc\0"),
             })
         })
         .as_ref()
@@ -326,8 +388,12 @@ impl LuaState {
         if ptr.is_null() {
             return Err("luaL_newstate returned null".into());
         }
-        unsafe { (lib.openlibs)(ptr) };
+        unsafe {
+            (lib.openlibs)(ptr);
+            (lib.sethook)(ptr, Some(lua_guard_hook), LUA_MASKCOUNT, LUA_HOOK_COUNT);
+        }
         let st = Self { lib, ptr };
+        st.exec_chunk("jx_sandbox", LUA_SANDBOX)?;
         st.exec_chunk("jx_prelude", LUA4_PRELUDE)?;
         Ok(st)
     }
@@ -335,6 +401,7 @@ impl LuaState {
     fn exec_chunk(&self, name: &str, code: &str) -> Result<(), String> {
         let cname = CString::new(name.replace('\0', "_")).unwrap_or_else(|_| CString::new("chunk").unwrap());
         let bytes = code.as_bytes();
+        reset_lua_budget();
         unsafe {
             let rc = (self.lib.loadbufferx)(
                 self.ptr,
@@ -442,7 +509,44 @@ pub struct NpcComputedStats {
 /// Evaluates `NpcS.txt` level formulas via `\script\NpcLevelScript\*.lua` (cached per script file).
 pub struct NpcLevelScriptEvaluator<'a> {
     root: &'a DataRoot,
-    states: HashMap<String, Option<LuaState>>,
+    states: HashMap<String, Option<(LuaState, bool)>>,
+}
+
+fn detect_get_npc_key_data_takes_series(code: &str) -> bool {
+    if let Some(pos) = code.find("GetNpcKeyData") {
+        let rest = &code[pos + "GetNpcKeyData".len()..];
+        if let Some(open) = rest.find('(') {
+            if let Some(close) = rest[open + 1..].find(')') {
+                let params = &rest[open + 1..open + 1 + close];
+                return params.matches(',').count() >= 5;
+            }
+        }
+    }
+    false
+}
+
+fn extract_include_paths(code: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    for line in code.lines() {
+        let trimmed = line.trim();
+        if trimmed.starts_with("--") {
+            continue;
+        }
+        if let Some(pos) = trimmed.find("Include(") {
+            let rest = &trimmed[pos + "Include(".len()..];
+            if let Some(q1) = rest.find(['"', '\'']) {
+                let quote = rest.as_bytes()[q1] as char;
+                if let Some(q2) = rest[q1 + 1..].find(quote) {
+                    let raw = &rest[q1 + 1..q1 + 1 + q2];
+                    let norm = raw.replace("\\\\", "\\");
+                    if !norm.is_empty() {
+                        out.push(norm);
+                    }
+                }
+            }
+        }
+    }
+    out
 }
 
 impl<'a> NpcLevelScriptEvaluator<'a> {
@@ -454,6 +558,16 @@ impl<'a> NpcLevelScriptEvaluator<'a> {
     }
 
     pub fn eval(&mut self, script_vpath: &str, level: i32, p: &NpcFormulaParams) -> NpcComputedStats {
+        self.eval_with_series(script_vpath, 0, level, p)
+    }
+
+    pub fn eval_with_series(
+        &mut self,
+        script_vpath: &str,
+        series: i32,
+        level: i32,
+        p: &NpcFormulaParams,
+    ) -> NpcComputedStats {
         let lv = level.max(1);
         let key = script_vpath.trim().replace('/', "\\").to_ascii_lowercase();
         let state = if key.is_empty() {
@@ -467,8 +581,8 @@ impl<'a> NpcLevelScriptEvaluator<'a> {
         };
 
         let eval_field = |style: &str, param: f64, p1: f64, p2: f64, p3: f64| -> i32 {
-            let base = if let Some(st) = state {
-                call_get_npc_key_data(st, lv, style, p1, p2, p3).unwrap_or_else(|| {
+            let base = if let Some((st, takes_series)) = state {
+                call_get_npc_key_data(st, *takes_series, series, lv, style, p1, p2, p3).unwrap_or_else(|| {
                     let l = lv as f64;
                     p1 * l * l + p2 * l + p3
                 })
@@ -495,18 +609,47 @@ impl<'a> NpcLevelScriptEvaluator<'a> {
         }
     }
 
-    fn load_level_script(&self, vpath: &str) -> Option<LuaState> {
+    fn load_level_script(&self, vpath: &str) -> Option<(LuaState, bool)> {
         let code = self.root.read_text(vpath).ok()?;
         let st = LuaState::new().ok()?;
+        let _ = st.exec_chunk("include_noop", "function Include() end");
+        let mut visited = HashSet::new();
+        visited.insert(vpath.trim().replace('/', "\\").to_ascii_lowercase());
+        let mut stack = extract_include_paths(&code);
+        let mut takes_series = detect_get_npc_key_data_takes_series(&code);
+        while let Some(inc) = stack.pop() {
+            let k = inc.trim().replace('/', "\\").to_ascii_lowercase();
+            if !visited.insert(k) {
+                continue;
+            }
+            if let Ok(inc_code) = self.root.read_text(&inc) {
+                if !takes_series {
+                    takes_series = detect_get_npc_key_data_takes_series(&inc_code);
+                }
+                for nested in extract_include_paths(&inc_code) {
+                    stack.push(nested);
+                }
+                let _ = st.exec_chunk(&inc, &inc_code);
+            }
+        }
         if let Err(err) = st.exec_chunk(vpath, &code) {
             eprintln!("npc level script {vpath}: {err}");
             return None;
         }
-        Some(st)
+        Some((st, takes_series))
     }
 }
 
-fn call_get_npc_key_data(st: &LuaState, level: i32, style: &str, p1: f64, p2: f64, p3: f64) -> Option<f64> {
+fn call_get_npc_key_data(
+    st: &LuaState,
+    takes_series: bool,
+    series: i32,
+    level: i32,
+    style: &str,
+    p1: f64,
+    p2: f64,
+    p3: f64,
+) -> Option<f64> {
     let cname = CString::new("GetNpcKeyData").unwrap();
     let cstyle = CString::new(style).unwrap();
     unsafe {
@@ -515,12 +658,19 @@ fn call_get_npc_key_data(st: &LuaState, level: i32, style: &str, p1: f64, p2: f6
             (st.lib.settop)(st.ptr, -2);
             return None;
         }
+        let nargs = if takes_series {
+            (st.lib.pushinteger)(st.ptr, series as i64);
+            6
+        } else {
+            5
+        };
         (st.lib.pushinteger)(st.ptr, level as i64);
         (st.lib.pushlstring)(st.ptr, cstyle.as_ptr(), style.len());
         (st.lib.pushnumber)(st.ptr, p1);
         (st.lib.pushnumber)(st.ptr, p2);
         (st.lib.pushnumber)(st.ptr, p3);
-        let rc = (st.lib.pcallk)(st.ptr, 5, 1, 0, 0, ptr::null());
+        reset_lua_budget();
+        let rc = (st.lib.pcallk)(st.ptr, nargs, 1, 0, 0, ptr::null());
         if rc != 0 {
             let _ = pop_err(st.lib, st.ptr);
             return None;
@@ -530,6 +680,92 @@ fn call_get_npc_key_data(st: &LuaState, level: i32, style: &str, p1: f64, p2: f6
         (st.lib.settop)(st.ptr, -2);
         (ok != 0).then_some(val)
     }
+}
+
+/// Evaluates a skill's `LvlSetScript` (`GetSkillLevelData(setting, data, level)`) from `DataRoot`,
+/// returning a map of `setting_name -> (v1, v2, v3)` for the requested skill level.
+pub fn eval_skill_script_attribs(
+    root: &DataRoot,
+    script_vpath: &str,
+    settings: &[(String, String)],
+    level: i32,
+) -> HashMap<String, (i32, i32, i32)> {
+    let mut out = HashMap::new();
+    let lv = level.max(1);
+    let trimmed = script_vpath.trim();
+    if trimmed.is_empty() || settings.is_empty() {
+        return out;
+    }
+    let rel = trimmed.trim_start_matches(['\\', '/']).replace('\\', "/");
+    let Ok(code) = root.read_text(&rel).or_else(|_| root.read_text(trimmed)) else {
+        return out;
+    };
+    let Ok(st) = LuaState::new() else {
+        return out;
+    };
+    if st.exec_chunk(&rel, &code).is_err() {
+        return out;
+    }
+    for (setting, data) in settings {
+        let s_name = setting.trim();
+        if s_name.is_empty() {
+            continue;
+        }
+        if let Some(vals) = call_get_skill_level_data(&st, s_name, data.trim(), lv) {
+            out.insert(s_name.to_ascii_lowercase(), vals);
+        }
+    }
+    out
+}
+
+fn call_get_skill_level_data(
+    st: &LuaState,
+    setting: &str,
+    data: &str,
+    level: i32,
+) -> Option<(i32, i32, i32)> {
+    let cfn = CString::new("GetSkillLevelData").unwrap();
+    unsafe {
+        let ty = (st.lib.getglobal)(st.ptr, cfn.as_ptr());
+        if ty != LUA_TFUNCTION {
+            (st.lib.settop)(st.ptr, -2);
+            return None;
+        }
+        push_str(st.lib, st.ptr, setting);
+        push_str(st.lib, st.ptr, data);
+        (st.lib.pushinteger)(st.ptr, level as i64);
+        if (st.lib.pcallk)(st.ptr, 3, 1, 0, 0, ptr::null()) != 0 {
+            let _ = pop_err(st.lib, st.ptr);
+            return None;
+        }
+        let parsed = if (st.lib.lua_type)(st.ptr, -1) == LUA_TNUMBER {
+            let mut ok: c_int = 0;
+            let v = (st.lib.tointegerx)(st.ptr, -1, &mut ok);
+            (ok != 0).then_some((v as i32, 0, 0))
+        } else {
+            read_str(st.lib, st.ptr, -1).and_then(|s| parse_skill_level_triple(&s))
+        };
+        (st.lib.settop)(st.ptr, -2);
+        parsed
+    }
+}
+
+fn parse_skill_level_triple(raw: &str) -> Option<(i32, i32, i32)> {
+    let clean = raw.trim().trim_matches('"');
+    if clean.is_empty() {
+        return None;
+    }
+    let mut parts = clean.split(',');
+    let v1 = parts.next()?.trim().parse::<i32>().ok()?;
+    let v2 = parts
+        .next()
+        .and_then(|s| s.trim().parse::<i32>().ok())
+        .unwrap_or(0);
+    let v3 = parts
+        .next()
+        .and_then(|s| s.trim().parse::<i32>().ok())
+        .unwrap_or(v1);
+    Some((v1, v2, v3))
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -546,14 +782,43 @@ pub enum LuaDialog {
 
 #[derive(Clone, Debug)]
 pub struct ScriptPlayerView {
+    /// Party of the player (spec R9); default = no party.
+    pub team: ScriptTeamView,
     pub world: i32,
     pub x: i32,
     pub y: i32,
     pub stats: CharacterStats,
 }
 
+/// What scripts see of the player's party.
+#[derive(Clone, Debug, Default)]
+pub struct ScriptTeamView {
+    /// Party id, 0 = no party.
+    pub id: u32,
+    pub is_leader: bool,
+    /// Player ids (`fnv1a(account)`), leader first, then members in join order.
+    pub members: Vec<u32>,
+}
+
+impl ScriptTeamView {
+    /// `GetTeamSize()`: people in the party, leader included; 0 without a party.
+    pub fn size(&self) -> i64 {
+        if self.id == 0 { 0 } else { self.members.len() as i64 }
+    }
+
+    /// `GetTeamMember(n)`: player id of slot `n` (1 = leader), 0 when there is no such slot.
+    pub fn member(&self, n: i64) -> i64 {
+        if self.id == 0 || n < 1 {
+            return 0;
+        }
+        self.members.get(n as usize - 1).map(|&id| id as i64).unwrap_or(0)
+    }
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct ScriptOutcome {
+    /// `LeaveTeam()` was called; the caller removes the player from the party.
+    pub leave_team: bool,
     pub dialog: Option<LuaDialog>,
     pub messages: Vec<String>,
     pub skills_changed: bool,
@@ -751,6 +1016,43 @@ lua_cb!(cb_get_series, |ctx, lib, l| {
 
 lua_cb!(cb_get_level, |ctx, lib, l| {
     (lib.pushinteger)(l, ctx.player.stats.level as i64);
+    1
+});
+
+lua_cb!(cb_get_team_size, |ctx, lib, l| {
+    (lib.pushinteger)(l, ctx.player.team.size());
+    1
+});
+
+lua_cb!(cb_is_captain, |ctx, lib, l| {
+    let v = ctx.player.team.id != 0 && ctx.player.team.is_leader;
+    (lib.pushinteger)(l, i64::from(v));
+    1
+});
+
+lua_cb!(cb_get_team, |ctx, lib, l| {
+    (lib.pushinteger)(l, ctx.player.team.id as i64);
+    1
+});
+
+lua_cb!(cb_get_team_member, |ctx, lib, l| {
+    let n = (lib.tointegerx)(l, 1, ptr::null_mut());
+    (lib.pushinteger)(l, ctx.player.team.member(n));
+    1
+});
+
+// LeaveTeam(): leave now in the view (camp restored, R7); the caller applies it to the party.
+lua_cb!(cb_leave_team, |ctx, _lib, _l| {
+    if ctx.player.team.id != 0 {
+        ctx.player.team = ScriptTeamView::default();
+        ctx.player.stats.cur_camp = ctx.player.stats.camp;
+        ctx.outcome.leave_team = true;
+    }
+    0
+});
+
+lua_cb!(cb_get_lead_level, |ctx, lib, l| {
+    (lib.pushinteger)(l, ctx.player.stats.lead_level as i64);
     1
 });
 
@@ -971,8 +1273,19 @@ lua_cb!(cb_set_pos, |ctx, lib, l| {
 });
 
 lua_cb!(cb_set_rev_pos, |ctx, lib, l| {
-    let wid = (lib.tointegerx)(l, 1, ptr::null_mut()) as i32;
-    let idx = (lib.tointegerx)(l, 2, ptr::null_mut()) as i32;
+    // Mirrors `LuaSetPlayerRevivalPos` (`ScriptFuns.cpp:2120`):
+    // `SetRevPos(rev_id)` uses current world; `SetRevPos(world_id, rev_id)` uses explicit world_id (or current if < 0).
+    let top = (lib.gettop)(l);
+    let (wid, idx) = if top >= 2 {
+        let w = (lib.tointegerx)(l, 1, ptr::null_mut()) as i32;
+        let i = (lib.tointegerx)(l, 2, ptr::null_mut()) as i32;
+        (if w < 0 { ctx.player.world } else { w }, i)
+    } else if top == 1 {
+        let i = (lib.tointegerx)(l, 1, ptr::null_mut()) as i32;
+        (ctx.player.world, i)
+    } else {
+        return 0;
+    };
     ctx.player.stats.rev_pos = (wid, idx);
     0
 });
@@ -1084,6 +1397,7 @@ lua_cb!(cb_include, |ctx, lib, l| {
         let _ = pop_err(lib, l);
         return 0;
     }
+    reset_lua_budget();
     let rc = (lib.pcallk)(l, 0, 0, 0, 0, ptr::null());
     if rc != 0 {
         let _ = pop_err(lib, l);
@@ -1152,8 +1466,12 @@ fn register_jx_api(st: &LuaState) {
         ("AddOwnExp", cb_add_own_exp),
         ("AddRepute", cb_noop_zero),
         ("GetRepute", cb_noop_zero),
-        ("LeaveTeam", cb_noop_zero),
-        ("GetLeadLevel", cb_noop_zero),
+        ("LeaveTeam", cb_leave_team),
+        ("GetTeamSize", cb_get_team_size),
+        ("IsCaptain", cb_is_captain),
+        ("GetTeam", cb_get_team),
+        ("GetTeamMember", cb_get_team_member),
+        ("GetLeadLevel", cb_get_lead_level),
         ("GetName", cb_get_name),
     ];
     for &(name, f) in funcs {
@@ -1218,6 +1536,7 @@ pub fn run_script_with_arg(
                 let ty = (st.lib.getglobal)(st.ptr, cfn.as_ptr());
                 if ty == LUA_TFUNCTION {
                     (st.lib.pushinteger)(st.ptr, arg_idx);
+                    reset_lua_budget();
                     if (st.lib.pcallk)(st.ptr, 1, 0, 0, 0, ptr::null()) != 0 {
                         Err(pop_err(st.lib, st.ptr))
                     } else {
@@ -1248,6 +1567,53 @@ mod tests {
     use super::*;
     use std::path::Path;
 
+    #[test]
+    fn team_view_values_match_spec_r9() {
+        let none = ScriptTeamView::default();
+        assert_eq!((none.size(), none.member(1)), (0, 0));
+        let v = ScriptTeamView { id: 7, is_leader: true, members: vec![11, 22] };
+        assert_eq!(v.size(), 2);
+        assert_eq!((v.member(1), v.member(2), v.member(3), v.member(0)), (11, 22, 0, 0));
+    }
+
+    #[test]
+    fn lua_team_functions_and_leave_team() {
+        let Some(base) = server_data() else { return };
+        let tables = PlayerTables::load(&base);
+        let dir = std::env::temp_dir().join(format!("jx_team_lua_{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("script")).unwrap();
+        std::fs::write(
+            dir.join("script").join("team_probe.lua"),
+            "function main()\n\
+             Msg2Player(GetTeamSize()..\" \"..IsCaptain()..\" \"..GetTeam()..\" \"..GetTeamMember(1)..\" \"..GetTeamMember(3)..\" \"..GetLeadLevel())\n\
+             LeaveTeam()\n\
+             Msg2Player(GetTeamSize())\n\
+             end\n",
+        )
+        .unwrap();
+        let root = DataRoot::open(&dir).unwrap();
+        let mut stats = CharacterStats::new_wood(&tables);
+        stats.lead_level = 6;
+        stats.camp = 1;
+        stats.cur_camp = 3;
+        let mut pv = ScriptPlayerView {
+           team: ScriptTeamView { id: 7, is_leader: true, members: vec![11, 22] },
+            world: 53,
+            x: 0,
+            y: 0,
+            stats,
+        };
+        let out = match run_script(&root, &tables, &HashMap::new(), r"\script\team_probe.lua", "main", &mut pv) {
+            Ok(o) => o,
+            Err(e) if e.contains("cannot load Lua") => return, // liblua 5.4 not installed
+            Err(e) => panic!("{e}"),
+        };
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(out.messages, vec!["2 1 7 11 0 6".to_string(), "0".to_string()]);
+        assert!(out.leave_team);
+        assert_eq!(pv.stats.cur_camp, 1, "LeaveTeam restores the own camp in the view");
+    }
+
     fn server_data() -> Option<DataRoot> {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/server");
         DataRoot::open(path).ok()
@@ -1268,6 +1634,7 @@ mod tests {
         ] {
             // 1. Lv 5 Wood novice -> Talk -> select -> yes -> rejected ("cấp 10"), no skill 45
             let mut pv5 = ScriptPlayerView {
+                team: Default::default(),
                 world: wid,
                 x: pos.0,
                 y: pos.1,
@@ -1288,6 +1655,7 @@ mod tests {
 
             // 2. Lv 10 Wood -> recruiter inducts into Tangmen (camp=3, task2=10*256, entry skill 45 only)
             let mut pv10 = ScriptPlayerView {
+                team: Default::default(),
                 world: wid,
                 x: pos.0,
                 y: pos.1,
@@ -1340,6 +1708,7 @@ mod tests {
         let mut expected_main: Option<LuaDialog> = None;
         for (wid, script) in villages {
             let mut pv = ScriptPlayerView {
+                team: Default::default(),
                 world: wid,
                 x: 50000,
                 y: 100000,
@@ -1372,6 +1741,54 @@ mod tests {
     }
 
     #[test]
+    fn sandbox_blocks_dangerous_libraries() {
+        let Ok(st) = LuaState::new() else { return };
+        st.exec_chunk(
+            "sandbox_check",
+            r#"
+            assert(io == nil, "io must be blocked")
+            assert(package == nil, "package must be blocked")
+            assert(require == nil, "require must be blocked")
+            assert(debug == nil, "debug must be blocked")
+            assert(loadfile == nil and dofile == nil, "file loaders must be blocked")
+            assert(os.execute == nil and os.remove == nil and os.rename == nil, "unsafe os functions must be blocked")
+            assert(type(os.date) == "function" and type(os.time) == "function", "safe os time helpers must remain")
+            "#,
+        )
+        .expect("sandbox assertions failed");
+    }
+
+    #[test]
+    fn sandbox_blocks_infinite_loop() {
+        let Ok(st) = LuaState::new() else { return };
+        let res = st.exec_chunk(
+            "infinite_loop",
+            "local x = 0; while true do x = x + 1 end",
+        );
+        assert!(res.is_err(), "infinite loop must be stopped by instruction budget");
+    }
+
+    #[test]
+    fn animal_lua_six_arg_computes_nonzero_damage_and_hp() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/server");
+        let Ok(root) = jx_data::DataRoot::open(path) else { return };
+        let mut eval = NpcLevelScriptEvaluator::new(&root);
+        let params = NpcFormulaParams {
+            exp_param: 100.0, exp_p1: 0.0, exp_p2: 10.0, exp_p3: 50.0,
+            life_param: 100.0, life_p1: 0.5, life_p2: 20.0, life_p3: 50.0,
+            ar_param: 100.0, ar_p1: 0.07, ar_p2: 2.5, ar_p3: 10.0,
+            def_param: 100.0, def_p1: 0.1, def_p2: 2.5, def_p3: 10.0,
+            min_dmg_param: 100.0, min_dmg_p1: 0.0, min_dmg_p2: 0.0, min_dmg_p3: 0.0,
+            max_dmg_param: 100.0, max_dmg_p1: 0.0, max_dmg_p2: 0.0, max_dmg_p3: 0.0,
+        };
+        let stats = eval.eval_with_series(r"\script\npclevelscript\animal.lua", 1, 14, &params);
+        assert!(stats.hp_max > 100, "expected hp_max > 100, got {:?}", stats);
+        assert!(stats.min_dmg > 0, "expected min_dmg > 0, got {:?}", stats);
+        assert!(stats.max_dmg >= stats.min_dmg && stats.max_dmg > 0, "expected max_dmg > 0, got {:?}", stats);
+        assert!(stats.exp > 0, "expected exp > 0, got {:?}", stats);
+    }
+
+    #[test]
     fn standard_lua_computes_deer_and_hedgehog_stats() {
         let Some(root) = server_data() else { return };
         let mut eval = NpcLevelScriptEvaluator::new(&root);
@@ -1396,6 +1813,7 @@ mod tests {
         let loaded_worlds = HashMap::new();
         let script = r"\script\两湖区\巴陵县\trap\巴陵县东门.lua";
         let mut pv = ScriptPlayerView {
+            team: Default::default(),
             world: 53,
             x: 52864,
             y: 103680,
@@ -1423,6 +1841,7 @@ mod tests {
         let dummy = r"\script\两湖区\巴陵县\npc\巴陵县木人.lua";
 
         let mut pv = ScriptPlayerView {
+            team: Default::default(),
             world: 53,
             x: 53493,
             y: 95313,
@@ -1474,6 +1893,7 @@ mod tests {
 
         // Verify Vĩnh Lạc Trấn Võ Sư opens the exact same "Võ Sư:" dialog via shared template
         let mut pv_yl = ScriptPlayerView {
+            team: Default::default(),
             world: 99,
             x: 52160,
             y: 102368,
@@ -1510,6 +1930,7 @@ mod tests {
         ];
         for script in masters {
             let mut pv = ScriptPlayerView {
+                team: Default::default(),
                 world: 189,
                 x: 51484,
                 y: 101995,
@@ -1542,6 +1963,7 @@ mod tests {
         let script = r"\script\江南区\五毒教\墨蛛寨\npc\路人_桑珠.lua";
 
         let mut pv = ScriptPlayerView {
+            team: Default::default(),
             world: 186,
             x: 51111,
             y: 102122,
@@ -1592,6 +2014,57 @@ mod tests {
     }
 
     #[test]
+    fn wudu_lv20_la_tieu_that_quy_ondeath_and_handin() {
+        let Some(root) = server_data() else { return };
+        let tables = PlayerTables::load(&root);
+        let loaded_worlds = HashMap::new();
+        let boss_script = r"\script\江南区\罗霄山\罗霄山\npc\战斗_wul20_罗宵七鬼.lua";
+        let npc_script = r"\script\江南区\五毒教\银蟾寨\npc\路人_白莹莹.lua";
+
+        let mut pv = ScriptPlayerView {
+            team: Default::default(),
+            world: 179,
+            x: 57909,
+            y: 83279,
+            stats: {
+                let mut s = CharacterStats::new_wood(&tables);
+                s.level = 20;
+                s.series = 1;
+                s.faction = "wudu".into();
+                s.tasks.insert(10, 20 * 256 + 10);
+                s
+            },
+        };
+
+        // 7 kills increment event item "85" from 1 to 7 and emit progress messages; 7th kill adds note
+        for expected in 1..=7 {
+            let out = run_script(&root, &tables, &loaded_worlds, boss_script, "OnDeath", &mut pv)
+                .expect("La Tieu That Quy OnDeath should succeed");
+            assert_eq!(pv.stats.event_items.get("85").copied(), Some(expected));
+            assert!(
+                !out.messages.is_empty(),
+                "expected Msg2Player on kill {expected}/7"
+            );
+            if expected == 7 {
+                assert!(out.notes_changed, "7th kill should call AddNote");
+            }
+        }
+
+        // 8th kill must not exceed 7 heads
+        let out_extra = run_script(&root, &tables, &loaded_worlds, boss_script, "OnDeath", &mut pv)
+            .expect("8th OnDeath should succeed");
+        assert_eq!(pv.stats.event_items.get("85").copied(), Some(7));
+        assert!(out_extra.messages.is_empty());
+
+        // Returning to Bạch Doanh Doanh with 7/7 heads completes Lv.20 quest
+        let out_handin = run_script(&root, &tables, &loaded_worlds, npc_script, "L20_prise", &mut pv)
+            .expect("Bai Yingying L20_prise should succeed");
+        assert_eq!(pv.stats.tasks.get(&10).copied(), Some(30 * 256));
+        assert_eq!(pv.stats.event_items.get("85").copied().unwrap_or(0), 0);
+        assert!(out_handin.skills_changed);
+    }
+
+    #[test]
     fn all_117_worlds_dialog_npcs_and_callbacks_work() {
         let Some(root) = server_data() else { return };
         let tables = PlayerTables::load(&root);
@@ -1618,6 +2091,7 @@ mod tests {
                     continue;
                 }
                 let mut pv = ScriptPlayerView {
+                    team: Default::default(),
                     world: wid,
                     x: npc.x,
                     y: npc.y,
@@ -1718,6 +2192,7 @@ mod tests {
 
         // End-to-end check on Ba Lăng Huyện key NPCs: Xa Phu, Chủ Tiệm Tạp Hóa, Thuyền Phu.
         let mk_pv = || ScriptPlayerView {
+            team: Default::default(),
             world: 53,
             x: 51200,
             y: 102400,

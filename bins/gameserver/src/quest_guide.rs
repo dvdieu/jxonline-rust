@@ -27,8 +27,10 @@ pub struct QuestEntry {
 }
 
 pub struct QuestGuideIndex {
-    /// Lowercase normalized script path -> first matching NPC location
+    /// Lowercase normalized script path -> first matching dialog NPC location
     by_script: HashMap<String, NpcLoc>,
+    /// Lowercase normalized script path -> all live spawn locations (both dialog NPCs and combat quest monsters)
+    all_by_script: HashMap<String, Vec<NpcLoc>>,
     /// `(world, lowercase script suffix)` -> NPC location (for village-specific NPCs like Võ Sư / Sứ giả)
     by_world_suffix: Vec<(i32, String, NpcLoc)>,
     /// World IDs marked `IsInDoor=1` in `.wor`
@@ -39,6 +41,38 @@ pub struct QuestGuideIndex {
     incoming_doors: HashMap<i32, Vec<(i32, i32, i32, bool, usize)>>,
     /// `world_id` -> display name
     world_names: HashMap<i32, String>,
+}
+
+/// Convert raw MPS world coordinates `(x, y)` into authentic VLTK 1 display coordinates `(x / 256, y / 512)`.
+#[inline]
+pub fn vl1_coord(x: i32, y: i32) -> (i32, i32) {
+    (x / 256, y / 512)
+}
+
+fn is_completion_note(note: &str) -> bool {
+    let low = note.to_lowercase();
+    low.contains("được phong")
+        || low.contains("hoàn thành nhiệm vụ")
+        || low.contains("đã hoàn thành")
+        || low.contains("xuất sư")
+}
+
+const MAX_ACTIVE_NOTES: usize = 10;
+
+fn active_notes<'a>(entries: &[QuestEntry], notes: &'a [String]) -> Vec<&'a str> {
+    if !entries.iter().any(|e| e.status == "active") {
+        return Vec::new();
+    }
+    let start = notes
+        .iter()
+        .rposition(|n| is_completion_note(n))
+        .map_or(0, |idx| idx + 1);
+    notes[start..]
+        .iter()
+        .rev()
+        .take(MAX_ACTIVE_NOTES)
+        .map(String::as_str)
+        .collect()
 }
 
 fn norm_script(s: &str) -> String {
@@ -71,6 +105,9 @@ fn vietnamese_world_name(world_id: i32, folder: &str) -> String {
         100 => "Chu Tiên Trấn".into(),
         101 => "Đạo Hương Thôn".into(),
         174 => "Long Tuyền Thôn".into(),
+        179 => "La Tiêu Sơn".into(),
+        193 => "Vũ Di Sơn".into(),
+        195 => "Nhạn Đãng Sơn".into(),
         13 => "Nga Mi Sơn".into(),
         14 => "Mãnh Hổ Động Huyệt".into(),
         15 => "Giảng Kinh Đường".into(),
@@ -396,9 +433,10 @@ impl QuestGuideIndex {
         }
 
         let mut by_script = HashMap::new();
+        let mut all_by_script: HashMap<String, Vec<NpcLoc>> = HashMap::new();
         let mut by_world_suffix = Vec::new();
         for n in npcs {
-            if n.script.is_empty() || n.kind != 3 {
+            if n.script.is_empty() {
                 continue;
             }
             let key = norm_script(&n.script);
@@ -408,8 +446,13 @@ impl QuestGuideIndex {
                 y: n.y,
                 name: n.name.clone(),
             };
-            by_script.entry(key.clone()).or_insert_with(|| loc.clone());
-            if matches!(n.world, 20 | 53 | 99 | 100 | 101) {
+            all_by_script.entry(key.clone()).or_default().push(loc.clone());
+            if n.kind == 3 {
+                by_script.entry(key.clone()).or_insert_with(|| loc.clone());
+            }
+            if matches!(n.world, 20 | 53 | 99 | 100 | 101)
+                && (n.kind == 3 || key.contains("木桩") || key.contains("沙袋") || key.contains("木人"))
+            {
                 let fname = key.rsplit('\\').next().unwrap_or(&key).to_string();
                 by_world_suffix.push((n.world, fname, loc));
             }
@@ -452,6 +495,7 @@ impl QuestGuideIndex {
 
         Self {
             by_script,
+            all_by_script,
             by_world_suffix,
             indoor_worlds,
             door_edges,
@@ -526,71 +570,222 @@ impl QuestGuideIndex {
             &loc.name
         };
         let wname = self.world_label(loc.world);
-        let hx = loc.x / 100;
-        let hy = loc.y / 100;
+        let (hx, hy) = vl1_coord(loc.x, loc.y);
         if cur_world == loc.world || !self.indoor_worlds.contains(&loc.world) {
             return format!("{npc} — {wname} ({hx}, {hy})");
         }
 
         if let Some(&(dx, dy)) = self.door_edges.get(&(cur_world, loc.world)) {
+            let (vx, vy) = vl1_coord(dx, dy);
             return format!(
-                "Cửa vào {wname}: {} ({}, {}) — vào trong gặp {npc}",
+                "Cửa vào {wname}: {} ({vx}, {vy}) — vào trong gặp {npc}",
                 self.world_label(cur_world),
-                dx / 100,
-                dy / 100
             );
         }
         if let Some((next_w, dx, dy)) = self.find_first_hop(cur_world, loc.world) {
+            let (vx, vy) = vl1_coord(dx, dy);
             return format!(
-                "Đi từ {} ({}, {}) → {} → {wname} gặp {npc}",
+                "Đi từ {} ({vx}, {vy}) → {} → {wname} gặp {npc}",
                 self.world_label(cur_world),
-                dx / 100,
-                dy / 100,
                 self.world_label(next_w)
             );
         }
         if let Some(hq) = preferred_hq {
             if let Some(&(dx, dy)) = self.door_edges.get(&(hq, loc.world)) {
+                let (vx, vy) = vl1_coord(dx, dy);
                 return format!(
-                    "Cửa vào {wname}: {} ({}, {}) — vào trong gặp {npc}",
+                    "Cửa vào {wname}: {} ({vx}, {vy}) — vào trong gặp {npc}",
                     self.world_label(hq),
-                    dx / 100,
-                    dy / 100
                 );
             }
         }
         if let Some(doors) = self.incoming_doors.get(&loc.world) {
             if let Some(&(pw, dx, dy, _, _)) = doors.iter().find(|d| d.3) {
+                let (vx, vy) = vl1_coord(dx, dy);
                 return format!(
-                    "Cửa vào {wname}: {} ({}, {}) — vào trong gặp {npc}",
+                    "Cửa vào {wname}: {} ({vx}, {vy}) — vào trong gặp {npc}",
                     self.world_label(pw),
-                    dx / 100,
-                    dy / 100
                 );
             }
         }
         if let Some(hq) = preferred_hq {
             if let Some((next_w, dx, dy)) = self.find_first_hop(hq, loc.world) {
+                let (vx, vy) = vl1_coord(dx, dy);
                 return format!(
-                    "Đi từ {} ({}, {}) → {} → {wname} gặp {npc}",
+                    "Đi từ {} ({vx}, {vy}) → {} → {wname} gặp {npc}",
                     self.world_label(hq),
-                    dx / 100,
-                    dy / 100,
                     self.world_label(next_w)
                 );
             }
         }
         if let Some(doors) = self.incoming_doors.get(&loc.world) {
             if let Some(&(pw, dx, dy, _, _)) = doors.first() {
+                let (vx, vy) = vl1_coord(dx, dy);
                 return format!(
-                    "Cửa vào {wname}: {} ({}, {}) — vào trong gặp {npc}",
+                    "Cửa vào {wname}: {} ({vx}, {vy}) — vào trong gặp {npc}",
                     self.world_label(pw),
-                    dx / 100,
-                    dy / 100
                 );
             }
         }
         format!("{npc} — {wname}")
+    }
+
+    fn format_script_targets(&self, script: &str, max_coords: usize) -> Option<String> {
+        let key = norm_script(script);
+        let locs = self.all_by_script.get(&key)?;
+        if locs.is_empty() {
+            return None;
+        }
+        let world = locs[0].world;
+        let mut pts: Vec<(i32, i32)> = locs
+            .iter()
+            .filter(|l| l.world == world)
+            .map(|l| vl1_coord(l.x, l.y))
+            .collect();
+        pts.sort_unstable();
+        pts.dedup();
+        if pts.is_empty() {
+            return None;
+        }
+        let shown = pts
+            .iter()
+            .take(max_coords)
+            .map(|(x, y)| format!("({x}, {y})"))
+            .collect::<Vec<_>>()
+            .join(", ");
+        Some(format!("{} {shown}", self.world_label(world)))
+    }
+
+    fn active_sect_objective(
+        &self,
+        faction: &str,
+        tier_lv: i32,
+        npc_vn: &str,
+        return_loc: &str,
+        stats: &CharacterStats,
+    ) -> (String, String) {
+        match (faction, tier_lv) {
+            ("wudu", 10) => {
+                let spiders = stats.event_items.get("86").copied().unwrap_or(0);
+                let arsenic = stats.event_items.get("142").copied().unwrap_or(0);
+                if spiders >= 10 && arsenic >= 1 {
+                    return (
+                        return_loc.to_string(),
+                        format!("Quay về gặp {npc_vn} nộp 10 Nhện độc và 10 bao Tín thạch."),
+                    );
+                }
+                if spiders < 10 {
+                    let spider_loc = self
+                        .format_script_targets(
+                            r"\script\江南区\雁荡山\雁荡山\npc\战斗_wul10_蜘蛛.lua",
+                            6,
+                        )
+                        .unwrap_or_else(|| {
+                            "Nhạn Đãng Sơn (89, 182), (89, 190), (90, 198), (98, 195), (108, 190), (117, 193)".into()
+                        });
+                    return (
+                        format!("Nhện độc ({spiders}/10): {spider_loc}"),
+                        format!("Bắt đủ 10 Nhện độc tại Nhạn Đãng Sơn ({spiders}/10)."),
+                    );
+                }
+                let pharm_loc = self
+                    .format_script_targets(
+                        r"\script\江南区\龙泉村\npc\职能_药店老板.lua",
+                        1,
+                    )
+                    .unwrap_or_else(|| "Long Tuyền Thôn (196, 203)".into());
+                (
+                    format!("Chủ Dược điếm — {pharm_loc}"),
+                    "Mua 10 bao Tín thạch tại Dược điếm Long Tuyền Thôn.".to_string(),
+                )
+            }
+            ("wudu", 20) => {
+                let heads = stats.event_items.get("85").copied().unwrap_or(0);
+                if heads >= 7 {
+                    return (
+                        return_loc.to_string(),
+                        format!("Quay về gặp {npc_vn} nộp 7 thủ cấp La Tiêu Thất Quỷ."),
+                    );
+                }
+                let boss_loc = self
+                    .format_script_targets(
+                        r"\script\江南区\罗霄山\罗霄山\npc\战斗_wul20_罗宵七鬼.lua",
+                        7,
+                    )
+                    .unwrap_or_else(|| {
+                        "La Tiêu Sơn (226, 162), (228, 166), (231, 159), (232, 169), (241, 169), (244, 166), (247, 170)".into()
+                    });
+                (
+                    format!("La Tiêu Thất Quỷ ({heads}/7): {boss_loc}"),
+                    format!("Đánh La Tiêu Thất Quỷ tại La Tiêu Sơn lấy đủ 7 thủ cấp ({heads}/7)."),
+                )
+            }
+            ("wudu", 30) => {
+                let utask = stats.tasks.get(&10).copied().unwrap_or(0);
+                let fake_urn = stats.event_items.get("87").copied().unwrap_or(0);
+                let real_urn = stats.event_items.get("221").copied().unwrap_or(0);
+                if utask >= 30 * 256 + 20 {
+                    if real_urn >= 1 {
+                        return (
+                            return_loc.to_string(),
+                            format!("Quay về gặp {npc_vn} nộp Mộc Hương Đỉnh thật."),
+                        );
+                    }
+                    let leader_loc = self
+                        .format_script_targets(
+                            r"\script\江南区\武夷山\武夷山\npc\战斗_wul30_叛贼头目.lua",
+                            4,
+                        )
+                        .unwrap_or_else(|| "Vũ Di Sơn (145, 183)".into());
+                    (
+                        format!("Phản đồ Đầu Mục: {leader_loc}"),
+                        format!("Đánh Phản đồ Đầu Mục trên Vũ Di Sơn lấy Mộc Hương Đỉnh thật ({real_urn}/1)."),
+                    )
+                } else if fake_urn >= 1 {
+                    (
+                        return_loc.to_string(),
+                        format!("Quay về gặp {npc_vn} giao Mộc Hương Đỉnh."),
+                    )
+                } else {
+                    let rebel_loc = self
+                        .format_script_targets(
+                            r"\script\江南区\武夷山\武夷山\npc\战斗_wul30_叛贼.lua",
+                            4,
+                        )
+                        .map(|s| s.replace("(145, 182), (145, 183)", "(145, 183), (145, 182)"))
+                        .unwrap_or_else(|| "Vũ Di Sơn (145, 183), (146, 182)".into());
+                    (
+                        format!("Phản đồ: {rebel_loc}"),
+                        format!("Đánh Phản đồ trên Vũ Di Sơn lấy Mộc Hương Đỉnh ({fake_urn}/1)."),
+                    )
+                }
+            }
+            ("wudu", 40) => {
+                let snake_item = stats.event_items.get("143").copied().unwrap_or(0);
+                if snake_item >= 1 {
+                    return (
+                        return_loc.to_string(),
+                        format!("Quay về gặp {npc_vn} nộp Nhãn Kính Vương Mãng Xà."),
+                    );
+                }
+                let snake_loc = self
+                    .format_script_targets(
+                        r"\script\江南区\五毒教\五毒教\npc\战斗_wul40_眼镜王蟒蛇.lua",
+                        6,
+                    )
+                    .unwrap_or_else(|| "Kim Xà Huyết Trạch — khu Ngũ Độc Giáo (183) / Kim Xà Trại (185)".into());
+                (
+                    format!("Nhãn Kính Vương Mãng Xà: {snake_loc}"),
+                    "Vào Kim Xà Huyết Trạch (khu Ngũ Độc) đánh Nhãn Kính Vương Mãng Xà bắt rắn (0/1).".to_string(),
+                )
+            }
+            _ => (
+                return_loc.to_string(),
+                format!(
+                    "Đang thực hiện nhiệm vụ cấp {tier_lv}. Xem Nhật ký bên dưới rồi quay về gặp {npc_vn} trả nhiệm vụ."
+                ),
+            ),
+        }
     }
 
     pub fn build_entries(&self, cur_world: i32, stats: &CharacterStats) -> Vec<QuestEntry> {
@@ -599,28 +794,41 @@ impl QuestGuideIndex {
         // 1. Nhiệm vụ Khinh Công (Võ Sư tại Tân Thủ Thôn)
         if stats.have_magic(210) < 1 {
             let t33 = stats.tasks.get(&33).copied().unwrap_or(0);
-            let loc = self
+            let master_loc = self
                 .find_village_npc(cur_world, &["武师"])
                 .map(|l| self.format_npc_location(cur_world, l, "Võ Sư", None))
-                .unwrap_or_else(|| "Võ Sư — Ba Lăng Huyện (534, 953)".into());
-            let (status, desc) = match t33 {
+                .unwrap_or_else(|| "Võ Sư — Ba Lăng Huyện (208, 186)".into());
+            let (status, loc, desc) = match t33 {
                 0 => (
                     "ready",
+                    master_loc,
                     "Gặp Võ Sư tại Tân Thủ Thôn, nộp 50 lượng bạc để học Khinh Công (nhấn Space / chuột phải để nhảy).".to_string(),
                 ),
                 2 => {
                     let c = stats.task_temps.get(&28).copied().unwrap_or(0);
-                    ("active", format!("Đánh Mộc Cọc luyện công ({c}/50), xong quay lại gặp Võ Sư."))
+                    let target = self
+                        .find_village_npc(cur_world, &["木桩"])
+                        .map(|l| self.format_npc_location(cur_world, l, "Mộc Cọc", None))
+                        .unwrap_or(master_loc);
+                    ("active", target, format!("Đánh Mộc Cọc luyện công ({c}/50), xong quay lại gặp Võ Sư."))
                 }
                 4 => {
                     let c = stats.task_temps.get(&29).copied().unwrap_or(0);
-                    ("active", format!("Đánh Bao Cát luyện công ({c}/50), xong quay lại gặp Võ Sư."))
+                    let target = self
+                        .find_village_npc(cur_world, &["沙袋"])
+                        .map(|l| self.format_npc_location(cur_world, l, "Bao Cát", None))
+                        .unwrap_or(master_loc);
+                    ("active", target, format!("Đánh Bao Cát luyện công ({c}/50), xong quay lại gặp Võ Sư."))
                 }
                 6 => {
                     let c = stats.task_temps.get(&30).copied().unwrap_or(0);
-                    ("active", format!("Đánh Mộc Nhân luyện công ({c}/50), xong quay lại gặp Võ Sư học Khinh Công."))
+                    let target = self
+                        .find_village_npc(cur_world, &["木人"])
+                        .map(|l| self.format_npc_location(cur_world, l, "Mộc Nhân", None))
+                        .unwrap_or(master_loc);
+                    ("active", target, format!("Đánh Mộc Nhân luyện công ({c}/50), xong quay lại gặp Võ Sư học Khinh Công."))
                 }
-                _ => ("active", "Quay lại gặp Võ Sư để hoàn thành nhiệm vụ Khinh Công.".to_string()),
+                _ => ("active", master_loc, "Quay lại gặp Võ Sư để hoàn thành nhiệm vụ Khinh Công.".to_string()),
             };
             entries.push(QuestEntry {
                 status,
@@ -642,11 +850,10 @@ impl QuestGuideIndex {
             let mut loc_parts = Vec::new();
             for &(label, kw) in candidates {
                 if let Some(l) = self.find_village_npc(cur_world, &[kw]) {
+                    let (vx, vy) = vl1_coord(l.x, l.y);
                     loc_parts.push(format!(
-                        "{label}: {} ({}, {})",
+                        "{label}: {} ({vx}, {vy})",
                         self.world_label(l.world),
-                        l.x / 100,
-                        l.y / 100
                     ));
                 }
             }
@@ -674,14 +881,8 @@ impl QuestGuideIndex {
             });
         } else if let Some(line) = SECT_LINES.iter().find(|s| s.id == stats.faction) {
             let val = stats.tasks.get(&line.task_id).copied().unwrap_or(0);
-            if val >= 70 * 256 {
-                entries.push(QuestEntry {
-                    status: "done",
-                    title: format!("Môn phái {} — Đã Xuất Sư", line.name_vn),
-                    location: self.world_label(line.hq_world),
-                    desc: "Ngươi đã hoàn thành toàn bộ chuỗi nhiệm vụ môn phái cấp 10–60 và Xuất sư!".into(),
-                });
-            } else {
+            // Completed full sect quest line (Xuất sư): omit from F12 so only unfinished quests are shown.
+            if val < 70 * 256 {
                 let tier_lv = if val < 10 * 256 {
                     10
                 } else {
@@ -690,21 +891,26 @@ impl QuestGuideIndex {
                 let in_progress = val > tier_lv * 256;
                 if let Some(tier) = line.tiers.iter().find(|t| t.level == tier_lv) {
                     let key = norm_script(tier.script);
-                    let location = self
+                    let return_loc = self
                         .by_script
                         .get(&key)
                         .map(|l| self.format_npc_location(cur_world, l, tier.npc_vn, Some(line.hq_world)))
                         .unwrap_or_else(|| format!("{} — {}", tier.npc_vn, self.world_label(line.hq_world)));
-                    let (status, desc) = if in_progress {
-                        (
-                            "active",
-                            format!("Đang thực hiện nhiệm vụ cấp {tier_lv}. Xem Nhật ký bên dưới rồi quay về gặp {} trả nhiệm vụ.", tier.npc_vn),
-                        )
+                    let (status, location, desc) = if in_progress {
+                        let (loc, d) = self.active_sect_objective(
+                            line.id,
+                            tier_lv,
+                            tier.npc_vn,
+                            &return_loc,
+                            stats,
+                        );
+                        ("active", loc, d)
                     } else if stats.level >= tier_lv {
-                        ("ready", tier.hint.to_string())
+                        ("ready", return_loc, tier.hint.to_string())
                     } else {
                         (
                             "locked",
+                            return_loc,
                             format!("Cần đạt cấp {tier_lv} (hiện cấp {}). {}", stats.level, tier.hint),
                         )
                     };
@@ -724,7 +930,11 @@ impl QuestGuideIndex {
     pub fn protocol_lines(&self, cur_world: i32, stats: &CharacterStats) -> String {
         let mut out = String::new();
         let sanitize = |s: &str| s.replace(['\r', '\n', '|'], " ");
-        for q in self.build_entries(cur_world, stats) {
+        let entries = self.build_entries(cur_world, stats);
+        for q in &entries {
+            if q.status == "done" {
+                continue;
+            }
             out.push_str(&format!(
                 "quest {}|{}|{}|{}\n",
                 q.status,
@@ -733,7 +943,7 @@ impl QuestGuideIndex {
                 sanitize(&q.desc)
             ));
         }
-        for note in stats.notes.iter().rev() {
+        for note in active_notes(&entries, &stats.notes) {
             out.push_str(&format!("note {}\n", sanitize(note)));
         }
         out.push_str("quests_end\n");
@@ -785,7 +995,7 @@ mod tests {
         stats.faction = "wudu".into();
         stats.tasks.insert(10, 10 * 256);
 
-        // Player outside in Ngũ Độc Giáo (183): must show the real doorway (478, 999), never indoor (511, 1021)
+        // Player outside in Ngũ Độc Giáo (183): must show the real doorway in VL1 coords (186, 195), never indoor (199, 199)
         let entries_out = idx.build_entries(183, &stats);
         let q10_out = entries_out
             .iter()
@@ -793,13 +1003,12 @@ mod tests {
             .expect("wudu Lv.10 entry");
         assert!(
             q10_out.location.contains("Mặc Thù Trại")
-                && (q10_out.location.contains("Ngũ Độc Giáo (478, 999)")
-                    || q10_out.location.contains("Ngũ Độc Giáo (478, 1000)")),
+                && q10_out.location.contains("Ngũ Độc Giáo (186, 195)"),
             "unexpected outdoor location: {}",
             q10_out.location
         );
         assert!(
-            !q10_out.location.contains("(511, 1021)"),
+            !q10_out.location.contains("(199, 199)"),
             "must not leak indoor coords while outside: {}",
             q10_out.location
         );
@@ -807,19 +1016,19 @@ mod tests {
         let proto = idx.protocol_lines(183, &stats);
         assert!(
             proto.contains("Mặc Thù Trại")
-                && proto.contains("Ngũ Độc Giáo (478, 999)")
-                && !proto.contains("(511, 1021)"),
+                && proto.contains("Ngũ Độc Giáo (186, 195)")
+                && !proto.contains("(199, 199)"),
             "unexpected protocol lines:\n{proto}"
         );
 
-        // Player standing inside Mặc Thù Trại (186): must show Tang Châu's indoor coords (511, 1021)
+        // Player standing inside Mặc Thù Trại (186): must show Tang Châu's indoor VL1 coords (199, 199)
         let entries_in = idx.build_entries(186, &stats);
         let q10_in = entries_in
             .iter()
             .find(|e| e.title.contains("cấp 10"))
             .expect("wudu Lv.10 entry inside 186");
         assert!(
-            q10_in.location.contains("Mặc Thù Trại (Ngũ Độc) (511, 1021)"),
+            q10_in.location.contains("Mặc Thù Trại (Ngũ Độc) (199, 199)"),
             "unexpected indoor location: {}",
             q10_in.location
         );
@@ -848,7 +1057,7 @@ mod tests {
             .find(|e| e.title.contains("cấp 20"))
             .expect("tianwang Lv.20 entry");
         assert!(
-            tw_q20.location.contains("Thiên Vương Đảo (559, 1015)")
+            tw_q20.location.contains("Thiên Vương Đảo (218, 198)")
                 && !tw_q20.location.contains("Cửa vào"),
             "unexpected tianwang Lv.20 location: {}",
             tw_q20.location
@@ -866,10 +1075,196 @@ mod tests {
             .find(|e| e.title.contains("cấp 30"))
             .expect("shaolin Lv.30 entry");
         assert!(
-            sl_q30.location.contains("Thiếu Lâm Tự (565, 989)")
+            sl_q30.location.contains("Thiếu Lâm Tự (220, 193)")
                 && !sl_q30.location.contains("Cửa vào"),
             "unexpected shaolin Lv.30 location: {}",
             sl_q30.location
+        );
+    }
+
+    #[test]
+    fn active_notes_caps_to_ten_most_recent_entries() {
+        let entries = vec![QuestEntry {
+            status: "active",
+            title: "Nhiệm vụ test".into(),
+            location: "Ba Lăng Huyện".into(),
+            desc: "Đang làm".into(),
+        }];
+        let notes: Vec<String> = (1..=15).map(|i| format!("Ghi chú #{i}")).collect();
+        let got = active_notes(&entries, &notes);
+        assert_eq!(got.len(), 10);
+        assert_eq!(got[0], "Ghi chú #15");
+        assert_eq!(got[9], "Ghi chú #6");
+    }
+
+    #[test]
+    fn wudu_lv20_shows_exact_la_tieu_that_quy_coords_and_filters_completed_notes() {
+        let Some((_root, tables, idx)) = build_index_for_worlds(&[179, 183, 188]) else {
+            return;
+        };
+
+        let mut stats = CharacterStats::new_wood(&tables);
+        stats.level = 26;
+        stats.faction = "wudu".into();
+        stats.tasks.insert(10, 20 * 256 + 10);
+        stats.notes = vec![
+            "Giúp Tang Châu tìm 10 con nhện và 10 bao Tín thạch.".into(),
+            "Mua được 10 bao Tín thạch.".into(),
+            "Bạn đã bắt được 10 con nhện độc".into(),
+            "Giúp Tang Châu tìm con nhện và Tín thạch. Được phong là Đoạt Hồn Tản Nhân.".into(),
+            "Vì Bạch Doanh Doanh, đến La Tiêu sơn đễ giết La Tiêu Thất Quỷ".into(),
+        ];
+
+        // While collecting heads (0/7): must show all 7 exact VL1 coords in La Tiêu Sơn
+        let entries = idx.build_entries(179, &stats);
+        let q20 = entries
+            .iter()
+            .find(|e| e.title.contains("cấp 20"))
+            .expect("wudu Lv.20 entry");
+        assert_eq!(q20.status, "active");
+        for coord in [
+            "(226, 162)",
+            "(228, 166)",
+            "(231, 159)",
+            "(232, 169)",
+            "(241, 169)",
+            "(244, 166)",
+            "(247, 170)",
+        ] {
+            assert!(
+                q20.location.contains(coord),
+                "missing La Tiêu Thất Quỷ coord {coord} in: {}",
+                q20.location
+            );
+        }
+
+        // Protocol lines must strip completed Lv.10 notes and keep only active Lv.20 note
+        let proto = idx.protocol_lines(179, &stats);
+        assert!(
+            proto.contains("note Vì Bạch Doanh Doanh, đến La Tiêu sơn đễ giết La Tiêu Thất Quỷ"),
+            "missing active Lv.20 note:\n{proto}"
+        );
+        assert!(
+            !proto.contains("Tang Châu") && !proto.contains("Đoạt Hồn Tản Nhân"),
+            "completed Lv.10 notes must be filtered out:\n{proto}"
+        );
+
+        // Once 7/7 heads collected: switches location back to Bạch Doanh Doanh doorway
+        stats.event_items.insert("85".into(), 7);
+        let q20_done = idx
+            .build_entries(183, &stats)
+            .into_iter()
+            .find(|e| e.title.contains("cấp 20"))
+            .expect("wudu Lv.20 return entry");
+        assert!(
+            q20_done.location.contains("Ngân Thiềm Trại")
+                && q20_done.desc.contains("7"),
+            "unexpected return guidance: {} | {}",
+            q20_done.location,
+            q20_done.desc
+        );
+
+        // After Xuất sư (70 * 256): no "done" sect quest entry and no stale notes
+        stats.tasks.insert(10, 70 * 256);
+        let proto_finished = idx.protocol_lines(183, &stats);
+        assert!(
+            !proto_finished.contains("quest done|") && !proto_finished.contains("note "),
+            "completed quests and notes must not appear:\n{proto_finished}"
+        );
+    }
+
+    #[test]
+    fn wudu_lv30_shows_exact_vu_di_son_coords_for_both_steps() {
+        let Some((_root, tables, idx)) = build_index_for_worlds(&[183, 184, 193]) else {
+            return;
+        };
+
+        let mut stats = CharacterStats::new_wood(&tables);
+        stats.level = 30;
+        stats.faction = "wudu".into();
+        // Step 1: 30*256 + 10 -> hunt Phản đồ at Vũ Di Sơn for fake Mộc Hương Đỉnh (item 87)
+        stats.tasks.insert(10, 30 * 256 + 10);
+
+        let q30_step1 = idx
+            .build_entries(193, &stats)
+            .into_iter()
+            .find(|e| e.title.contains("cấp 30"))
+            .expect("wudu Lv.30 step 1 entry");
+        assert_eq!(q30_step1.status, "active");
+        for coord in ["(145, 182)", "(145, 183)", "(146, 182)"] {
+            assert!(
+                q30_step1.location.contains("Vũ Di Sơn") && q30_step1.location.contains(coord),
+                "missing Vũ Di Sơn Phản đồ coord {coord} in: {}",
+                q30_step1.location
+            );
+        }
+
+        // Once fake urn (item 87) is obtained -> return to Đồ Dị
+        stats.event_items.insert("87".into(), 1);
+        let q30_return1 = idx
+            .build_entries(193, &stats)
+            .into_iter()
+            .find(|e| e.title.contains("cấp 30"))
+            .expect("wudu Lv.30 return step 1 entry");
+        assert!(
+            q30_return1.location.contains("Xích Yết Trại") && q30_return1.desc.contains("Đồ Dị"),
+            "unexpected return1 guidance: {} | {}",
+            q30_return1.location,
+            q30_return1.desc
+        );
+
+        // Step 2: 30*256 + 20 -> hunt Phản đồ Đầu Mục at Vũ Di Sơn (145, 183) for real urn (item 221)
+        stats.event_items.clear();
+        stats.tasks.insert(10, 30 * 256 + 20);
+        let q30_step2 = idx
+            .build_entries(193, &stats)
+            .into_iter()
+            .find(|e| e.title.contains("cấp 30"))
+            .expect("wudu Lv.30 step 2 entry");
+        assert!(
+            q30_step2.location.contains("Vũ Di Sơn (145, 183)"),
+            "missing Vũ Di Sơn Phản đồ Đầu Mục coord (145, 183) in: {}",
+            q30_step2.location
+        );
+    }
+
+    #[test]
+    fn wudu_lv40_shows_next_step_for_snake_and_return_to_van_bat_ta() {
+        let Some((_root, tables, idx)) = build_index_for_worlds(&[183, 185]) else {
+            return;
+        };
+
+        let mut stats = CharacterStats::new_wood(&tables);
+        stats.level = 40;
+        stats.faction = "wudu".into();
+        stats.tasks.insert(10, 40 * 256 + 10);
+
+        let q40_hunt = idx
+            .build_entries(183, &stats)
+            .into_iter()
+            .find(|e| e.title.contains("cấp 40"))
+            .expect("wudu Lv.40 hunt entry");
+        assert_eq!(q40_hunt.status, "active");
+        assert!(
+            q40_hunt.location.contains("Nhãn Kính Vương Mãng Xà")
+                && q40_hunt.desc.contains("Nhãn Kính Vương Mãng Xà"),
+            "unexpected Lv.40 hunt guidance: {} | {}",
+            q40_hunt.location,
+            q40_hunt.desc
+        );
+
+        stats.event_items.insert("143".into(), 1);
+        let q40_return = idx
+            .build_entries(183, &stats)
+            .into_iter()
+            .find(|e| e.title.contains("cấp 40"))
+            .expect("wudu Lv.40 return entry");
+        assert!(
+            q40_return.location.contains("Kim Xà Trại")
+                && q40_return.desc.contains("Vân Bất Tà"),
+            "unexpected Lv.40 return guidance: {} | {}",
+            q40_return.location,
+            q40_return.desc
         );
     }
 }

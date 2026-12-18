@@ -1,4 +1,4 @@
-skill	id:1	Công kích vật lý
+﻿skill	id:1	Công kích vật lý
 skill	id:10	Kim Cang Phục Ma
 skill	id:100	Hộ Thể Hàn Băng
 skill	id:101	Trị liệu thuật
@@ -505,460 +505,6 @@ skill	飞鸿无迹	Phi Hồng Vô Tích
 skill	驭毒蚀骨	Ngự Độc Thực Cốt
 skill	龙爪虎抓	Long Trảo Hổ Trảo (##)
 skill	龙爪虎抓伤害	Long Trảo Hổ Trảo
-npc	丐帮帮主	Cái Bang bang chủ
-npc	丐帮弟子	Đệ tử Cái Bang
-npc	丐帮赵舵主	Cái Bang Triệu Đà chủ
-npc	东北山贼1	Đông Bắc sơn  tặc 1
-npc	东北山贼2	Đông Bắc sơn  tặc 2
-npc	东北山贼首领	Đông Bắc sơn  tặc đầu lĩnh
-npc	东北虎	Đông Bắc hổ
-npc	中原山贼1	Trung Nguyên sơn  tặc 1
-npc	中原山贼2	Trung Nguyên sơn  tặc 2
-npc	中原山贼首领	Trung Nguyên sơn  tặc đầu lĩnh
-npc	中年女子1	Nữ trung niên 1
-npc	中年女子2	Nữ trung niên 2
-npc	中年女子3	Nữ trung niên 3
-npc	中年女子4	Nữ trung niên 4
-npc	中年女子5	Nữ trung niên 5
-npc	中年女子6	Nữ trung niên 6
-npc	中年男子1	Nam trung niên 1
-npc	中年男子10	Nam trung niên 10
-npc	中年男子11	Nam trung niên 11
-npc	中年男子12	Nam trung niên 12
-npc	中年男子13	Nam trung niên 13
-npc	中年男子14	Nam trung niên 14
-npc	中年男子15	Nam trung niên 15
-npc	中年男子16	Nam trung niên 16
-npc	中年男子2	Nam trung niên 2
-npc	中年男子3	Nam trung niên 3
-npc	中年男子4	Nam trung niên 4
-npc	中年男子5	Nam trung niên 5
-npc	中年男子6	Nam trung niên 6
-npc	中年男子7	Nam trung niên 7
-npc	中年男子8	Nam trung niên 8
-npc	中年男子9	Nam trung niên 9
-npc	乌鸦	Quạ
-npc	乞丐	Ăn mày
-npc	书生1	Thư sinh 1
-npc	书生3	Thư sinh 3
-npc	书画摊一	Bán tranh 1
-npc	书画摊三	Bán tranh 3
-npc	书画摊二	Bán tranh 2
-npc	五毒教主	Ngũ Độc giáo chủ
-npc	五毒教弟子	Đệ tử Ngũ Độc
-npc	五袋弟子	Đệ tử 5 túi
-npc	亚洲象	Voi Châu á
-npc	传功长老	Truyền công trưởng lão
-npc	估价先生	Cổ giá tiên sinh
-npc	兔子	Thỏ
-npc	公鸡	Gà trống
-npc	刺猬	Nhím
-npc	前使	Tiền Sứ
-npc	包子摊一	Bán bánh bao 1
-npc	包子摊三	Bán bánh bao 3
-npc	包子摊二	Bán bánh bao 2
-npc	华北山贼1	Hoa Bắc sơn  tặc 1
-npc	华北山贼2	Hoa Bắc sơn  tặc 2
-npc	华北山贼首领	Hoa Bắc sơn  tặc đầu lĩnh
-npc	华南山贼1	Hoa Nam sơn  tặc 1
-npc	华南山贼2	Hoa Nam sơn  tặc 2
-npc	华南虎	Hoa Nam hổ
-npc	卖冰糖葫芦	Kẹo hồ lô
-npc	卖花女	Cô bán hoa
-npc	南宋刀兵1	Tống đao binh 1
-npc	南宋副将1	Tống Phó tướng 1
-npc	南宋副将2	Tống Phó tướng 2
-npc	南宋官员1	Tống Quan viên 1
-npc	南宋官员2	Tống Quan viên 2
-npc	南宋差役1	Tống Sai dịch 1
-npc	南宋弓兵2	Tống Cung binh 2
-npc	南宋枪兵2	Tống thương quân 2
-npc	南宋武将1	Tống Võ tướng 1
-npc	南部山贼首领	Nam bộ sơn  tặc đầu lĩnh
-npc	右使	Hữu Sứ
-npc	右护法	Hữu Hộ pháp
-npc	吸血蝙蝠	Dơi hút máu
-npc	员外乙	Viên ngoại ất
-npc	员外甲	Viên ngoại Giáp
-npc	唐一尘	Đường Nhất Trần
-npc	唐不染	Đường Bất Nhiễm
-npc	唐元	Đường Nguyên
-npc	唐元舅舅	Cậu của Đường Nguyên
-npc	唐门弟子	Đệ Đường Môn
-npc	唐门掌门	Đường Môn Chưởng môn
-npc	喜鹊	ác là
-npc	地护法	Địa Hộ pháp
-npc	墨蛛香主	Mặc Thù Hương Chủ
-npc	大头菜摊一	Bắp cải 1
-npc	大头菜摊三	Bắp cải 3
-npc	大头菜摊二	Bắp cải 2
-npc	天忍教主	Thiên Nhẫn giáo chủ
-npc	天忍教弟子1	Đệ tử Thiên Nhẫn  1
-npc	天忍教弟子2	Đệ tử Thiên Nhẫn  2
-npc	天护法	Thiên Hộ pháp
-npc	天王帮主	Thiên Vương  bang chủ
-npc	天王帮弟子1	Đệ tử Thiên Vương  1
-npc	天王帮弟子2	Đệ tử Thiên Vương  2
-npc	天王帮弟子3	Đệ tử Thiên Vương  3
-npc	太监乙	Thái giám ất
-npc	太监甲	Thái giám Giáp
-npc	太监甲一	Thái giám Giáp 1
-npc	女刺客	Nữ Thích Khách
-npc	妓女丙	Kỹ nữ Bính
-npc	妓女乙	Kỹ nữ ất
-npc	妓女甲	Kỹ nữ Giáp
-npc	妓院老鸨	Tú bà
-npc	宁心师太	Ninh Tâm sư thái
-npc	宠物老板	Chủ tiệm vật nuôi
-npc	宠物老板娘一	Bà chủ vật nuôi 1
-npc	宠物老板娘三	Bà chủ vật nuôi 3
-npc	宠物老板娘二	Bà chủ vật nuôi 2
-npc	宠物老板娘四	Bà chủ vật nuôi 4
-npc	客栈小二甲	Khách cơ tiểu nhị Giáp
-npc	客栈老板	Chủ khách cơ
-npc	宫女乙	Cung nữ ất
-npc	小女孩1	Bé gái 1
-npc	小女孩3	Bé gái 3
-npc	小女孩4	Bé gái 4
-npc	小杂货摊一	Tạp hóa nhỏ 1
-npc	小杂货摊三	Tạp hóa nhỏ 3
-npc	小杂货摊二	Tạp hóa nhỏ 2
-npc	小杂货摊五	Tạp hóa nhỏ 5
-npc	小杂货摊六	Tạp hóa nhỏ 6
-npc	小杂货摊四	Tạp hóa nhỏ 4
-npc	小男孩1	Bé trai 1
-npc	小男孩2	Bé trai 2
-npc	少林弟子	Đệ tử Thiếu lâm
-npc	少林方丈	Thiếu Lâm Phương trượng
-npc	少林空寂	Thiếu Lâm Không Tịch
-npc	少林空灭	Thiếu Lâm Không Diệt
-npc	尼姑清和	Ni Cô Thanh Hòa
-npc	山贼01	sơn  tặc 01
-npc	山贼02	sơn  tặc 02
-npc	山贼03	sơn  tặc 03
-npc	山贼04	sơn  tặc 04
-npc	山贼05	sơn  tặc 05
-npc	山贼06	sơn  tặc 06
-npc	山贼07	sơn  tặc 07
-npc	山贼首领1	sơn  tặc đầu lĩnh1
-npc	山贼首领2	sơn  tặc đầu lĩnh2
-npc	峨嵋尼姑妙如	Nga Mi Ni Cô Diệu Như
-npc	峨嵋尼姑妙隐	Nga Mi Ni Cô Diệu ẩn
-npc	峨嵋掌门	Nga Mi Chưởng môn
-npc	左使	Tả Sứ
-npc	左护法	Tả Hộ pháp
-npc	幽兰仙子	U Lan Tiên Tử
-npc	张琳心	Trương Lâm Tâm
-npc	当铺伙计	Thư ký
-npc	当铺老板	Chủ tiệm cầm đồ
-npc	怪人	Quái nhân
-npc	戒律院首座	Giới Luật Viện đầu tọa
-npc	战场宋刀兵	Tống đao binh
-npc	战场宋弓兵	Tống cung binh
-npc	战场宋枪兵	Tống thương quân
-npc	战场金刀兵	Kim đao binh
-npc	战场金弓兵	Kim cung binh
-npc	战场金枪兵	Kim thương quân
-npc	战场障碍	chướng ngại chiến trường
-npc	战斗和尚	Hòa thượng chiến đấu
-npc	战斗尼姑	Ni cô chiến đấu
-npc	执法长老	Chấp pháp trưởng lão
-npc	扬子鳄	Cá sấu
-npc	折梅仙子	Chiết Mai Tiên Tử
-npc	拂云仙子	Phất Vân Tiên Tử
-npc	拜月仙子	Bái Nguyệt Tiên Tử
-npc	掌棒长老	Chưởng Bổng trưởng lão
-npc	掌砵长老	Chưởng Bát trưởng lão
-npc	日、月坛坛主	Nhật, Nguyệt Đàn chủ
-npc	昆仑护法叹息老人	Côn Lôn Hộ pháp Thán Tức Lão Nhân
-npc	昆仑护法朱缺	Côn Lôn Hộ pháp Chu Khuyết
-npc	昆仑护法玉衡子	Côn Lôn Hộ pháp Ngọc Hoành Tử
-npc	昆仑护法童夕颜	Côn Lôn Hộ pháp Đồng Tịch Nhan
-npc	昆仑护法青莲子	Côn Lôn Hộ pháp Thanh Liên Tử
-npc	昆仑掌门	Côn Lôn Chưởng môn
-npc	星坛坛主	Tinh Đàn chủ
-npc	映雪仙子	ánh Tuyết Tiên Tử
-npc	木人	Mộc nhân
-npc	杂货老板丙	Chủ tạp hóa Bính
-npc	杂货老板乙	Chủ tạp hóa ất
-npc	梅花鹿	Hươu đốm
-npc	梨花使者	Lê Hoa Sứ Giả
-npc	棕熊	Gấu nâu
-npc	横波仙子	Hoành Ba Tiên Tử
-npc	武当侍童明月	Võ Đang Thị Đồng Minh Nguyệt
-npc	武当侍童清风	Võ Đang Thị Đồng Thanh Phong
-npc	武当弟子	Đệ tử Võ Đang
-npc	武当护法单思南	Võ Đang Hộ pháp Đơn Tư Nam
-npc	武当护法叶继美	Võ Đang Hộ pháp Diệp Tiếp Mỹ
-npc	武当护法周云泉	Võ Đang Hộ pháp Chu Vân Tuyền
-npc	武当护法姚石门	Võ Đang Hộ pháp Đào Thạch Môn
-npc	武当护法徐岱岳	Võ Đang Hộ pháp Từ Đại Nhạc
-npc	武当护法李天目	Võ Đang Hộ pháp Lý Thiên Mục
-npc	武当掌门	Võ Đang Chưởng môn
-npc	武当派润娘	Võ Đang_ Nhuận Nương
-npc	母猪	Heo mẹ
-npc	母鸡	Gà mái
-npc	毒仙子	Độc Tiên Tử
-npc	毛驴	Lừa
-npc	水仙使者	Thủy Tiên Sứ Giả
-npc	水牛	Trâu
-npc	江南山贼1	Giang Nam sơn  tặc 1
-npc	江南山贼2	Giang Nam sơn  tặc 2
-npc	江南山贼首领	Giang Nam sơn  tặc đầu lĩnh
-npc	江湖人物1	Lãng nhân 1
-npc	江湖人物3	Lãng nhân 3
-npc	江湖人物4	Lãng nhân 4
-npc	江湖人物6	Lãng nhân 6
-npc	浣熊	Hoán hùng
-npc	海棠使者	Hải ĐườngSứ Giả
-npc	湖岛醉仙	Hồ đảo Túy Tiên
-npc	溶洞蝙蝠	Dơi Dong
-npc	火堂堂主	HỏacĐường Đường chủ
-npc	火狼	Sói đỏ
-npc	火蜥蜴	Thằn lằn đỏ
-npc	灰叶猴	Khôi Diệp hầu
-npc	灰狼	Sói xám
-npc	灵猫	Linh Miêu
-npc	焦髯叟	Tiêu Nhiêm Tẩu
-npc	狐狸	Hồ ly
-npc	独孤剑	Độc Cô Kiếm
-npc	独孤雯	Độc Cô Văn
-npc	猎户	Thợ săn
-npc	猞猁	Xá Lị
-npc	猪仔	Heo con
-npc	猪肉摊一	Bán thịt heo 1
-npc	猪肉摊三	Bán thịt heo 3
-npc	猪肉摊二	Bán thịt heo 2
-npc	猪肉摊四	Bán thịt heo 4
-npc	瓷器摊一	Gốm sứ 1
-npc	瓷器摊三	Gốm sứ 3
-npc	瓷器摊二	Gốm sứ 2
-npc	瓷器摊五	Gốm sứ 5
-npc	瓷器摊六	Gốm sứ 6
-npc	瓷器摊四	Gốm sứ 4
-npc	白猪	Heo trắng
-npc	白虎	Bạch Hổ
-npc	白袍叟	Bạch Bào Tẩu
-npc	白马	Bạch Mã
-npc	眼镜蟒蛇	Nhãn Kính Mãng xà
-npc	秃鹫	Kền Kền
-npc	移光仙子	Di Quang Tiên Tử
-npc	算命先生一	Thầy bói 1
-npc	算命先生三	Thầy bói 3
-npc	算命先生二	Thầy bói 2
-npc	算命先生四	Thầy bói 4
-npc	红狐	Hồng Hồ
-npc	红霸王蝙蝠	Dơi chúa đỏ
-npc	红马	Hồng Mã
-npc	练功木人	Mộc nhân
-npc	练功木桩	Cọc gỗ
-npc	练功沙袋	Bao cát
-npc	绝春叟	Tuyệt Xuân Tẩu
-npc	绿色蟒蛇	Rắn xanh
-npc	罗汉堂首座	La Hán đường đầu tọa
-npc	翠烟掌门	Thúy Yên Chưởng môn
-npc	翠烟门弟子	Đệ tử Thúy Yên môn
-npc	翠烟门春香婆婆	Thúy Yên môn Xuân Hương bà bà
-npc	翠烟门禁地老者	Thúy Yên môn Cấm địa lão nhân
-npc	老太太乙	Bà già ất
-npc	老太太甲	Bà già Giáp
-npc	老头乙	Ông già ất
-npc	老头甲	Ông già Giáp
-npc	老年女子1	Bà già 1
-npc	老年女子2	Bà già 2
-npc	老年男子1	Ông già 1
-npc	老年男子2	Ông già 2
-npc	老年男子3	Ông già 3
-npc	老年男子4	Ông già 4
-npc	老年男子5	Ông già 5
-npc	老鼠	Chuột
-npc	耿子奇	Cảnh Tử Kỳ
-npc	腊驴肉摊一	Thịt lừa 1
-npc	腊驴肉摊三	Thịt lừa 3
-npc	腊驴肉摊二	Thịt lừa 2
-npc	般若堂首座	Bàn Nhược đường đầu tọa
-npc	船夫丙	Thuyền phu Bính
-npc	船夫丙一	Thuyền phu Bính 1
-npc	船夫乙	Thuyền phu ất
-npc	船夫乙一	Thuyền phu ất 1
-npc	船夫甲	Thuyền phu Giáp
-npc	船夫甲一	Thuyền phu Giáp 1
-npc	花农一	Nông phẩm 1
-npc	花农三	Nông phẩm 3
-npc	花农二	Nông phẩm 2
-npc	花灯摊一	Đèn lồng 1
-npc	花灯摊三	Đèn lồng 3
-npc	花灯摊二	Đèn lồng 2
-npc	苍鹰	Thương ưng
-npc	茶博士	Trà bác sĩ
-npc	茶摊一	Trà 1
-npc	茶摊三	Trà 3
-npc	茶摊二	Trà 2
-npc	茶馆老板	Chủ tiệm trà
-npc	药店老板	Ông chủ dược điếm
-npc	药店老板一	Chủ dược điếm 1
-npc	药摊一	Dược 1
-npc	药摊三	Dược 3
-npc	药摊二	Dược 2
-npc	萤火虫	Đom đóm
-npc	蔬菜摊一	rau cải 1
-npc	蔬菜摊三	rau cải 3
-npc	蔬菜摊二	rau cải 2
-npc	蔷薇使者	Tường Vi Sứ Giả
-npc	藏域猴	Tàng Vực hầu
-npc	藏经阁首座	Tàng Kinh các đầu tọa
-npc	蛤蟆	Cóc
-npc	蜀锦绣摊一	Vải lụa 1
-npc	蜀锦绣摊三	Vải lụa 3
-npc	蜀锦绣摊二	Vải lụa 2
-npc	蜈蚣	Rết
-npc	蜘蛛	Nhện
-npc	蜻蜓1	Chuồn chuồn 1
-npc	蜻蜓2	Chuồn chuồn 2
-npc	蜻蜓3	Chuồn chuồn 3
-npc	蝎子	Bò cạp
-npc	蝴蝶1	Bướm 1
-npc	蝴蝶2	Bướm 2
-npc	蝴蝶3	Bướm 3
-npc	西北山贼1	Tây Bắc sơn  tặc 1
-npc	西北山贼2	Tây Bắc sơn  tặc 2
-npc	西北山贼首领	Tây Bắc sơn  tặc đầu lĩnh
-npc	西南山贼1	Tây Nam sơn  tặc 1
-npc	西南山贼2	Tây Nam sơn  tặc 2
-npc	西南山贼首领	Tây Nam sơn  tặc đầu lĩnh
-npc	西瓜摊一	Dưa hấu 1
-npc	西瓜摊三	Dưa hấu 3
-npc	西瓜摊二	Dưa hấu 2
-npc	证道院首座	Chứng Đạo viện đầu tọa
-npc	说书先生	Người kể chuyện
-npc	豆汁摊一	Sữa đậu 1
-npc	豆汁摊三	Sữa đậu 3
-npc	豆汁摊二	Sữa đậu 2
-npc	豺	Sài
-npc	赌场打手乙	Bảo kê ất
-npc	赌场打手甲	Bảo kê Giáp
-npc	赌场老板	Chủ sòng bạc
-npc	赤练蟒蛇	Xích Luyện mãng xà
-npc	赤蝎香主	Xích Yết  Hương Chủ
-npc	车夫丁	Xa phu Đinh
-npc	车夫丙	Xa phu Bính
-npc	车夫乙一	Xa phu ất 1
-npc	车夫乙三	Xa phu ất 3
-npc	车夫乙二	Xa phu ất 2
-npc	车夫乙四	Xa phu ất 4
-npc	达摩院首座	Đạt Ma viện đầu tọa
-npc	追魂叟	Truy Hồn Tẩu
-npc	酒保甲	Tửu bảo Giáp
-npc	酒店老板乙	Chủ tửu điếm ất
-npc	酒店老板甲	Chủ tửu điếm Giáp
-npc	采药少女	Cô gái hái thuốc
-npc	野牛	Trâu rừng
-npc	野猪	Heo rừng
-npc	金丝猴	Kim Tơ Hầu
-npc	金国刀兵1	Kim đao binh 1
-npc	金国副将1	Kim Phó tướng 1
-npc	金国副将2	Kim Phó tướng 2
-npc	金国官员1	Kim Quan viên 1
-npc	金国官员2	Kim Quan viên 2
-npc	金国弓兵2	Kim Cung binh 2
-npc	金国捕快2	Kim Bộ khoái 2
-npc	金国枪兵2	Kim thương quân 2
-npc	金猫	Kim Miêu
-npc	金环蟒蛇	Kim Hoàn Mãng Xà
-npc	金钱豹	Kim Tiền báo
-npc	金雕	Kim Điêu
-npc	钓鱼翁	Ngư ông
-npc	钱庄老板一	Chủ tiền trang 1
-npc	钱庄老板三	Chủ tiền trang 3
-npc	钱庄老板二	Chủ tiền trang 2
-npc	钱庄老板四	Chủ tiền trang 4
-npc	铁匠学徒乙一	Học trò thợ rèn ất 1
-npc	铁匠学徒乙三	Học trò thợ rèn ất 3
-npc	铁匠学徒乙二	Học trò thợ rèn ất 2
-npc	铁匠学徒乙四	Học trò thợ rèn ất 4
-npc	铁匠老板一	Thợ rèn 1
-npc	铁匠老板三	Thợ rèn 3
-npc	铁匠老板二	Thợ rèn 2
-npc	铁匠老板四	Thợ rèn 4
-npc	铜人	Đồng Nhân
-npc	银蟾香主	Ngân Thiềm Hương Chủ
-npc	雪怪	Tuyết Quái
-npc	雪狼	Sói tuyết
-npc	雪豹	Tuyết Báo
-npc	雷堂堂主	Lôi Đường Đường chủ
-npc	霸王蝙蝠	Dơi chúa
-npc	青年女子1	Nữ thanh niên 1
-npc	青年女子10	Nữ thanh niên 10
-npc	青年女子12	Nữ thanh niên 12
-npc	青年女子13	Nữ thanh niên 13
-npc	青年女子14	Nữ thanh niên 14
-npc	青年女子15	Nữ thanh niên 15
-npc	青年女子16	Nữ thanh niên 16
-npc	青年女子17	Nữ thanh niên 17
-npc	青年女子18	Nữ thanh niên 18
-npc	青年女子19	Nữ thanh niên 19
-npc	青年女子2	Nữ thanh niên 2
-npc	青年女子20	Nữ thanh niên 20
-npc	青年女子21	Nữ thanh niên 21
-npc	青年女子22	Nữ thanh niên 22
-npc	青年女子3	Nữ thanh niên 3
-npc	青年女子4	Nữ thanh niên 4
-npc	青年女子5	Nữ thanh niên 5
-npc	青年女子6	Nữ thanh niên 6
-npc	青年女子7	Nữ thanh niên 7
-npc	青年女子8	Nữ thanh niên 8
-npc	青年女子9	Nữ thanh niên 9
-npc	青年男子10	Nam thanh niên 10
-npc	青年男子11	Nam thanh niên 11
-npc	青年男子13	Nam thanh niên 13
-npc	青年男子14	Nam thanh niên 14
-npc	青年男子15	Nam thanh niên 15
-npc	青年男子16	Nam thanh niên 16
-npc	青年男子17	Nam thanh niên 17
-npc	青年男子18	Nam thanh niên 18
-npc	青年男子3	Nam thanh niên 3
-npc	青年男子4	Nam thanh niên 4
-npc	青年男子5	Nam thanh niên 5
-npc	青年男子6	Nam thanh niên 6
-npc	青年男子7	Nam thanh niên 7
-npc	青年男子8	Nam thanh niên 8
-npc	青年男子9	Nam thanh niên 9
-npc	青狼	Thanh Lang
-npc	青蛙	ếch
-npc	青蜈香主	Thanh Ngô Hương Chủ
-npc	青鱼	Thanh ngư
-npc	风堂堂主	Phong Đường Đường chủ
-npc	马贩子乙一	Bán ngựa ất 1
-npc	马贩子乙三	Bán ngựa ất 3
-npc	马贩子乙二	Bán ngựa ất 2
-npc	马贩子甲一	Bán ngựa Giáp 1
-npc	马贩子甲三	Bán ngựa Giáp 3
-npc	马贩子甲二	Bán ngựa Giáp 2
-npc	马贩子甲四	Bán ngựa Giáp 4
-npc	高人	Cao nhân
-npc	鱼虾摊一	Bán tôm cá 1
-npc	鱼虾摊三	Bán tôm cá 3
-npc	鱼虾摊二	Bán tôm cá 2
-npc	鱼虾摊四	Bán tôm cá 4
-npc	鲜果摊一	Rau quả tươi 1
-npc	鲜果摊三	Rau quả tươi 3
-npc	鲜果摊二	Rau quả tươi 2
-npc	鲜果摊五	Rau quả tươi 5
-npc	鲜果摊六	Rau quả tươi 6
-npc	鲜果摊四	Rau quả tươi 4
-npc	鲤鱼	Cá chép
-npc	鸡仔	Gà con
-npc	麋鹿	Nai
-npc	麻雀	Chim sẻ
-npc	黄河象	Voi Hoàng hà
-npc	黄牛	Bò
-npc	黄狗1	Hoàng cẩu 1
-npc	黄狗2	Hoàng cẩu 2
-npc	黑叶猴	Hắc Diệp Hầu
-npc	黑熊	Gấu đen
-npc	黑狗1	Hắc cẩu 1
-npc	黑狗2	Hắc cẩu 2
-npc	黑马	Hắc Mã
 item	BUG	BUG
 item	一个木鱼	Mộc ngư
 item	一串念珠	Tràng hạt
@@ -2060,3 +1606,741 @@ skill	skill_393	Bắc Minh Đáo Hải
 skill	skill_630	Huyền Thiên Vô Cực
 skill	skill_1110	Tích Lịch Loạn Hoàn Kích
 skill	skill_1114	Ngọc Tuyền Tẩy Trần
+npc	一苇法师	Nhất Vi Pháp Sư
+npc	丐帮帮主	Cái Bang bang chủ
+npc	丐帮弟子	Đệ tử Cái Bang
+npc	丐帮赵舵主	Cái Bang Triệu Đà chủ
+npc	东北山贼	Sơn Tặc Đông Bắc
+npc	东北山贼1	Đông Bắc sơn  tặc 1
+npc	东北山贼2	Đông Bắc sơn  tặc 2
+npc	东北山贼首领	Đông Bắc Sơn Tặc Đầu Lĩnh
+npc	东北虎	Đông Bắc Hổ
+npc	中原山贼	Sơn Tặc Trung Nguyên
+npc	中原山贼1	Trung Nguyên sơn  tặc 1
+npc	中原山贼2	Trung Nguyên sơn  tặc 2
+npc	中原山贼首领	Trung Nguyên Sơn Tặc Đầu Lĩnh
+npc	中年女子1	Nữ trung niên 1
+npc	中年女子2	Nữ trung niên 2
+npc	中年女子3	Nữ trung niên 3
+npc	中年女子4	Nữ trung niên 4
+npc	中年女子5	Nữ trung niên 5
+npc	中年女子6	Nữ trung niên 6
+npc	中年男子1	Nam trung niên 1
+npc	中年男子10	Nam trung niên 10
+npc	中年男子11	Nam trung niên 11
+npc	中年男子12	Nam trung niên 12
+npc	中年男子13	Nam trung niên 13
+npc	中年男子14	Nam trung niên 14
+npc	中年男子15	Nam trung niên 15
+npc	中年男子16	Nam trung niên 16
+npc	中年男子2	Nam trung niên 2
+npc	中年男子3	Nam trung niên 3
+npc	中年男子4	Nam trung niên 4
+npc	中年男子5	Nam trung niên 5
+npc	中年男子6	Nam trung niên 6
+npc	中年男子7	Nam trung niên 7
+npc	中年男子8	Nam trung niên 8
+npc	中年男子9	Nam trung niên 9
+npc	丽娟	Lệ Quyên
+npc	乌鸦	Quạ
+npc	乐清秋	Nhạc Thanh Thu
+npc	九斤老爹	Cửu Cân Lão Gia
+npc	乞丐	Ăn mày
+npc	书生1	Thư sinh 1
+npc	书生3	Thư sinh 3
+npc	书画摊一	Bán tranh 1
+npc	书画摊三	Bán tranh 3
+npc	书画摊二	Bán tranh 2
+npc	云儿	Vân Nhi
+npc	五毒教主	Ngũ Độc giáo chủ
+npc	五毒教弟子	Đệ tử Ngũ Độc
+npc	五毒散人	Ngũ Độc Tán Nhân
+npc	五袋弟子	Đệ tử 5 túi
+npc	亚洲象	Voi Châu Á
+npc	任天涯	Nhậm Thiên Nhai
+npc	传功长老	Truyền công trưởng lão
+npc	估价先生	Cổ giá tiên sinh
+npc	何老板	Hà Lão Bản
+npc	余嫂	Chị Dư
+npc	余武	Dư Võ
+npc	俞九州	Du Cửu Châu
+npc	兔子	Thỏ
+npc	公鸡	Gà Trống
+npc	冉翁	Nhiễm Ông
+npc	冯胖子	Phùng Béo
+npc	冼晓真	Tiển Hiểu Chân
+npc	凤儿	Phụng Nhi
+npc	刀兵	Đao Binh
+npc	刀客	Đao Khách
+npc	刺猬	Nhím
+npc	前使	Tiền Sứ
+npc	前使王佐	Tiền Sứ Vương Tá
+npc	包子摊一	Bán bánh bao 1
+npc	包子摊三	Bán bánh bao 3
+npc	包子摊二	Bán bánh bao 2
+npc	华北山贼	Sơn Tặc Hoa Bắc
+npc	华北山贼1	Hoa Bắc sơn  tặc 1
+npc	华北山贼2	Hoa Bắc sơn  tặc 2
+npc	华北山贼首领	Hoa Bắc Sơn Tặc Đầu Lĩnh
+npc	华南山贼	Sơn Tặc Hoa Nam
+npc	华南山贼1	Hoa Nam sơn  tặc 1
+npc	华南山贼2	Hoa Nam sơn  tặc 2
+npc	华南虎	Hoa Nam Hổ
+npc	华衡	Hoa Hành
+npc	单思南	Đan Tư Nam
+npc	卖兵器的人	Người Bán Binh Khí
+npc	卖冰糖葫芦	Kẹo hồ lô
+npc	卖花女	Cô bán hoa
+npc	卖药翁	Ông Lão Bán Thuốc
+npc	卖菜妇	Bán Rau
+npc	南宋刀兵1	Tống Đao Binh 1
+npc	南宋副将1	Tống Phó Tướng 1
+npc	南宋副将2	Tống Phó Tướng 2
+npc	南宋官员1	Tống Quan viên 1
+npc	南宋官员2	Tống Quan viên 2
+npc	南宋差役1	Tống Sai dịch 1
+npc	南宋弓兵2	Tống Cung Binh 2
+npc	南宋枪兵2	Tống Thương Quân 2
+npc	南宋武将1	Tống Võ tướng 1
+npc	南部山贼首领	Nam Bộ Sơn Tặc Đầu Lĩnh
+npc	双双	Song Song
+npc	古老太	Cổ Lão Thái
+npc	叫花子	Ăn Mày
+npc	史铁嘴	Sử Thiết Chủy
+npc	右使	Hữu Sứ
+npc	右使杨湖	Hữu Sứ Dương Hồ
+npc	右护法	Hữu Hộ pháp
+npc	叶继美	Diệp Kế Mỹ
+npc	吕老汉	Lữ Lão Hán
+npc	吴神医	Ngô Thần Y
+npc	吴红梅	Ngô Hồng Mai
+npc	吴老太	Ngô Lão Thái
+npc	吴老爹	Ngô Lão Gia
+npc	吸血蝙蝠	Dơi Hút Máu
+npc	员外乙	Viên ngoại ất
+npc	员外甲	Viên ngoại Giáp
+npc	周云泉	Chu Vân Tuyền
+npc	唐一尘	Đường Nhất Trần
+npc	唐不染	Đường Bất Nhiễm
+npc	唐元	Đường Nguyên
+npc	唐元舅舅	Cậu của Đường Nguyên
+npc	唐叔	Đường Thúc
+npc	唐门侍卫	Đường Môn Thị Vệ
+npc	唐门弟子	Đệ Đường Môn
+npc	唐门掌门	Đường Môn Chưởng môn
+npc	喜鹊	ác là
+npc	囡囡	Nam Nam
+npc	土匪头目	Thổ Phỉ Đầu Mục
+npc	地护法	Địa Hộ pháp
+npc	地护法夏诚	Địa Hộ Pháp Hạ Thành
+npc	城门卫兵	Vệ Binh Thành Môn
+npc	墨蛛香主	Mặc Thù Hương Chủ
+npc	大头菜摊一	Bắp cải 1
+npc	大头菜摊三	Bắp cải 3
+npc	大头菜摊二	Bắp cải 2
+npc	大浣熊	Đại Gấu Mèo
+npc	天天	Thiên Thiên
+npc	天天娘	Mẹ Thiên Thiên
+npc	天忍教主	Thiên Nhẫn giáo chủ
+npc	天忍教弟子	Đệ Tử Thiên Nhẫn
+npc	天忍教弟子1	Đệ tử Thiên Nhẫn  1
+npc	天忍教弟子2	Đệ tử Thiên Nhẫn  2
+npc	天忍教徒	Đệ Tử Thiên Nhẫn
+npc	天忍死士	Thiên Nhẫn Tử Sĩ
+npc	天护法	Thiên Hộ pháp
+npc	天护法路云远	Thiên Hộ Pháp Lộ Vân Viễn
+npc	天王将领	Thiên Vương Tướng Lĩnh
+npc	天王帮主	Thiên Vương  bang chủ
+npc	天王帮主杨瑛	Thiên Vương Bang Chủ Dương Anh
+npc	天王帮众	Thiên Vương Bang Chúng
+npc	天王帮弟子1	Đệ tử Thiên Vương  1
+npc	天王帮弟子2	Đệ tử Thiên Vương  2
+npc	天王帮弟子3	Đệ tử Thiên Vương  3
+npc	天王弟子	Thiên Vương Bang Chúng
+npc	太监乙	Thái giám ất
+npc	太监甲	Thái giám Giáp
+npc	太监甲一	Thái giám Giáp 1
+npc	夺命镰	Đoạt Mệnh Liêm
+npc	女刺客	Nữ Thích Khách
+npc	妓女	Kỹ Nữ
+npc	妓女丙	Kỹ nữ Bính
+npc	妓女乙	Kỹ nữ ất
+npc	妓女甲	Kỹ nữ Giáp
+npc	妓院老鸨	Tú bà
+npc	姚嘉	Diêu Gia
+npc	姚姚	Diêu Diêu
+npc	姚石门	Diêu Thạch Môn
+npc	嫖客	Khách Làng Chơi
+npc	孙员外	Tôn Viên Ngoại
+npc	孙老头	Tôn Lão Đầu
+npc	孙道领	Tôn Đạo Lĩnh
+npc	宁心师太	Ninh Tâm sư thái
+npc	宋婆婆	Bà Tống
+npc	宋思文	Tống Tư Văn
+npc	宠物店老板	Chủ Tiệm Thú Cưng
+npc	宠物店老板娘	Bà Chủ Tiệm Thú Cưng
+npc	宠物老板	Chủ tiệm vật nuôi
+npc	宠物老板娘一	Bà chủ vật nuôi 1
+npc	宠物老板娘三	Bà chủ vật nuôi 3
+npc	宠物老板娘二	Bà chủ vật nuôi 2
+npc	宠物老板娘四	Bà chủ vật nuôi 4
+npc	客栈小二	Tiểu Nhị Khách Điếm
+npc	客栈小二甲	Khách cơ tiểu nhị Giáp
+npc	客栈老板	Chủ khách cơ
+npc	宫女乙	Cung nữ ất
+npc	小兰	Tiểu Lan
+npc	小叶	Tiểu Diệp
+npc	小女孩1	Bé gái 1
+npc	小女孩3	Bé gái 3
+npc	小女孩4	Bé gái 4
+npc	小杂货摊一	Tạp hóa nhỏ 1
+npc	小杂货摊三	Tạp hóa nhỏ 3
+npc	小杂货摊二	Tạp hóa nhỏ 2
+npc	小杂货摊五	Tạp hóa nhỏ 5
+npc	小杂货摊六	Tạp hóa nhỏ 6
+npc	小杂货摊四	Tạp hóa nhỏ 4
+npc	小渔	Tiểu Ngư
+npc	小熊	Tiểu Hùng
+npc	小男孩1	Bé trai 1
+npc	小男孩2	Bé trai 2
+npc	小邓子	Tiểu Đặng Tử
+npc	小龙	Tiểu Long
+npc	少林弟子	Đệ tử Thiếu lâm
+npc	少林方丈	Thiếu Lâm Phương trượng
+npc	少林空寂	Thiếu Lâm Không Tịch
+npc	少林空灭	Thiếu Lâm Không Diệt
+npc	少林罗汉	Thiếu Lâm La Hán
+npc	尼姑清和	Ni Cô Thanh Hòa
+npc	屠人	Đồ Nhân
+npc	山贼01	sơn  tặc 01
+npc	山贼02	sơn  tặc 02
+npc	山贼03	sơn  tặc 03
+npc	山贼04	sơn  tặc 04
+npc	山贼05	sơn  tặc 05
+npc	山贼06	sơn  tặc 06
+npc	山贼07	sơn  tặc 07
+npc	山贼首领1	Sơn Tặc Đầu Lĩnh1
+npc	山贼首领2	Sơn Tặc Đầu Lĩnh2
+npc	岑雄	Sầm Hùng
+npc	峨嵋尼姑妙如	Nga Mi Ni Cô Diệu Như
+npc	峨嵋尼姑妙隐	Nga Mi Ni Cô Diệu ẩn
+npc	峨嵋弟子	Đệ Tử Nga Mi
+npc	峨嵋掌门	Nga Mi Chưởng môn
+npc	峨嵋锦衣尼	Nga Mi Cẩm Y Ni
+npc	州州	Châu Châu
+npc	左使	Tả Sứ
+npc	左使古柏	Tả Sứ Cổ Bách
+npc	左护法	Tả Hộ pháp
+npc	幽兰仙子	U Lan Tiên Tử
+npc	弓兵	Cung Binh
+npc	张大元	Trương Đại Nguyên
+npc	张子善	Trương Tử Thiện
+npc	张琳心	Trương Lâm Tâm
+npc	张铁嘴	Trương Thiết Chủy
+npc	当铺伙计	Thư ký
+npc	当铺老板	Chủ tiệm cầm đồ
+npc	彭大爷	Bành Đại Gia
+npc	彭小弟	Bành Tiểu Đệ
+npc	影棍	Ảnh Côn
+npc	徐岱岳	Từ Đại Nhạc
+npc	怪人	Quái Nhân
+npc	慈雨法师	Từ Vũ Pháp Sư
+npc	戒律院首座	Giới Luật Viện đầu tọa
+npc	战场宋刀兵	Tống Đao Binh
+npc	战场宋弓兵	Tống Cung Binh
+npc	战场宋枪兵	Tống Thương Quân
+npc	战场金刀兵	Kim Đao Binh
+npc	战场金弓兵	Kim Cung Binh
+npc	战场金枪兵	Kim Thương Quân
+npc	战场障碍	chướng ngại chiến trường
+npc	战斗和尚	Hòa thượng chiến đấu
+npc	战斗尼姑	Ni cô chiến đấu
+npc	执法长老	Chấp pháp trưởng lão
+npc	扬子鳄	Cá Sấu
+npc	折梅仙子	Chiết Mai Tiên Tử
+npc	拂云仙子	Phất Vân Tiên Tử
+npc	拜月仙子	Bái Nguyệt Tiên Tử
+npc	掌棒长老	Chưởng Bổng trưởng lão
+npc	掌砵长老	Chưởng Bát trưởng lão
+npc	攻城战接头人	Sứ Giả Công Thành
+npc	方可为	Phương Khả Vi
+npc	日、月坛坛主	Nhật, Nguyệt Đàn chủ
+npc	昆仑护法	Côn Lôn Hộ Pháp
+npc	昆仑护法叹息老人	Côn Lôn Hộ pháp Thán Tức Lão Nhân
+npc	昆仑护法朱缺	Côn Lôn Hộ pháp Chu Khuyết
+npc	昆仑护法玉衡子	Côn Lôn Hộ pháp Ngọc Hoành Tử
+npc	昆仑护法童夕颜	Côn Lôn Hộ pháp Đồng Tịch Nhan
+npc	昆仑护法青莲子	Côn Lôn Hộ pháp Thanh Liên Tử
+npc	昆仑掌门	Côn Lôn Chưởng môn
+npc	星坛坛主	Tinh Đàn chủ
+npc	映雪仙子	ánh Tuyết Tiên Tử
+npc	春香	Xuân Hương
+npc	曾云英	Tăng Vân Anh
+npc	月下老人	Nguyệt Lão
+npc	月月	Nguyệt Nguyệt
+npc	木人	Mộc Nhân
+npc	木桩	Mộc Cọc
+npc	朱仙镇乞丐	Ăn Mày
+npc	朱仙镇客栈老板	Chủ Khách Điếm
+npc	朱仙镇当铺老板	Chủ Tiệm Cầm Đồ
+npc	朱仙镇药店老板	Chủ Tiệm Thuốc
+npc	朱嫂	Chu Tẩu
+npc	朱屠夫	Đồ Tể Chu
+npc	杂货店老板	Chủ Tiệm Tạp Hóa
+npc	杂货店老板娘	Bà Chủ Tiệm Tạp Hóa
+npc	杂货老板	Chủ Tiệm Tạp Hóa
+npc	杂货老板丙	Chủ tạp hóa Bính
+npc	杂货老板乙	Chủ tạp hóa ất
+npc	杂货铺老板	Chủ Tiệm Tạp Hóa
+npc	李秀才	Lý Tú Tài
+npc	李豫	Lý Dự
+npc	杜老板	Đỗ Lão Bản
+npc	杨书生	Dương Thư Sinh
+npc	杨婆婆	Dương Bà Bà
+npc	枪兵	Thương Binh
+npc	柳大爷	Liễu Đại Gia
+npc	梅花鹿	Hươu Đốm
+npc	梨花使者	Lê Hoa Sứ Giả
+npc	棕熊	Gấu Nâu
+npc	横波仙子	Hoành Ba Tiên Tử
+npc	欧阳	Âu Dương
+npc	武师	Võ Sư
+npc	武当侍童明月	Võ Đang Thị Đồng Minh Nguyệt
+npc	武当侍童清风	Võ Đang Thị Đồng Thanh Phong
+npc	武当弟子	Đệ tử Võ Đang
+npc	武当护法单思南	Võ Đang Hộ pháp Đơn Tư Nam
+npc	武当护法叶继美	Võ Đang Hộ pháp Diệp Tiếp Mỹ
+npc	武当护法周云泉	Võ Đang Hộ pháp Chu Vân Tuyền
+npc	武当护法姚石门	Võ Đang Hộ pháp Đào Thạch Môn
+npc	武当护法徐岱岳	Võ Đang Hộ pháp Từ Đại Nhạc
+npc	武当护法李天目	Võ Đang Hộ pháp Lý Thiên Mục
+npc	武当掌门	Võ Đang Chưởng môn
+npc	武当掌门道一真人	Võ Đang Chưởng Môn Đạo Nhất Chân Nhân
+npc	武当派润娘	Võ Đang_ Nhuận Nương
+npc	武当道人	Võ Đang Đạo Nhân
+npc	武林盟传人	Truyền Nhân Võ Lâm Minh
+npc	段秀才	Đoàn Tú Tài
+npc	母猪	Heo Mẹ
+npc	母鸡	Gà mái
+npc	毒仙子	Độc Tiên Tử
+npc	毛驴	Lừa
+npc	水仙使者	Thủy Tiên Sứ Giả
+npc	水怪	Thủy Quái
+npc	水牛	Trâu
+npc	水生	Thủy Sinh
+npc	永乐当铺老板	Chủ Tiệm Cầm Đồ
+npc	江一萧	Giang Nhất Tiêu
+npc	江南山贼	Sơn Tặc Giang Nam
+npc	江南山贼1	Giang Nam sơn  tặc 1
+npc	江南山贼2	Giang Nam sơn  tặc 2
+npc	江南山贼首领	Giang Nam Sơn Tặc Đầu Lĩnh
+npc	江婆婆	Bà Già Giang
+npc	江湖人物1	Lãng nhân 1
+npc	江湖人物3	Lãng nhân 3
+npc	江湖人物4	Lãng nhân 4
+npc	江湖人物6	Lãng nhân 6
+npc	汤包子	Thang Bao Tử
+npc	沈九	Thẩm Cửu
+npc	沙袋	Bao Cát
+npc	法门寺住持	Trụ Trì Pháp Môn Tự
+npc	浣熊	Hoán hùng
+npc	海棠使者	Hải ĐườngSứ Giả
+npc	润娘	Nhuận Nương
+npc	渔妇荷嫂	Ngư Phụ Hà Tẩu
+npc	渔民	Ngư Dân
+npc	游客	Du Khách
+npc	湖岛醉仙	Hồ đảo Túy Tiên
+npc	溶洞蝙蝠	Dơi Dong
+npc	火云虎	Hỏa Vân Hổ
+npc	火堂堂主	HỏacĐường Đường chủ
+npc	火炎虎	Hỏa Viêm Hổ
+npc	火狐	Hỏa Hồ
+npc	火狼	Sói Đỏ
+npc	火蜥蜴	Thằn Lằn Đỏ
+npc	火鳄	Hỏa Ngạc
+npc	灰叶猴	Khôi Diệp Hầu
+npc	灰狼	Sói Xám
+npc	灰猴	Khỉ Xám
+npc	灵猫	Linh Miêu
+npc	焦髯叟	Tiêu Nhiêm Tẩu
+npc	牛牛	Ngưu Ngưu
+npc	牛牛妈	Mẹ Ngưu Ngưu
+npc	牡丹	Mẫu Đơn
+npc	狐狸	Hồ Ly
+npc	独孤剑	Độc Cô Kiếm
+npc	独孤雯	Độc Cô Văn
+npc	狼棒	Lang Bổng
+npc	猎人	Thợ Săn
+npc	猎户	Thợ săn
+npc	猕猴	Khỉ Đen
+npc	猞猁	Xá Lị
+npc	猞猁精	Linh Miêu Tinh
+npc	猪仔	Heo Con
+npc	猪肉摊一	Bán thịt heo 1
+npc	猪肉摊三	Bán thịt heo 3
+npc	猪肉摊二	Bán thịt heo 2
+npc	猪肉摊四	Bán thịt heo 4
+npc	玉树	Ngọc Thụ
+npc	王二嫂	Vương Nhị Tẩu
+npc	王守义	Vương Thủ Nghĩa
+npc	王虎	Vương Hổ
+npc	瓜贩	Người Bán Dưa
+npc	瓷器摊一	Gốm sứ 1
+npc	瓷器摊三	Gốm sứ 3
+npc	瓷器摊二	Gốm sứ 2
+npc	瓷器摊五	Gốm sứ 5
+npc	瓷器摊六	Gốm sứ 6
+npc	瓷器摊四	Gốm sứ 4
+npc	田太婆	Điền Thái Bà
+npc	白猪	Heo Trắng
+npc	白玉虎	Bạch Ngọc Hổ
+npc	白虎	Bạch Hổ
+npc	白袍叟	Bạch Bào Tẩu
+npc	白马	Bạch Mã
+npc	盈盈	Doanh Doanh
+npc	眼镜蛇	Rắn Hổ Mang
+npc	眼镜蟒蛇	Nhãn Kính Mãng Xà
+npc	礼官	Lễ Quan
+npc	秃鹫	Kền Kền
+npc	秦二哥	Tần Nhị Ca
+npc	移光仙子	Di Quang Tiên Tử
+npc	程无心	Trình Vô Tâm
+npc	稻香村客栈老板	Chủ Khách Điếm
+npc	稻香村当铺老板	Chủ Tiệm Cầm Đồ
+npc	稻香村药店老板	Chủ Tiệm Thuốc
+npc	穿山豹	Xuyên Sơn Báo
+npc	算命先生一	Thầy bói 1
+npc	算命先生三	Thầy bói 3
+npc	算命先生二	Thầy bói 2
+npc	算命先生四	Thầy bói 4
+npc	红狐	Hồng Hồ
+npc	红霸王蝙蝠	Dơi Chúa Đỏ
+npc	红马	Hồng Mã
+npc	练功木人	Mộc Nhân
+npc	练功木桩	Cọc Gỗ
+npc	练功沙袋	Bao Cát
+npc	绝春叟	Tuyệt Xuân Tẩu
+npc	绿色蟒蛇	Rắn Xanh
+npc	罗先生	La Tiên Sinh
+npc	罗家婶子	La Gia Thẩm Tử
+npc	罗汉堂首座	La Hán đường đầu tọa
+npc	翠烟掌门	Thúy Yên Chưởng môn
+npc	翠烟花使	Thúy Yên Hoa Sứ
+npc	翠烟门弟子	Đệ tử Thúy Yên môn
+npc	翠烟门春香婆婆	Thúy Yên môn Xuân Hương bà bà
+npc	翠烟门禁地老者	Thúy Yên môn Cấm địa lão nhân
+npc	翠玉	Thúy Ngọc
+npc	翠翠	Thúy Thúy
+npc	老太太乙	Bà già ất
+npc	老太太甲	Bà già Giáp
+npc	老头乙	Ông già ất
+npc	老头甲	Ông già Giáp
+npc	老年女子1	Bà già 1
+npc	老年女子2	Bà già 2
+npc	老年男子1	Ông già 1
+npc	老年男子2	Ông già 2
+npc	老年男子3	Ông già 3
+npc	老年男子4	Ông già 4
+npc	老年男子5	Ông già 5
+npc	老朱	Lão Chu
+npc	老马	Lão Mã
+npc	老鼠	Chuột
+npc	耿子奇	Cảnh Tử Kỳ
+npc	耿老头	Cảnh Lão Đầu
+npc	胡员外	Hồ Viên Ngoại
+npc	腊驴肉摊一	Thịt lừa 1
+npc	腊驴肉摊三	Thịt lừa 3
+npc	腊驴肉摊二	Thịt lừa 2
+npc	舒奶奶	Thư Nãi Nãi
+npc	般若堂首座	Bàn Nhược đường đầu tọa
+npc	船夫	Thuyền Phu
+npc	船夫丙	Thuyền phu Bính
+npc	船夫丙一	Thuyền phu Bính 1
+npc	船夫乙	Thuyền phu ất
+npc	船夫乙一	Thuyền phu ất 1
+npc	船夫甲	Thuyền phu Giáp
+npc	船夫甲一	Thuyền phu Giáp 1
+npc	花农一	Nông phẩm 1
+npc	花农三	Nông phẩm 3
+npc	花农二	Nông phẩm 2
+npc	花灯摊一	Đèn lồng 1
+npc	花灯摊三	Đèn lồng 3
+npc	花灯摊二	Đèn lồng 2
+npc	花灯郎	Người Bán Hoa Đăng
+npc	花花	Hoa Hoa
+npc	花豹子	Hoa Báo Tử
+npc	苍狼	Thương Lang
+npc	苍鹰	Thương Ưng
+npc	苏大妈	Tô Đại Ma
+npc	苏忠	Tô Trung
+npc	范二春	Phạm Nhị Xuân
+npc	范大强	Phạm Đại Cường
+npc	范爹爹	Phạm Đa Đa
+npc	茶博士	Trà bác sĩ
+npc	茶客	Trà Khách
+npc	茶店老板	Chủ Quán Trà
+npc	茶摊一	Trà 1
+npc	茶摊三	Trà 3
+npc	茶摊二	Trà 2
+npc	茶馆老板	Chủ tiệm trà
+npc	草蟒	Trăn Cỏ
+npc	药店老板	Ông chủ dược điếm
+npc	药店老板一	Chủ dược điếm 1
+npc	药摊一	Dược 1
+npc	药摊三	Dược 3
+npc	药摊二	Dược 2
+npc	菊妞	Cúc Nữu
+npc	萤火虫	Đom Đóm
+npc	葛爷	Cát Gia
+npc	董大叔	Đổng Đại Thúc
+npc	董大妈	Đổng Đại Ma
+npc	蒋丰	Tưởng Phong
+npc	蓝巾	Lam Cân
+npc	蔡大叔	Bác Thái
+npc	蔡婶婶	Thím Thái
+npc	蔬菜摊一	rau cải 1
+npc	蔬菜摊三	rau cải 3
+npc	蔬菜摊二	rau cải 2
+npc	蔷薇使者	Tường Vi Sứ Giả
+npc	藏域猴	Tàng Vực Hầu
+npc	藏经阁首座	Tàng Kinh các đầu tọa
+npc	虎子	Hổ Tử
+npc	虎子娘	Mẹ Hổ Tử
+npc	虎子爹	Cha Hổ Tử
+npc	蛤蟆	Cóc
+npc	蛤蟆精	Cóc Tinh
+npc	蜀锦绣摊一	Vải lụa 1
+npc	蜀锦绣摊三	Vải lụa 3
+npc	蜀锦绣摊二	Vải lụa 2
+npc	蜈蚣	Rết
+npc	蜘蛛	Nhện
+npc	蜥蜴精	Thằn Lằn Tinh
+npc	蜻蜓	Chuồn Chuồn
+npc	蜻蜓1	Chuồn Chuồn 1
+npc	蜻蜓2	Chuồn Chuồn 2
+npc	蜻蜓3	Chuồn Chuồn 3
+npc	蝎子	Bò Cạp
+npc	蝙蝠	Dơi
+npc	蝴蝶	Bướm
+npc	蝴蝶1	Bướm 1
+npc	蝴蝶2	Bướm 2
+npc	蝴蝶3	Bướm 3
+npc	血蝠	Dơi Hút Máu
+npc	行者	Hành Giả
+npc	行脚商人	Hành Cước Thương Nhân
+npc	衙门卫兵	Vệ Binh Nha Môn
+npc	衡山弟子	Đệ Tử Hành Sơn
+npc	襄阳守将	Tương Dương Thủ Tướng
+npc	西北山贼	Sơn Tặc Tây Bắc
+npc	西北山贼1	Tây Bắc sơn  tặc 1
+npc	西北山贼2	Tây Bắc sơn  tặc 2
+npc	西北山贼首领	Tây Bắc Sơn Tặc Đầu Lĩnh
+npc	西南山贼	Sơn Tặc Tây Nam
+npc	西南山贼1	Tây Nam sơn  tặc 1
+npc	西南山贼2	Tây Nam sơn  tặc 2
+npc	西南山贼首领	Tây Nam Sơn Tặc Đầu Lĩnh
+npc	西瓜摊一	Dưa hấu 1
+npc	西瓜摊三	Dưa hấu 3
+npc	西瓜摊二	Dưa hấu 2
+npc	证道院首座	Chứng Đạo viện đầu tọa
+npc	说书先生	Người kể chuyện
+npc	谷之兰	Cốc Chi Lan
+npc	豆汁摊一	Sữa đậu 1
+npc	豆汁摊三	Sữa đậu 3
+npc	豆汁摊二	Sữa đậu 2
+npc	豆豆	Đậu Đậu
+npc	豆豆娘	Mẹ Đậu Đậu
+npc	豹子头	Báo Tử Đầu
+npc	豺	Sài
+npc	豺狼	Chó Sói
+npc	贾神算	Giả Thần Toán
+npc	赌场打手	Tay Đánh Sòng Bạc
+npc	赌场打手乙	Bảo kê ất
+npc	赌场打手甲	Bảo kê Giáp
+npc	赌场老板	Chủ sòng bạc
+npc	赌徒	Đổ Đồ
+npc	赤练蟒蛇	Xích Luyện Mãng Xà
+npc	赤蝎香主	Xích Yết  Hương Chủ
+npc	赵百年	Triệu Bách Niên
+npc	赵银娣	Triệu Ngân Đệ
+npc	车夫	Xa Phu
+npc	车夫丁	Xa phu Đinh
+npc	车夫丙	Xa phu Bính
+npc	车夫乙一	Xa phu ất 1
+npc	车夫乙三	Xa phu ất 3
+npc	车夫乙二	Xa phu ất 2
+npc	车夫乙四	Xa phu ất 4
+npc	达摩院首座	Đạt Ma Viện Đầu Tọa
+npc	追魂叟	Truy Hồn Tẩu
+npc	邓家嫂子	Chị Dâu Nhà Đặng
+npc	郭勇	Quách Dũng
+npc	郭员外	Quách Viên Ngoại
+npc	酒保甲	Tửu bảo Giáp
+npc	酒店老板	Chủ Tửu Lầu
+npc	酒店老板乙	Chủ tửu điếm ất
+npc	酒店老板甲	Chủ tửu điếm Giáp
+npc	酒楼老板	Chủ Tửu Lâu
+npc	采药少女	Cô gái hái thuốc
+npc	野叟	Dã Tẩu
+npc	野牛	Trâu Rừng
+npc	野猪	Heo Rừng
+npc	野豹	Dã Báo
+npc	金丝猴	Kim Tơ Hầu
+npc	金国刀兵1	Kim Đao Binh 1
+npc	金国副将1	Kim Phó Tướng 1
+npc	金国副将2	Kim Phó Tướng 2
+npc	金国官员1	Kim Quan viên 1
+npc	金国官员2	Kim Quan viên 2
+npc	金国弓兵2	Kim Cung Binh 2
+npc	金国捕快2	Kim Bộ khoái 2
+npc	金国枪兵2	Kim Thương Quân 2
+npc	金猫	Kim Miêu
+npc	金猫王	Kim Miêu Vương
+npc	金环蛇	Rắn Cạp Nong
+npc	金环蟒蛇	Kim Hoàn Mãng Xà
+npc	金钱豹	Kim Tiền Báo
+npc	金雕	Kim Điêu
+npc	钓鱼翁	Ngư ông
+npc	钝斧汉	Độn Phủ Hán
+npc	钱庄老板	Chủ Tiền Trang
+npc	钱庄老板一	Chủ tiền trang 1
+npc	钱庄老板三	Chủ tiền trang 3
+npc	钱庄老板二	Chủ tiền trang 2
+npc	钱庄老板四	Chủ tiền trang 4
+npc	铁匠	Thợ Rèn
+npc	铁匠学徒	Học Đồ Thợ Rèn
+npc	铁匠学徒乙一	Học trò thợ rèn ất 1
+npc	铁匠学徒乙三	Học trò thợ rèn ất 3
+npc	铁匠学徒乙二	Học trò thợ rèn ất 2
+npc	铁匠学徒乙四	Học trò thợ rèn ất 4
+npc	铁匠老板	Thợ Rèn
+npc	铁匠老板一	Thợ rèn 1
+npc	铁匠老板三	Thợ rèn 3
+npc	铁匠老板二	Thợ rèn 2
+npc	铁匠老板四	Thợ rèn 4
+npc	铁爪	Thiết Trảo
+npc	铜人	Đồng Nhân
+npc	铜锤	Đồng Chùy
+npc	银蟾香主	Ngân Thiềm Hương Chủ
+npc	镖头	Tiêu Đầu
+npc	镖局老板	Chủ Tiêu Cục
+npc	闵四婶	Thím Tứ Mẫn
+npc	闻慧	Văn Tuệ
+npc	阿娇	A Kiều
+npc	阿毛	A Mao
+npc	阿牛	A Ngưu
+npc	阿福	A Phúc
+npc	阿芳	A Phương
+npc	阿黑	A Hắc
+npc	陈大力	Trần Đại Lực
+npc	陈嫂	Trần Tẩu
+npc	陶侃	Đào Khản
+npc	陶然	Đào Nhiên
+npc	雪怪	Tuyết Quái
+npc	雪狼	Sói Tuyết
+npc	雪豹	Tuyết Báo
+npc	零贩	Tiểu Thương
+npc	雷堂堂主	Lôi Đường Đường chủ
+npc	霸王蝙蝠	Dơi Chúa
+npc	青年女子1	Nữ thanh niên 1
+npc	青年女子10	Nữ thanh niên 10
+npc	青年女子12	Nữ thanh niên 12
+npc	青年女子13	Nữ thanh niên 13
+npc	青年女子14	Nữ thanh niên 14
+npc	青年女子15	Nữ thanh niên 15
+npc	青年女子16	Nữ thanh niên 16
+npc	青年女子17	Nữ thanh niên 17
+npc	青年女子18	Nữ thanh niên 18
+npc	青年女子19	Nữ thanh niên 19
+npc	青年女子2	Nữ thanh niên 2
+npc	青年女子20	Nữ thanh niên 20
+npc	青年女子21	Nữ thanh niên 21
+npc	青年女子22	Nữ thanh niên 22
+npc	青年女子3	Nữ thanh niên 3
+npc	青年女子4	Nữ thanh niên 4
+npc	青年女子5	Nữ thanh niên 5
+npc	青年女子6	Nữ thanh niên 6
+npc	青年女子7	Nữ thanh niên 7
+npc	青年女子8	Nữ thanh niên 8
+npc	青年女子9	Nữ thanh niên 9
+npc	青年男子10	Nam thanh niên 10
+npc	青年男子11	Nam thanh niên 11
+npc	青年男子13	Nam thanh niên 13
+npc	青年男子14	Nam thanh niên 14
+npc	青年男子15	Nam thanh niên 15
+npc	青年男子16	Nam thanh niên 16
+npc	青年男子17	Nam thanh niên 17
+npc	青年男子18	Nam thanh niên 18
+npc	青年男子3	Nam thanh niên 3
+npc	青年男子4	Nam thanh niên 4
+npc	青年男子5	Nam thanh niên 5
+npc	青年男子6	Nam thanh niên 6
+npc	青年男子7	Nam thanh niên 7
+npc	青年男子8	Nam thanh niên 8
+npc	青年男子9	Nam thanh niên 9
+npc	青狼	Thanh Lang
+npc	青蛙	ếch
+npc	青蜈香主	Thanh Ngô Hương Chủ
+npc	青鱼	Thanh ngư
+npc	顺水	Thuận Thủy
+npc	风堂堂主	Phong Đường Đường chủ
+npc	飞镰	Phi Liêm
+npc	马猴	Mã Hầu
+npc	马贩子	Người Bán Ngựa
+npc	马贩子乙一	Bán Ngựa Ất 1
+npc	马贩子乙三	Bán Ngựa Ất 3
+npc	马贩子乙二	Bán Ngựa Ất 2
+npc	马贩子甲一	Bán Ngựa Giáp 1
+npc	马贩子甲三	Bán Ngựa Giáp 3
+npc	马贩子甲二	Bán Ngựa Giáp 2
+npc	马贩子甲四	Bán Ngựa Giáp 4
+npc	驿官	Dịch Quan
+npc	驿站驿官	Dịch Quan Dịch Trạm
+npc	骆英	Lạc Anh
+npc	高人	Cao nhân
+npc	鱼虾摊一	Bán tôm cá 1
+npc	鱼虾摊三	Bán tôm cá 3
+npc	鱼虾摊二	Bán tôm cá 2
+npc	鱼虾摊四	Bán tôm cá 4
+npc	鲁爷	Lỗ Gia
+npc	鲜果摊一	Rau quả tươi 1
+npc	鲜果摊三	Rau quả tươi 3
+npc	鲜果摊二	Rau quả tươi 2
+npc	鲜果摊五	Rau quả tươi 5
+npc	鲜果摊六	Rau quả tươi 6
+npc	鲜果摊四	Rau quả tươi 4
+npc	鲤鱼	Cá chép
+npc	鳄鱼	Cá Sấu
+npc	鳄鱼精	Cá Sấu Tinh
+npc	鸡仔	Gà con
+npc	麋鹿	Nai
+npc	麻雀	Chim Sẻ
+npc	黄叔	Hoàng Thúc
+npc	黄河象	Voi Hoàng Hà
+npc	黄炎虎	Hoàng Viêm Hổ
+npc	黄牛	Bò
+npc	黄狗1	Hoàng cẩu 1
+npc	黄狗2	Hoàng cẩu 2
+npc	黑叶猴	Hắc Diệp Hầu
+npc	黑巾	Hắc Cân
+npc	黑熊	Gấu Đen
+npc	黑狗1	Hắc cẩu 1
+npc	黑狗2	Hắc cẩu 2
+npc	黑马	Hắc Mã
+npc	龚老太	Cung Lão Thái
+npc	龚阿牛	Cung A Ngưu
+npc	衙门差役	Nha Dịch
+npc	白莹莹	Bạch Doanh Doanh
+npc	毒仙子白莹莹	Độc Tiên Tử Bạch Doanh Doanh
+npc	罗宵七鬼	La Tiêu Thất Quỷ
+npc	战斗_wul20_罗宵七鬼	La Tiêu Thất Quỷ
+map	179	La Tiêu Sơn
+map	id:179	La Tiêu Sơn
+map	罗宵山	La Tiêu Sơn
+npc	黄狼	Sói Vàng
+npc	叛贼	Phản Đồ
+npc	战斗_wul30_叛贼	Phản Đồ
+npc	叛贼头目	Phản Đồ Đầu Mục
+npc	战斗_wul30_叛贼头目	Phản Đồ Đầu Mục
+map	193	Vũ Di Sơn
+map	id:193	Vũ Di Sơn

@@ -3,7 +3,7 @@
 0=\Sound\sound_i001.wav
 ;进入游戏运行外某界面
 1=\Sound\sound_i014.wav
-鼠标移动到游戏运行外某界面上的某个按钮上
+;鼠标移动到游戏运行外某界面上的某个按钮上
 2=\Sound\sound_i002.wav
 ;取消游戏运行外某界面
 ;2=\Sound\sound_i015.wav

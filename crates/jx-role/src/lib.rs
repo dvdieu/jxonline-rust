@@ -1,5 +1,6 @@
 pub mod bishop;
 pub mod client;
+pub mod net;
 pub mod protocol;
 pub mod schema;
 
@@ -130,10 +131,12 @@ mod tests {
             store_cash: 0,
             portals: 5,
             quick_potions: [
-                Some(QuickPotionRef { detail: 0, level: 1 }),
-                Some(QuickPotionRef { detail: 1, level: 1 }),
-                Some(QuickPotionRef { detail: 2, level: 1 }),
+                Some(QuickPotionRef { genre: 1, detail: 0, level: 1 }),
+                Some(QuickPotionRef { genre: 1, detail: 1, level: 1 }),
+                Some(QuickPotionRef { genre: 1, detail: 2, level: 1 }),
             ],
+            lead_level: 1,
+            lead_exp: 0,
             saved_at_unix: 1700000000,
         }
     }
@@ -158,7 +161,7 @@ mod tests {
         assert_eq!(back.max_item_uid(), 43);
         assert_eq!(back.bag[0].genre, 1);
         assert_eq!(back.bag[0].count, 5);
-        assert_eq!(back.quick_potions[2], Some(QuickPotionRef { detail: 2, level: 1 }));
+        assert_eq!(back.quick_potions[2], Some(QuickPotionRef { genre: 1, detail: 2, level: 1 }));
 
         // Backwards-compatibility: legacy JSON without genre/count/quick_potions still loads cleanly.
         let mut legacy_val: serde_json::Value = serde_json::to_value(&role).unwrap();
@@ -176,6 +179,25 @@ mod tests {
 
         role.cash += 1;
         assert_ne!(role_crc32(&role), expected_crc);
+    }
+
+    #[test]
+    fn leadership_fields_round_trip_and_default_for_legacy_json() {
+        let mut role = sample_role();
+        role.lead_level = 6;
+        role.lead_exp = 18_500;
+        let back: RoleData = serde_json::from_str(&serde_json::to_string(&role).unwrap()).unwrap();
+        assert_eq!((back.lead_level, back.lead_exp), (6, 18_500));
+
+        let mut legacy_val: serde_json::Value = serde_json::to_value(&role).unwrap();
+        let obj = legacy_val.as_object_mut().unwrap();
+        obj.remove("lead_level");
+        obj.remove("lead_exp");
+        let legacy: RoleData = serde_json::from_value(legacy_val).unwrap();
+        assert_eq!((legacy.lead_level, legacy.lead_exp), (1, 0));
+
+        let starter = starter_role_data("acc", "Name", 1, 0, 53);
+        assert_eq!((starter.lead_level, starter.lead_exp), (1, 0));
     }
 
     #[test]
@@ -207,6 +229,7 @@ mod tests {
             public_port: 6666,
             maps: vec![53, 54],
             capacity: 500,
+            auth: "test-token".into(),
         };
         let reg_json = serde_json::to_string(&reg).unwrap();
         assert_eq!(serde_json::from_str::<GsToBishop>(&reg_json).unwrap(), reg);

@@ -1,21 +1,21 @@
-Ãû³Æ	µÀ¾ßÖÖÀà	¾ßÌåÀà±ğ	ÏêÏ¸Àà±ğ	¶¯»­ÎÄ¼şÃû	¶ÔÓ¦Îï¼şË÷Òı	¿í¶È	¸ß¶È	ËµÃ÷ÎÄ×Ö	ÎåĞĞÊôĞÔ	¼Û¸ñ	µÈ¼¶	ÊÇ·ñµş·Å	»ù´¡ÊôĞÔ1ÀàĞÍ	»ù´¡ÊôĞÔ1×îĞ¡Öµ	»ù´¡ÊôĞÔ1×î´óÖµ	»ù´¡ÊôĞÔ2ÀàĞÍ	»ù´¡ÊôĞÔ2×îĞ¡Öµ	»ù´¡ÊôĞÔ2×î´óÖµ	»ù´¡ÊôĞÔ3ÀàĞÍ	»ù´¡ÊôĞÔ3×îĞ¡Öµ	»ù´¡ÊôĞÔ3×î´óÖµ	»ù´¡ÊôĞÔ4ÀàĞÍ	»ù´¡ÊôĞÔ4×îĞ¡Öµ	»ù´¡ÊôĞÔ4×î´óÖµ	»ù´¡ÊôĞÔ5ÀàĞÍ	»ù´¡ÊôĞÔ5×îĞ¡Öµ	»ù´¡ÊôĞÔ5×î´óÖµ	»ù´¡ÊôĞÔ6ÀàĞÍ	»ù´¡ÊôĞÔ6×îĞ¡Öµ	»ù´¡ÊôĞÔ6×î´óÖµ	»ù´¡ÊôĞÔ7ÀàĞÍ	»ù´¡ÊôĞÔ7×îĞ¡Öµ	»ù´¡ÊôĞÔ7×î´óÖµ	ĞèÇóÊôĞÔ1ÀàĞÍ	ĞèÇóÊôĞÔ1ÊıÖµ	ĞèÇóÊôĞÔ2ÀàĞÍ	ĞèÇóÊôĞÔ2ÊıÖµ	ĞèÇóÊôĞÔ3ÀàĞÍ	ĞèÇóÊôĞÔ3ÊıÖµ	ĞèÇóÊôĞÔ4ÀàĞÍ	ĞèÇóÊôĞÔ4ÊıÖµ	ĞèÇóÊôĞÔ5ÀàĞÍ	ĞèÇóÊôĞÔ5ÊıÖµ	ĞèÇóÊôĞÔ6ÀàĞÍ	ĞèÇóÊôĞÔ6ÊıÖµ
-Í­ÏîÁ´	0	4	0	\spr\item\equip\nick\obj_neck01.spr	36	2	1	Í­ÖÊÏîÁ´£¬Æ­Ğ¡º¢µÄ¶«Î÷¡£		300	1	0																						36	1	38	1								
-ÒøÏîÁ´	0	4	0	\spr\item\equip\nick\obj_neck02.spr	36	2	1	ÒøÖÊÏîÁ´£¬¶ÔÇîÈËÒ²ÊÇ¹óÖØÎïÆ·ÁË¡£		1200	2	0																						36	7	38	1								
-½ğÏîÁ´	0	4	0	\spr\item\equip\nick\obj_neck03.spr	36	2	1	½ğÖÊÏîÁ´£¬¸»¼Ò×ÓµÜ¾­³£Åå´÷¡£		2700	3	0																						36	14	38	1								
-°×½ğÏîÁ´	0	4	0	\spr\item\equip\nick\obj_neck04.spr	36	2	1	°×½ğÖÆ×÷£¬ÊĞÃæÉÏ±È½ÏÄÑµÃµÄ¶«Î÷¡£		4800	4	0																						36	20	38	1								
-ÓñÖéÏîÁ´	0	4	0	\spr\item\equip\nick\obj_neck05.spr	36	2	1	ÓÉÓñÊ¯Ä¥ÖÆµÄÖé×Ó´©³É£¬¼ÛÖµ²»·Æ¡£		7500	5	0																						36	27	38	1								
-ÂÌËÉÊ¯ÏîÁ´	0	4	0	\spr\item\equip\nick\obj_neck06.spr	36	2	1	Õä¹óµÄÂÌËÉÊ¯´®³É£¬ÇåĞÄ¶¨Éñ¡£		10800	6	0																						36	34	38	1								
-Ë®¾§ÏîÁ´	0	4	0	\spr\item\equip\nick\obj-neck07.spr	36	2	1	Ãû¹óÖ®Îï£¬Ç§½ğÄÑÂò¡£		14700	7	0																						36	40	38	1								
-¿×È¸Ê¯ÏîÁ´	0	4	0	\spr\item\equip\nick\obj-neck08.spr	36	2	1	¿×È¸Ê¯Á¬³É£¬°µÔÌÆæ¹â£¬Ê®·ÖÕä¹ó¡£		19200	8	0																						36	47	38	1								
-ÕäÖéÏîÁ´	0	4	0	\spr\item\equip\nick\obj-neck09.spr	36	2	1	Ğí¶àÍ¬ÑùµÄ´óÕäÖé´©³É£¬¼ÛÖµÁ¬³Ç¡£		24300	9	0																						36	54	38	1								
-×êÊ¯ÏîÁ´	0	4	0	\spr\item\equip\nick\obj-neck10.spr	36	2	1	×ºÓĞ×êÊ¯µÄ½ğÏîÁ´£¬Ò²ÊÇº£Íâ´«À´µÄÆæÎï¡£		30000	10	0																						36	60	38	1								
-ÂÌËÉÊ¯»¤Éí·û	0	4	1	\spr\item\equip\nick\obj-neck11.spr	36	2	1	ÖÊµØÒ»°ãµÄÂÌËÉÊ¯ÖÆ³ÉµÄ»¤Éí·û£¬²»Öµ¼¸¸öÇ®¡£		300	1	0																						36	1	38	0								
-Éºº÷»¤Éí·û	0	4	1	\spr\item\equip\nick\obj-neck12.spr	36	2	1	ÕâÖÖÉºº÷²»ËãÄÑµÃ£¬ÖÆ³ÉµÄ»¤Éí·ûÒ²ÆÕÍ¨¡£		1200	2	0																						36	7	38	0								
-Ã¨ÑÛ»¤Éí·û	0	4	1	\spr\item\equip\nick\obj-neck13.spr	36	2	1	»¢¾¦Ä¾ÎÆÊ¯ÖÊµØ£¬ÓĞÒ»µã¼ÛÖµ¡£		2700	3	0																						36	14	38	0								
-»¢¾¦»¤Éí·û	0	4	1	\spr\item\equip\nick\obj-neck14.spr	36	2	1	Ó¥¾¦Ä¾ÎÆÊ¯ÖÊµØ£¬±È½ÏÄÑµÃ¡£		4800	4	0																						36	20	38	0								
-Ë®¾§»¤Éí·û	0	4	1	\spr\item\equip\nick\obj-neck15.spr	36	2	1	Ë®¾§ÖÊµØ£¬¼ÛÖµ²»µÍ¡£		7500	5	0																						36	27	38	0								
-çúçê»¤Éí·û	0	4	1	\spr\item\equip\nick\obj-neck16.spr	36	2	1	çúçêÖÆ³É£¬ÓĞºÜ¸ßµÄ¼ÛÖµ¡£		10800	6	0																						36	34	38	0
-°×ôä´ä»¤Éí·û	0	4	1	\spr\item\equip\nick\obj-neck17.spr	36	2	1	ÄÑµÃµÄ°×ôä´äÖÆ×÷¡£		14700	7	0																						36	40	38	0
-ºìôä´ä»¤Éí·û	0	4	1	\spr\item\equip\nick\obj-neck18.spr	36	2	1	ÕäÏ¡µÄºìôä´äÖÆ³É¡£		19200	8	0																						36	47	38	0
-×Ïôä´ä»¤Éí·û	0	4	1	\spr\item\equip\nick\obj-neck19.spr	36	2	1	·Ç³£ÉÙ¼ûµÄ×Ïôä´äÖÆ³É¡£		24300	9	0																						36	54	38	0
-ÂÌôä´ä»¤Éí·û	0	4	1	\spr\item\equip\nick\obj-neck20.spr	36	2	1	×îÎªÕä¹óµÄÂÌôä´ä×Á³É£¬ÔÚ·ğ¹ú¹úÊ¦²ÅÄÜÅå´÷¡£		30000	10	0																						36	60	38	0
+ï»¿åç§°	é“å…·ç§ç±»	å…·ä½“ç±»åˆ«	è¯¦ç»†ç±»åˆ«	åŠ¨ç”»æ–‡ä»¶å	å¯¹åº”ç‰©ä»¶ç´¢å¼•	å®½åº¦	é«˜åº¦	è¯´æ˜æ–‡å­—	äº”è¡Œå±æ€§	ä»·æ ¼	ç­‰çº§	æ˜¯å¦å æ”¾	åŸºç¡€å±æ€§1ç±»å‹	åŸºç¡€å±æ€§1æœ€å°å€¼	åŸºç¡€å±æ€§1æœ€å¤§å€¼	åŸºç¡€å±æ€§2ç±»å‹	åŸºç¡€å±æ€§2æœ€å°å€¼	åŸºç¡€å±æ€§2æœ€å¤§å€¼	åŸºç¡€å±æ€§3ç±»å‹	åŸºç¡€å±æ€§3æœ€å°å€¼	åŸºç¡€å±æ€§3æœ€å¤§å€¼	åŸºç¡€å±æ€§4ç±»å‹	åŸºç¡€å±æ€§4æœ€å°å€¼	åŸºç¡€å±æ€§4æœ€å¤§å€¼	åŸºç¡€å±æ€§5ç±»å‹	åŸºç¡€å±æ€§5æœ€å°å€¼	åŸºç¡€å±æ€§5æœ€å¤§å€¼	åŸºç¡€å±æ€§6ç±»å‹	åŸºç¡€å±æ€§6æœ€å°å€¼	åŸºç¡€å±æ€§6æœ€å¤§å€¼	åŸºç¡€å±æ€§7ç±»å‹	åŸºç¡€å±æ€§7æœ€å°å€¼	åŸºç¡€å±æ€§7æœ€å¤§å€¼	éœ€æ±‚å±æ€§1ç±»å‹	éœ€æ±‚å±æ€§1æ•°å€¼	éœ€æ±‚å±æ€§2ç±»å‹	éœ€æ±‚å±æ€§2æ•°å€¼	éœ€æ±‚å±æ€§3ç±»å‹	éœ€æ±‚å±æ€§3æ•°å€¼	éœ€æ±‚å±æ€§4ç±»å‹	éœ€æ±‚å±æ€§4æ•°å€¼	éœ€æ±‚å±æ€§5ç±»å‹	éœ€æ±‚å±æ€§5æ•°å€¼	éœ€æ±‚å±æ€§6ç±»å‹	éœ€æ±‚å±æ€§6æ•°å€¼
+DÃ¢y chuyá»n Äá»“ng	0	4	0	\spr\item\equip\nick\obj_neck01.spr	36	2	1	DÃ¢y chuyá»n Ä‘á»“ng, dÃ¹ng Ä‘á»ƒ gáº¡t tráº» con. 		300	1	0																						36	1	38	1								
+NgÃ¢n Háº¡ng Liá»‡m	0	4	0	\spr\item\equip\nick\obj_neck02.spr	36	2	1	DÃ¢y chuyá»n Báº¡c, nhÆ°ng Ä‘á»‘i vá»›i ngÆ°á»i nghÃ¨o thÃ¬ cÅ©ng Ä‘Ã¡ng lÃ  hÃ ng quÃ½ pháº©m. 		1200	2	0																						36	7	38	1								
+Kim Háº¡ng Liá»‡m	0	4	0	\spr\item\equip\nick\obj_neck03.spr	36	2	1	DÃ¢y chuyá»n vÃ ng, cÃ¡c vÆ°Æ¡ng tÃ´n quÃ½ tá»­ thÆ°á»ng Ä‘eo. 		2700	3	0																						36	14	38	1								
+Báº¡ch Kim Háº¡ng Liá»‡m	0	4	0	\spr\item\equip\nick\obj_neck04.spr	36	2	1	DÃ¢y chuyá»n báº¡ch kim, ráº¥t hiáº¿m tÃ¬m Ä‘Æ°á»£c trong cÃ¡c thÃ nh thá»‹. 		4800	4	0																						36	20	38	1								
+Ngá»c ChÃ¢u Háº¡ng Liá»‡m	0	4	0	\spr\item\equip\nick\obj_neck05.spr	36	2	1	ÄÆ°á»£c xÃ¢u tá»« nhá»¯ng háº¡t ngá»c tháº¡ch, nghÃ¬n vÃ ng cÅ©ng khÃ³ mua. 		7500	5	0																						36	27	38	1								
+Lá»¥c TÃ¹ng Tháº¡ch Háº¡ng Liá»‡m	0	4	0	\spr\item\equip\nick\obj_neck06.spr	36	2	1	XÃ¢u tá»« Lá»¥c TÃ¹ng Tháº¡ch quÃ½ hiáº¿m, Ä‘eo vÃ o cÃ³ thá»ƒ tÄ©nh tÃ¢m Ä‘á»‹nh tháº§n. 		10800	6	0																						36	34	38	1								
+Thá»§y Tinh Háº¡ng Liá»‡m	0	4	0	\spr\item\equip\nick\obj-neck07.spr	36	2	1	Báº£o váº­t quÃ½ hiáº¿m, nghÃ¬n vÃ ng khÃ³ mua. 		14700	7	0																						36	40	38	1								
+Khá»•ng TÆ°á»›c Tháº¡ch Háº¡ng Liá»‡m	0	4	0	\spr\item\equip\nick\obj-neck08.spr	36	2	1	XÃ¢u tá»« Khá»•ng TÆ°á»›c Tháº¡ch, Ã¡nh sÃ¡ng huyá»n áº£o, cá»±c ká»³ sang trá»ng. 		19200	8	0																						36	47	38	1								
+TrÃ¢n ChÃ¢u Háº¡ng Liá»‡m	0	4	0	\spr\item\equip\nick\obj-neck09.spr	36	2	1	XÃ¢u tá»« nhá»¯ng viÃªn Äáº¡i trÃ¢n chÃ¢u, nghÃ¬n vÃ ng khÃ³ mua. 		24300	9	0																						36	54	38	1								
+ToÃ n Tháº¡ch Háº¡ng Liá»‡m	0	4	0	\spr\item\equip\nick\obj-neck10.spr	36	2	1	XÃ¢u tá»« nhá»¯ng viÃªn ToÃ n tháº¡ch, nghe nÃ³i cÅ©ng Ä‘Æ°á»£c mang tá»« háº£i ngoáº¡i vá». 		30000	10	0																						36	60	38	1								
+Lá»¥c TÃ¹ng Tháº¡ch há»™ thÃ¢n phÃ¹	0	4	1	\spr\item\equip\nick\obj-neck11.spr	36	2	1	Lá»‡nh phÃ¹ báº±ng Lá»¥c TÃ¹ng Tháº¡ch thÃ´ng thÆ°á»ng, khÃ´ng Ä‘Ã¡ng giÃ¡. 		300	1	0																						36	1	38	0								
+San hÃ´ há»™ thÃ¢n phÃ¹	0	4	1	\spr\item\equip\nick\obj-neck12.spr	36	2	1	LÃ m tá»« loáº¡i san hÃ´ thÃ´ng thÆ°á»ng, giÃ¡ trá»‹ khÃ´ng cao. 		1200	2	0																						36	7	38	0								
+MiÃªu nhÃ£n há»™ thÃ¢n phÃ¹	0	4	1	\spr\item\equip\nick\obj-neck13.spr	36	2	1	LÃ m tá»« da há»•, ráº¥t cÃ³ giÃ¡ trá»‹. 		2700	3	0																						36	14	38	0								
+Há»• TÃ¬nh há»™ thÃ¢n phÃ¹	0	4	1	\spr\item\equip\nick\obj-neck14.spr	36	2	1	LÃ m tá»« da chim nháº¡n, ráº¥t hiáº¿m tháº¥y. 		4800	4	0																						36	20	38	0								
+Thá»§y Tinh há»™ thÃ¢n phÃ¹	0	4	1	\spr\item\equip\nick\obj-neck15.spr	36	2	1	LÃ m tá»« Thá»§y tinh, ráº¥t cÃ³ giÃ¡ trá»‹. 		7500	5	0																						36	27	38	0								
+Há»• PhÃ¡ch há»™ thÃ¢n phÃ¹	0	4	1	\spr\item\equip\nick\obj-neck16.spr	36	2	1	LÃ m tá»« Há»• PhÃ¡ch, ráº¥t cÃ³ giÃ¡ trá»‹. 		10800	6	0																						36	34	38	0
+Báº¡ch Phá»‰ ThÃºy há»™ thÃ¢n phÃ¹	0	4	1	\spr\item\equip\nick\obj-neck17.spr	36	2	1	LÃ m tá»« Báº¡ch Phá»‰ ThÃºy quÃ½ hiáº¿m. 		14700	7	0																						36	40	38	0
+Há»“ng Phá»‰ ThÃºy há»™ thÃ¢n phÃ¹	0	4	1	\spr\item\equip\nick\obj-neck18.spr	36	2	1	LÃ m tá»« Há»“ng Phá»‰ ThÃºy quÃ½ hiáº¿m. 		19200	8	0																						36	47	38	0
+Tá»­ Phá»‰ ThÃºy há»™ thÃ¢n phÃ¹	0	4	1	\spr\item\equip\nick\obj-neck19.spr	36	2	1	Loáº¡i lá»‡nh phÃ¹ lÃ m báº±ng da con Phá»‰ ThÃºy, ráº¥t hiáº¿m tháº¥y. 		24300	9	0																						36	54	38	0
+Lá»¥c Phá»‰ ThÃºy há»™ thÃ¢n phÃ¹	0	4	1	\spr\item\equip\nick\obj-neck20.spr	36	2	1	Loáº¡i lá»‡nh phÃ¹ báº±ng Lá»¥c Phá»‰ ThÃºy cá»±c quÃ½, chá»‰ Pháº­t quá»‘c Quá»‘c sÆ° má»›i cÃ³. 		30000	10	0																						36	60	38	0

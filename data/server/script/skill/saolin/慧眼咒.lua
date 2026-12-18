@@ -28,4 +28,3 @@ return Param2String(result,0,0)
 end;
 
 
-

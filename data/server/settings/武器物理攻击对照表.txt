@@ -1,4 +1,4 @@
-具体类别	详细类别	对应物理技能编号
+DetailType	ParticularType	PhysicsSkillID
 -1	0	53
 0	0	53
 0	0	53

@@ -3,10 +3,12 @@ use std::collections::HashMap;
 use jx_data::{DataRoot, IniFile, TabFile};
 use jx_role::QuickPotionRef;
 
+use crate::combat::damage_roll;
+use crate::lua_vm::eval_skill_script_attribs;
 use crate::item::{
     accrues, equip_slots_for_detail, grid_can_place, grid_ensure_all_placed, grid_find_first_fit,
     grid_free_cells, ItemCatalog, ItemInstance, PotionTemplate, ACTIVATED_BY, BAG_GRID_H,
-    BAG_GRID_W, BAG_TABS, EQUIP_SLOT_COUNT, ITEM_GENRE_MEDICINE, POTION_MAX_STACK,
+    BAG_GRID_W, BAG_TABS, EQUIP_SLOT_COUNT, ITEM_GENRE_MEDICINE, ITEM_GENRE_TOWNPORTAL, POTION_MAX_STACK,
     STORE_BOX_GRID_H, STORE_BOX_GRID_W, STORE_BOX_TABS,
 };
 
@@ -61,17 +63,35 @@ pub struct SkillDef {
     pub horse_limit: i32,
     pub skill_style: i32,
     pub missles_form: i32,
+    pub child_skill_id: i32,
     pub child_skill_num: i32,
-    #[allow(dead_code)]
+    pub missle_dmg_range: i32,
+    pub missle_is_range_dmg: bool,
+    pub missle_col_vanish: bool,
     pub is_physical: bool,
-    #[allow(dead_code)]
+    pub is_melee: bool,
+    pub is_use_ar: bool,
     pub time_per_cast: i32,
-    #[allow(dead_code)]
     pub time_per_cast_on_horse: i32,
     pub is_aura: bool,
     pub target_self: bool,
     pub target_ally: bool,
     pub target_enemy: bool,
+    pub lvl_set_script: String,
+    pub lvl_settings: Vec<(String, String)>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct EvaluatedSkillDamage {
+    pub phys_dmg: i32,
+    pub elem_dmg: i32,
+    pub elem: Option<SkillElement>,
+    pub poison_dmg: i32,
+    pub poison_ticks: u8,
+    pub poison_interval: u64,
+    pub slow_frames: u64,
+    pub stun_frames: u64,
+    pub is_outer: bool,
 }
 
 /// Authentic VLTK 1 `EqtLimit` weapon requirement labels (`detail * 100 + particular`).
@@ -121,7 +141,16 @@ impl SkillDef {
         if self.is_passive() || self.is_buff_or_heal() {
             return 0.0;
         }
-        match self.missles_form {
+        // In `KMissle::ProcessCollision`, `nRangeX = DmgRange / 2` cells (~32px/cell).
+        // `DmgRange <= 1` with `IsRangeDmg == false` and `ColVanish == true` is single-target (e.g. Độc Sa Chưởng id=63 -> child=30).
+        let cell_radius = if self.missle_dmg_range > 1 {
+            (self.missle_dmg_range as f64 * 0.5) * 32.0
+        } else if self.missle_is_range_dmg {
+            64.0
+        } else {
+            0.0
+        };
+        let form_radius = match self.missles_form {
             3 | 4 | 5 | 6 | 12 => {
                 if self.req_level >= 150 {
                     260.0
@@ -135,7 +164,13 @@ impl SkillDef {
             _ if self.req_level >= 150 => 220.0,
             _ if self.req_level >= 80 => 180.0,
             _ => 0.0,
-        }
+        };
+        let multi_bolt_bonus = if self.child_skill_num > 1 && cell_radius > 0.0 {
+            32.0
+        } else {
+            0.0
+        };
+        cell_radius.max(form_radius) + multi_bolt_bonus
     }
 
     pub fn mana_cost(&self, level: i32) -> i32 {
@@ -155,34 +190,245 @@ impl SkillDef {
         }
     }
 
-    pub fn scaled_damage(&self, base_dmg: i32, level: i32) -> i32 {
-        let lv = level.max(1);
-        let tier_pct = if self.req_level >= 150 {
-            260
-        } else if self.req_level >= 120 {
-            220
-        } else if self.req_level >= 80 {
-            200
-        } else if self.req_level >= 50 {
-            150
-        } else if self.req_level >= 30 {
-            125
+    pub fn is_outer_attack(&self) -> bool {
+        self.is_physical
+    }
+
+    pub fn has_physics_enhance_attr(&self, attrs: &HashMap<String, (i32, i32, i32)>) -> bool {
+        self.is_physical
+            || attrs
+                .get("physicsenhance_p")
+                .is_some_and(|(v1, _, _)| *v1 != 0)
+    }
+
+    fn roll_triple(triple: (i32, i32, i32), seed: u64) -> i32 {
+        let (v1, _v2, v3) = triple;
+        if v3 > v1 {
+            damage_roll(v1, v3, seed)
         } else {
-            105
+            v1
+        }
+    }
+
+    fn detect_element_from_attrs(
+        attrs: &HashMap<String, (i32, i32, i32)>,
+        skill_id: u16,
+    ) -> Option<SkillElement> {
+        let has_nonzero = |key: &str| {
+            attrs
+                .get(key)
+                .is_some_and(|(v1, _, v3)| *v1 != 0 || *v3 != 0)
         };
-        let flat = if self.req_level >= 150 {
-            lv * 18
-        } else if self.req_level >= 80 {
-            lv * 14
+        if has_nonzero("poisondamage_v") || has_nonzero("addpoisondamage_v") || has_nonzero("addpoisonmagic_v") {
+            return Some(SkillElement::Poison);
+        }
+        if has_nonzero("colddamage_v") || has_nonzero("addcolddamage_v") || has_nonzero("addcoldmagic_v") {
+            return Some(SkillElement::Cold);
+        }
+        if has_nonzero("firedamage_v") || has_nonzero("addfiredamage_v") || has_nonzero("addfiremagic_v") {
+            return Some(SkillElement::Fire);
+        }
+        if has_nonzero("lightingdamage_v") || has_nonzero("addlightingdamage_v") || has_nonzero("addlightingmagic_v") {
+            return Some(SkillElement::Light);
+        }
+        if has_nonzero("magicdamage_v") || has_nonzero("addphysicsmagic_v") || has_nonzero("magicdamage_p") {
+            return Self::element_effect(skill_id);
+        }
+        Self::element_effect(skill_id)
+    }
+
+    pub fn evaluate_skill_damage(
+        root: &DataRoot,
+        sdef: Option<&SkillDef>,
+        skill_id: u16,
+        base_dmg: i32,
+        skill_lv: i32,
+        seed: u64,
+    ) -> EvaluatedSkillDamage {
+        Self::evaluate_skill_damage_with_passives(root, None, &[], sdef, skill_id, base_dmg, skill_lv, seed)
+    }
+
+    /// Evaluates Minh Phụng-style outer vs inner skill damage from `Skills.txt` + `GetSkillLevelData`,
+    /// combining any learned passive/support skills (`skill_style == 3` and `id != skill_id`)
+    /// generically across all sects and elements (`Poison`, `Cold`, `Fire`, `Light`, `Physics`).
+    pub fn evaluate_skill_damage_with_passives(
+        root: &DataRoot,
+        tables: Option<&PlayerTables>,
+        learned_skills: &[PlayerSkill],
+        sdef: Option<&SkillDef>,
+        skill_id: u16,
+        base_dmg: i32,
+        skill_lv: i32,
+        seed: u64,
+    ) -> EvaluatedSkillDamage {
+        let lv = skill_lv.max(1);
+        if CharacterStats::is_basic_attack(skill_id) {
+            return EvaluatedSkillDamage {
+                phys_dmg: base_dmg.max(1),
+                elem_dmg: 0,
+                elem: None,
+                is_outer: true,
+                ..Default::default()
+            };
+        }
+        let Some(d) = sdef else {
+            let total = (base_dmg + lv * 8).max(1);
+            let elem = Self::element_effect(skill_id);
+            return if elem.is_some() {
+                EvaluatedSkillDamage {
+                    phys_dmg: 0,
+                    elem_dmg: total,
+                    elem,
+                    is_outer: false,
+                    ..Default::default()
+                }
+            } else {
+                EvaluatedSkillDamage {
+                    phys_dmg: total,
+                    elem_dmg: 0,
+                    elem: None,
+                    is_outer: true,
+                    ..Default::default()
+                }
+            };
+        };
+
+        let mut attrs = eval_skill_script_attribs(root, &d.lvl_set_script, &d.lvl_settings, lv);
+
+        // Generic passive/support skill aggregation across all sects & elements:
+        // any learned skill with `skill_style == 3` (`id != skill_id`) contributes its
+        // level-evaluated attributes to the active skill's attribute map.
+        if let Some(tbl) = tables {
+            for sk in learned_skills {
+                if sk.id == skill_id || sk.level <= 0 {
+                    continue;
+                }
+                let Some(pdef) = tbl.skill_def(sk.id) else {
+                    continue;
+                };
+                if pdef.skill_style != 3 {
+                    continue;
+                }
+                let pattrs = eval_skill_script_attribs(root, &pdef.lvl_set_script, &pdef.lvl_settings, sk.level);
+                for (k, (pv1, pv2, pv3)) in pattrs {
+                    let entry = attrs.entry(k).or_insert((0, 0, 0));
+                    entry.0 += pv1;
+                    if pv2 > 0 && entry.1 == 0 {
+                        entry.1 = pv2;
+                    }
+                    if pv3 > 0 && entry.2 == 0 {
+                        entry.2 = pv3;
+                    }
+                }
+            }
+        }
+
+        let is_outer = d.has_physics_enhance_attr(&attrs);
+        let elem = Self::detect_element_from_attrs(&attrs, skill_id);
+
+        let mut phys_dmg = 0i32;
+        let mut elem_dmg = 0i32;
+
+        if is_outer {
+            let enh_pct = attrs
+                .get("physicsenhance_p")
+                .map(|(v1, _, _)| *v1)
+                .unwrap_or(0);
+            let mut outer_phys = (base_dmg.max(1) * (100 + enh_pct).max(0)) / 100;
+            if let Some(&t) = attrs.get("physicsdamage_v") {
+                outer_phys += Self::roll_triple(t, seed ^ 0x1101);
+            }
+            if let Some(&t) = attrs.get("addphysicsdamage_v") {
+                outer_phys += Self::roll_triple(t, seed ^ 0x1102);
+            }
+            if let Some(&(pct, _, _)) = attrs.get("addphysicsdamage_p") {
+                outer_phys += (base_dmg.max(1) * pct) / 100;
+            }
+            if d.skill_style == 1 && d.missles_form == 12 && d.child_skill_num > 1 {
+                let combo_mult = 100 + ((d.child_skill_num - 1).min(3) * 15);
+                outer_phys = (outer_phys * combo_mult) / 100;
+            }
+            phys_dmg = outer_phys.max(1);
         } else {
-            lv * 8
-        };
-        let combo_mult = if self.skill_style == 1 && self.missles_form == 12 && self.child_skill_num > 1 {
-            100 + ((self.child_skill_num - 1).min(3) * 15)
-        } else {
-            100
-        };
-        ((((base_dmg * tier_pct) / 100 + flat) * combo_mult) / 100).max(1)
+            if let Some(&t) = attrs.get("physicsdamage_v") {
+                elem_dmg += Self::roll_triple(t, seed ^ 0x2201);
+            }
+            if let Some(&t) = attrs.get("addphysicsmagic_v") {
+                elem_dmg += Self::roll_triple(t, seed ^ 0x2202);
+            }
+            if let Some(&(pct, _, _)) = attrs.get("magicdamage_p") {
+                elem_dmg += (lv * 10 * (100 + pct).max(0)) / 100;
+            }
+        }
+
+        for (key, salt) in [
+            ("colddamage_v", 0x3301u64),
+            ("addcolddamage_v", 0x3302),
+            ("addcoldmagic_v", 0x3303),
+            ("firedamage_v", 0x3304),
+            ("addfiredamage_v", 0x3305),
+            ("addfiremagic_v", 0x3306),
+            ("lightingdamage_v", 0x3307),
+            ("addlightingdamage_v", 0x3308),
+            ("addlightingmagic_v", 0x3309),
+            ("magicdamage_v", 0x330A),
+        ] {
+            if let Some(&t) = attrs.get(key) {
+                elem_dmg += Self::roll_triple(t, seed ^ salt);
+            }
+        }
+
+        let mut poison_dmg = 0i32;
+        let mut poison_ticks = 0u8;
+        let mut poison_interval = 18u64;
+        for key in ["poisondamage_v", "addpoisondamage_v", "addpoisonmagic_v"] {
+            if let Some(&(v1, v2, v3)) = attrs.get(key) {
+                if v1 > 0 {
+                    poison_dmg += v1;
+                    if v2 > 0 {
+                        let step = v3.max(1) as u64;
+                        poison_interval = step;
+                        poison_ticks = ((v2 as u64).div_ceil(step)).clamp(1, 255) as u8;
+                    }
+                    let contrib = if is_outer {
+                        v1 * (poison_ticks.max(1) as i32) / 4
+                    } else {
+                        v1
+                    };
+                    elem_dmg += contrib.max(1);
+                }
+            }
+        }
+
+        let slow_frames = attrs
+            .get("colddamage_v")
+            .and_then(|(_, v2, _)| (*v2 > 0).then_some(*v2 as u64))
+            .unwrap_or(0);
+        let stun_frames = attrs
+            .get("stun_p")
+            .or_else(|| attrs.get("stun_v"))
+            .and_then(|(_, v2, _)| (*v2 > 0).then_some(*v2 as u64))
+            .unwrap_or(0);
+
+        if phys_dmg == 0 && elem_dmg == 0 {
+            if elem.is_some() {
+                elem_dmg = (lv * 10).max(1);
+            } else {
+                phys_dmg = base_dmg.max(1);
+            }
+        }
+
+        EvaluatedSkillDamage {
+            phys_dmg,
+            elem_dmg,
+            elem,
+            poison_dmg,
+            poison_ticks,
+            poison_interval,
+            slow_frames,
+            stun_frames,
+            is_outer,
+        }
     }
 
     pub fn element_effect(skill_id: u16) -> Option<SkillElement> {
@@ -214,7 +460,14 @@ pub struct PlayerTables {
     pub series: [SeriesGrowth; 5],
     pub skills: HashMap<u16, SkillDef>,
     pub skill_by_name: HashMap<String, u16>,
+    /// `level_lead_exp.txt` rows: (lead EXP threshold to leave the level, party member count).
+    pub lead_levels: Vec<(i64, i32)>,
+    /// `level_add.txt` `LeadExpShare` per series (KLevelAdd::GetLeadExpShare).
+    pub lead_exp_share: [i32; 5],
 }
+
+/// `MAX_LEAD_LEVEL` in `KPlayerSet.h`.
+pub const MAX_LEAD_LEVEL: i32 = 100;
 
 impl PlayerTables {
     pub fn load(root: &DataRoot) -> Self {
@@ -244,9 +497,11 @@ impl PlayerTables {
         }
 
         let mut series: [SeriesGrowth; 5] = std::array::from_fn(|_| SeriesGrowth::default());
+        let mut lead_exp_share = [25; 5];
         if let Ok(txt) = root.read_text(r"\settings\npc\player\level_add.txt") {
             let tab = TabFile::parse(&txt);
             for (idx, row) in (2..=tab.height()).take(5).enumerate() {
+                lead_exp_share[idx] = tab.get_int(row, "LeadExpShare", 25);
                 series[idx] = SeriesGrowth {
                     life_per_level: tab.get_int(row, "LifePerLevel", 3),
                     stamina_per_level: tab.get_int(row, "StaminaPerLevel", 1),
@@ -263,8 +518,35 @@ impl PlayerTables {
             }
         }
 
+        // KTeamLeadExp::Init: column 2 = EXP, column 3 = member count. Thresholds exceed i32.
+        let mut lead_levels = Vec::new();
+        if let Ok(txt) = root.read_text(r"\settings\npc\player\level_lead_exp.txt") {
+            let tab = TabFile::parse(&txt);
+            for row in (2..=tab.height()).take(MAX_LEAD_LEVEL as usize) {
+                let exp = tab
+                    .get(row, "经验")
+                    .and_then(|v| v.trim().parse::<i64>().ok())
+                    .unwrap_or(0);
+                lead_levels.push((exp, tab.get_int(row, "组队人数", 1)));
+            }
+        }
+
         let mut skills = HashMap::new();
         let mut skill_by_name = HashMap::new();
+        let mut missle_meta: HashMap<i32, (i32, bool, bool)> = HashMap::new();
+        if let Ok(txt) = root.read_text(r"\settings\Missles.txt") {
+            let tab = TabFile::parse(&txt);
+            for row in 2..=tab.height() {
+                let mid = tab.get_int(row, "MissleId", 0);
+                if mid <= 0 {
+                    continue;
+                }
+                let dmg_range = tab.get_int(row, "DmgRange", 1).max(0);
+                let is_range_dmg = tab.get_int(row, "IsRangeDmg", 0) != 0;
+                let col_vanish = tab.get_int(row, "ColVanish", 1) != 0;
+                missle_meta.insert(mid, (dmg_range, is_range_dmg, col_vanish));
+            }
+        }
         if let Ok(txt) = root.read_text(r"\settings\Skills.txt") {
             let tab = TabFile::parse(&txt);
             for row in 2..=tab.height() {
@@ -281,14 +563,32 @@ impl PlayerTables {
                 let horse_limit = tab.get_int(row, "HorseLimit", 0);
                 let skill_style = tab.get_int(row, "SkillStyle", 0);
                 let missles_form = tab.get_int(row, "MisslesForm", 1);
+                let child_skill_id = tab.get_int(row, "ChildSkillId", 0);
                 let child_skill_num = tab.get_int(row, "ChildSkillNum", 1);
+                let (missle_dmg_range, missle_is_range_dmg, missle_col_vanish) = missle_meta
+                    .get(&child_skill_id)
+                    .copied()
+                    .unwrap_or((1, false, true));
                 let is_physical = tab.get_int(row, "IsPhysical", 0) != 0;
+                let is_melee = tab.get_int(row, "IsMelee", 0) != 0;
+                let is_use_ar = tab.get_int(row, "IsUseAR", 0) != 0;
                 let time_per_cast = tab.get_int(row, "TimePerCast", 0);
                 let time_per_cast_on_horse = tab.get_int(row, "TimePerCastOnHorse", 0);
                 let is_aura = tab.get_int(row, "IsAura", 0) != 0;
                 let target_self = tab.get_int(row, "TargetSelf", 0) != 0;
                 let target_ally = tab.get_int(row, "TargetAlly", 0) != 0;
                 let target_enemy = tab.get_int(row, "TargetEnemy", 1) != 0;
+                let lvl_set_script = tab.get(row, "LvlSetScript").unwrap_or("").trim().to_string();
+                let mut lvl_settings = Vec::new();
+                for idx in 1..=10 {
+                    let s_col = format!("LvlSetting{idx}");
+                    let d_col = format!("LvlData{idx}");
+                    let setting = tab.get(row, &s_col).unwrap_or("").trim().to_string();
+                    if !setting.is_empty() {
+                        let data = tab.get(row, &d_col).unwrap_or("").trim().to_string();
+                        lvl_settings.push((setting, data));
+                    }
+                }
                 let name = tab.get(row, "SkillName").unwrap_or("").trim().to_string();
                 if !name.is_empty() {
                     skill_by_name.insert(name, sid);
@@ -303,14 +603,22 @@ impl PlayerTables {
                         horse_limit,
                         skill_style,
                         missles_form,
+                        child_skill_id,
                         child_skill_num,
+                        missle_dmg_range,
+                        missle_is_range_dmg,
+                        missle_col_vanish,
                         is_physical,
+                        is_melee,
+                        is_use_ar,
                         time_per_cast,
                         time_per_cast_on_horse,
                         is_aura,
                         target_self,
                         target_ally,
                         target_enemy,
+                        lvl_set_script,
+                        lvl_settings,
                     },
                 );
             }
@@ -323,7 +631,38 @@ impl PlayerTables {
             series,
             skills,
             skill_by_name,
+            lead_levels,
+            lead_exp_share,
         }
+    }
+
+    /// Party members (leader excluded) a leader of `level` can lead (KTeamLeadExp::GetMemNumFromLevel).
+    pub fn lead_member_count(&self, level: i32) -> i32 {
+        if level < 1 {
+            return 1;
+        }
+        self.lead_levels.get(level as usize - 1).map(|r| r.1).unwrap_or(1)
+    }
+
+    /// Lead EXP needed to leave `level` (KTeamLeadExp::GetLevelExp).
+    pub fn lead_threshold(&self, level: i32) -> i64 {
+        if level < 1 {
+            return 0;
+        }
+        self.lead_levels.get(level as usize - 1).map(|r| r.0).unwrap_or(0)
+    }
+
+    /// First level whose threshold is above `exp` (KTeamLeadExp::GetLevel).
+    pub fn lead_level_for(&self, exp: i64) -> i32 {
+        if exp <= 0 {
+            return 1;
+        }
+        self.lead_levels
+            .iter()
+            .position(|r| exp < r.0)
+            .map(|i| i as i32 + 1)
+            .unwrap_or(MAX_LEAD_LEVEL)
+            .min(MAX_LEAD_LEVEL)
     }
 
     pub fn next_exp(&self, level: i32) -> i32 {
@@ -356,6 +695,17 @@ impl PlayerTables {
 }
 
 /// Canonical official VLTK 1 skill IDs for all 10 sects (matching `skills_table.lua` & F5 grid order).
+
+/// Alignment/camp from sect faction: 1 = Chính phái, 2 = Tà phái, 3 = Trung lập, 0 = chưa nhập phái.
+pub fn faction_camp(faction: &str) -> i32 {
+    match faction.trim() {
+        "少林派" | "峨嵋派" | "丐帮" | "武当派" | "Shaolin" | "Emei" | "Gaibang" | "Wudang" => 1,
+        "五毒教" | "天忍教" | "Wudu" | "Tianren" => 2,
+        "天王帮" | "唐门" | "翠烟门" | "昆仑派" | "Tianwang" | "Tangmen" | "Cuiyan" | "Kunlun" => 3,
+        _ => 0,
+    }
+}
+
 pub fn sect_skill_list(faction: &str) -> &'static [u16] {
     match faction {
         // Thiếu Lâm (18 skills: 10x–120x + Khinh Công)
@@ -550,6 +900,10 @@ pub struct CharacterStats {
     pub store_box: Vec<ItemInstance>,
     pub store_cash: i32,
     pub portals: i32,
+    /// Leadership level (统率等级); see `PlayerTables::lead_member_count`.
+    pub lead_level: i32,
+    /// Cumulative leadership EXP.
+    pub lead_exp: i64,
     pub equip_hp_bonus: i32,
     pub equip_mp_bonus: i32,
     pub equip_sp_bonus: i32,
@@ -649,6 +1003,8 @@ impl CharacterStats {
             store_box: Vec::new(),
             store_cash: 0,
             portals: 5,
+            lead_level: 1,
+            lead_exp: 0,
             equip_hp_bonus: 0,
             equip_mp_bonus: 0,
             equip_sp_bonus: 0,
@@ -656,9 +1012,9 @@ impl CharacterStats {
             equip_speed_bonus: 0,
             horse: false,
             quick_potions: [
-                Some(QuickPotionRef { detail: 0, level: 1 }),
-                Some(QuickPotionRef { detail: 1, level: 1 }),
-                Some(QuickPotionRef { detail: 2, level: 1 }),
+                Some(QuickPotionRef { genre: 1, detail: 0, level: 1 }),
+                Some(QuickPotionRef { genre: 1, detail: 1, level: 1 }),
+                Some(QuickPotionRef { genre: 1, detail: 2, level: 1 }),
             ],
             life_potion: PotionState::default(),
             mana_potion: PotionState::default(),
@@ -680,6 +1036,28 @@ impl CharacterStats {
 
     pub fn is_dead(&self) -> bool {
         self.life <= 0
+    }
+
+    /// KPlayer::AddLeadExp: no gain at max level or while dead. Returns true when lead EXP changed.
+    pub fn add_lead_exp(&mut self, amount: i64, tables: &PlayerTables) -> bool {
+        if amount <= 0 || self.lead_level >= MAX_LEAD_LEVEL || self.is_dead() {
+            return false;
+        }
+        self.lead_exp = self.lead_exp.saturating_add(amount);
+        if self.lead_exp >= tables.lead_threshold(self.lead_level) {
+            self.lead_level = tables.lead_level_for(self.lead_exp).max(self.lead_level);
+        }
+        true
+    }
+
+    /// Protocol line `lead <level> <exp> <next_threshold>`.
+    pub fn lead_line(&self, tables: &PlayerTables) -> String {
+        format!(
+            "lead {} {} {}\n",
+            self.lead_level,
+            self.lead_exp,
+            tables.lead_threshold(self.lead_level)
+        )
     }
 
     /// Record a quest journal entry (`AddNote`), keeping the latest 30 distinct entries.
@@ -971,8 +1349,43 @@ impl CharacterStats {
         grid_ensure_all_placed(&mut self.store_box, STORE_BOX_TABS, STORE_BOX_GRID_W, STORE_BOX_GRID_H);
     }
 
+    fn find_stack_target(items: &[ItemInstance], tab: u8, gx: u8, gy: u8, exclude_uid: Option<u32>, src: &ItemInstance) -> Option<usize> {
+        if !src.is_stackable() {
+            return None;
+        }
+        items.iter().position(|dst| {
+            exclude_uid != Some(dst.uid)
+                && dst.grid_tab == tab
+                && dst.grid_x != u8::MAX
+                && dst.grid_y != u8::MAX
+                && gx >= dst.grid_x
+                && gx < dst.grid_x.saturating_add(dst.width.max(1))
+                && gy >= dst.grid_y
+                && gy < dst.grid_y.saturating_add(dst.height.max(1))
+                && dst.can_stack_with(src)
+                && dst.count < POTION_MAX_STACK
+        })
+    }
+
     pub fn add_to_bag(&mut self, mut item: ItemInstance) -> Result<(u8, u8, u8), ItemInstance> {
         grid_ensure_all_placed(&mut self.bag, BAG_TABS, BAG_GRID_W, BAG_GRID_H);
+        if item.is_stackable() && item.count > 0 {
+            let mut last_pos = None;
+            for existing in &mut self.bag {
+                if item.count == 0 {
+                    break;
+                }
+                if existing.can_stack_with(&item) && existing.count < POTION_MAX_STACK {
+                    let add = (POTION_MAX_STACK - existing.count).min(item.count);
+                    existing.count += add;
+                    item.count -= add;
+                    last_pos = Some((existing.grid_tab, existing.grid_x, existing.grid_y));
+                }
+            }
+            if item.count == 0 {
+                return Ok(last_pos.unwrap_or((0, 0, 0)));
+            }
+        }
         let (w, h) = item.dims();
         let pref_tab = (item.grid_tab < BAG_TABS).then_some(item.grid_tab);
         let Some((tab, gx, gy)) = grid_find_first_fit(&self.bag, BAG_TABS, pref_tab, BAG_GRID_W, BAG_GRID_H, w, h, None)
@@ -992,6 +1405,16 @@ impl CharacterStats {
         }
         grid_ensure_all_placed(&mut self.bag, BAG_TABS, BAG_GRID_W, BAG_GRID_H);
         let idx = self.bag.iter().position(|i| i.uid == uid).ok_or("no_item")?;
+        if let Some(dst_idx) = Self::find_stack_target(&self.bag, tab, gx, gy, Some(uid), &self.bag[idx]) {
+            let space = POTION_MAX_STACK.saturating_sub(self.bag[dst_idx].count);
+            let transfer = space.min(self.bag[idx].count);
+            self.bag[dst_idx].count += transfer;
+            self.bag[idx].count -= transfer;
+            if self.bag[idx].count == 0 {
+                self.bag.remove(idx);
+            }
+            return Ok(());
+        }
         let (w, h) = self.bag[idx].dims();
         if !grid_can_place(&self.bag, tab, BAG_GRID_W, BAG_GRID_H, gx as usize, gy as usize, w, h, Some(uid)) {
             return Err("no_space");
@@ -1002,6 +1425,39 @@ impl CharacterStats {
         Ok(())
     }
 
+    pub fn split_in_bag(
+        &mut self,
+        uid: u32,
+        split_qty: u16,
+        next_uid: &mut impl FnMut() -> u32,
+    ) -> Result<u32, &'static str> {
+        grid_ensure_all_placed(&mut self.bag, BAG_TABS, BAG_GRID_W, BAG_GRID_H);
+        let idx = self.bag.iter().position(|i| i.uid == uid).ok_or("no_item")?;
+        if !self.bag[idx].is_stackable() {
+            return Err("not_stackable");
+        }
+        let cur = self.bag[idx].count;
+        if cur <= 1 || split_qty == 0 || split_qty >= cur {
+            return Err("bad_qty");
+        }
+        let (w, h) = self.bag[idx].dims();
+        let pref_tab = Some(self.bag[idx].grid_tab);
+        let Some((tab, gx, gy)) = grid_find_first_fit(&self.bag, BAG_TABS, pref_tab, BAG_GRID_W, BAG_GRID_H, w, h, None)
+        else {
+            return Err("bag_full");
+        };
+        self.bag[idx].count -= split_qty;
+        let mut split_item = self.bag[idx].clone();
+        let new_uid = next_uid();
+        split_item.uid = new_uid;
+        split_item.count = split_qty;
+        split_item.grid_tab = tab;
+        split_item.grid_x = gx;
+        split_item.grid_y = gy;
+        self.bag.push(split_item);
+        Ok(new_uid)
+    }
+
     pub fn put_in_store_box(
         &mut self,
         uid: u32,
@@ -1010,12 +1466,40 @@ impl CharacterStats {
         grid_ensure_all_placed(&mut self.bag, BAG_TABS, BAG_GRID_W, BAG_GRID_H);
         grid_ensure_all_placed(&mut self.store_box, STORE_BOX_TABS, STORE_BOX_GRID_W, STORE_BOX_GRID_H);
         let pos = self.bag.iter().position(|i| i.uid == uid).ok_or("no_item")?;
+        let name = self.bag[pos].name.clone();
+        if let Some((ttab, tx, ty)) = target {
+            if ttab >= STORE_BOX_TABS {
+                return Err("invalid_tab");
+            }
+            if let Some(dst_idx) = Self::find_stack_target(&self.store_box, ttab, tx, ty, None, &self.bag[pos]) {
+                let space = POTION_MAX_STACK.saturating_sub(self.store_box[dst_idx].count);
+                let transfer = space.min(self.bag[pos].count);
+                self.store_box[dst_idx].count += transfer;
+                self.bag[pos].count -= transfer;
+                if self.bag[pos].count == 0 {
+                    self.bag.remove(pos);
+                }
+                return Ok(name);
+            }
+        } else if self.bag[pos].is_stackable() {
+            for dst in &mut self.store_box {
+                if self.bag[pos].count == 0 {
+                    break;
+                }
+                if dst.can_stack_with(&self.bag[pos]) && dst.count < POTION_MAX_STACK {
+                    let add = (POTION_MAX_STACK - dst.count).min(self.bag[pos].count);
+                    dst.count += add;
+                    self.bag[pos].count -= add;
+                }
+            }
+            if self.bag[pos].count == 0 {
+                self.bag.remove(pos);
+                return Ok(name);
+            }
+        }
         let (w, h) = self.bag[pos].dims();
         let (tab, gx, gy) = match target {
             Some((ttab, tx, ty)) => {
-                if ttab >= STORE_BOX_TABS {
-                    return Err("invalid_tab");
-                }
                 if !grid_can_place(
                     &self.store_box,
                     ttab,
@@ -1044,7 +1528,6 @@ impl CharacterStats {
             .ok_or("box_full")?,
         };
         let mut item = self.bag.remove(pos);
-        let name = item.name.clone();
         item.grid_tab = tab;
         item.grid_x = gx;
         item.grid_y = gy;
@@ -1060,12 +1543,40 @@ impl CharacterStats {
         grid_ensure_all_placed(&mut self.bag, BAG_TABS, BAG_GRID_W, BAG_GRID_H);
         grid_ensure_all_placed(&mut self.store_box, STORE_BOX_TABS, STORE_BOX_GRID_W, STORE_BOX_GRID_H);
         let pos = self.store_box.iter().position(|i| i.uid == uid).ok_or("no_item")?;
+        let name = self.store_box[pos].name.clone();
+        if let Some((ttab, tx, ty)) = target {
+            if ttab >= BAG_TABS {
+                return Err("invalid_tab");
+            }
+            if let Some(dst_idx) = Self::find_stack_target(&self.bag, ttab, tx, ty, None, &self.store_box[pos]) {
+                let space = POTION_MAX_STACK.saturating_sub(self.bag[dst_idx].count);
+                let transfer = space.min(self.store_box[pos].count);
+                self.bag[dst_idx].count += transfer;
+                self.store_box[pos].count -= transfer;
+                if self.store_box[pos].count == 0 {
+                    self.store_box.remove(pos);
+                }
+                return Ok(name);
+            }
+        } else if self.store_box[pos].is_stackable() {
+            for dst in &mut self.bag {
+                if self.store_box[pos].count == 0 {
+                    break;
+                }
+                if dst.can_stack_with(&self.store_box[pos]) && dst.count < POTION_MAX_STACK {
+                    let add = (POTION_MAX_STACK - dst.count).min(self.store_box[pos].count);
+                    dst.count += add;
+                    self.store_box[pos].count -= add;
+                }
+            }
+            if self.store_box[pos].count == 0 {
+                self.store_box.remove(pos);
+                return Ok(name);
+            }
+        }
         let (w, h) = self.store_box[pos].dims();
         let (tab, gx, gy) = match target {
             Some((ttab, tx, ty)) => {
-                if ttab >= BAG_TABS {
-                    return Err("invalid_tab");
-                }
                 if !grid_can_place(
                     &self.bag,
                     ttab,
@@ -1094,7 +1605,6 @@ impl CharacterStats {
             .ok_or("bag_full")?,
         };
         let mut item = self.store_box.remove(pos);
-        let name = item.name.clone();
         item.grid_tab = tab;
         item.grid_x = gx;
         item.grid_y = gy;
@@ -1108,6 +1618,16 @@ impl CharacterStats {
         }
         grid_ensure_all_placed(&mut self.store_box, STORE_BOX_TABS, STORE_BOX_GRID_W, STORE_BOX_GRID_H);
         let idx = self.store_box.iter().position(|i| i.uid == uid).ok_or("no_item")?;
+        if let Some(dst_idx) = Self::find_stack_target(&self.store_box, tab, gx, gy, Some(uid), &self.store_box[idx]) {
+            let space = POTION_MAX_STACK.saturating_sub(self.store_box[dst_idx].count);
+            let transfer = space.min(self.store_box[idx].count);
+            self.store_box[dst_idx].count += transfer;
+            self.store_box[idx].count -= transfer;
+            if self.store_box[idx].count == 0 {
+                self.store_box.remove(idx);
+            }
+            return Ok(());
+        }
         let (w, h) = self.store_box[idx].dims();
         if !grid_can_place(
             &self.store_box,
@@ -1126,6 +1646,47 @@ impl CharacterStats {
         self.store_box[idx].grid_x = gx;
         self.store_box[idx].grid_y = gy;
         Ok(())
+    }
+
+    pub fn split_in_store_box(
+        &mut self,
+        uid: u32,
+        split_qty: u16,
+        next_uid: &mut impl FnMut() -> u32,
+    ) -> Result<u32, &'static str> {
+        grid_ensure_all_placed(&mut self.store_box, STORE_BOX_TABS, STORE_BOX_GRID_W, STORE_BOX_GRID_H);
+        let idx = self.store_box.iter().position(|i| i.uid == uid).ok_or("no_item")?;
+        if !self.store_box[idx].is_stackable() {
+            return Err("not_stackable");
+        }
+        let cur = self.store_box[idx].count;
+        if cur <= 1 || split_qty == 0 || split_qty >= cur {
+            return Err("bad_qty");
+        }
+        let (w, h) = self.store_box[idx].dims();
+        let pref_tab = Some(self.store_box[idx].grid_tab);
+        let Some((tab, gx, gy)) = grid_find_first_fit(
+            &self.store_box,
+            STORE_BOX_TABS,
+            pref_tab,
+            STORE_BOX_GRID_W,
+            STORE_BOX_GRID_H,
+            w,
+            h,
+            None,
+        ) else {
+            return Err("box_full");
+        };
+        self.store_box[idx].count -= split_qty;
+        let mut split_item = self.store_box[idx].clone();
+        let new_uid = next_uid();
+        split_item.uid = new_uid;
+        split_item.count = split_qty;
+        split_item.grid_tab = tab;
+        split_item.grid_x = gx;
+        split_item.grid_y = gy;
+        self.store_box.push(split_item);
+        Ok(new_uid)
     }
 
     pub fn equip_from_bag(&mut self, uid: u32, tables: &PlayerTables) -> Result<String, &'static str> {
@@ -1391,11 +1952,41 @@ impl CharacterStats {
             .sum()
     }
 
+    pub fn bag_genre_count(&self, genre: u8) -> i32 {
+        self.bag
+            .iter()
+            .filter(|i| i.genre == genre)
+            .map(|i| i.count as i32)
+            .sum()
+    }
+
+    pub fn consume_bag_genre(&mut self, genre: u8) -> bool {
+        let Some((idx, _)) = self
+            .bag
+            .iter()
+            .enumerate()
+            .filter(|(_, i)| i.genre == genre && i.count > 0)
+            .min_by_key(|(_, i)| i.count)
+        else {
+            return false;
+        };
+        if self.bag[idx].count <= 1 {
+            self.bag.remove(idx);
+        } else {
+            self.bag[idx].count -= 1;
+        }
+        true
+    }
+
     pub fn quick_potion_count(&self, slot_idx: usize) -> i32 {
         self.quick_potions
             .get(slot_idx)
             .and_then(|o| *o)
-            .map(|q| self.potion_count(q.detail, q.level))
+            .map(|q| match q.genre {
+                ITEM_GENRE_MEDICINE => self.potion_count(q.detail, q.level),
+                ITEM_GENRE_TOWNPORTAL => self.bag_genre_count(ITEM_GENRE_TOWNPORTAL),
+                _ => 0,
+            })
             .unwrap_or(0)
     }
 
@@ -1450,7 +2041,7 @@ impl CharacterStats {
         if detail <= 2 {
             let slot_idx = detail as usize;
             if self.quick_potions[slot_idx].is_none() || self.quick_potion_count(slot_idx) == 0 {
-                self.quick_potions[slot_idx] = Some(QuickPotionRef { detail, level });
+                self.quick_potions[slot_idx] = Some(QuickPotionRef { genre: ITEM_GENRE_MEDICINE, detail, level });
             }
         }
         Ok(tpl)
@@ -1677,7 +2268,8 @@ impl CharacterStats {
         };
         let qpot = |opt: Option<QuickPotionRef>| -> String {
             match opt {
-                Some(q) => format!("{}:{}", q.detail, q.level),
+                Some(q) if q.genre == ITEM_GENRE_MEDICINE => format!("{}:{}", q.detail, q.level),
+                Some(q) => format!("{}:{}:{}", q.genre, q.detail, q.level),
                 None => "none".to_string(),
             }
         };
@@ -1750,6 +2342,49 @@ mod tests {
     fn load_tables() -> Option<PlayerTables> {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/server");
         DataRoot::open(path).ok().map(|r| PlayerTables::load(&r))
+    }
+
+    #[test]
+    fn leadership_table_matches_level_lead_exp() {
+        let Some(tables) = load_tables() else { return };
+        assert_eq!(tables.lead_member_count(1), 3);
+        assert_eq!(tables.lead_member_count(5), 3);
+        assert_eq!(tables.lead_member_count(6), 4);
+        assert_eq!(tables.lead_member_count(12), 5);
+        assert_eq!(tables.lead_member_count(19), 6);
+        assert_eq!(tables.lead_member_count(27), 7);
+        assert_eq!(tables.lead_member_count(100), 7);
+        // Out of range falls back to 1 (KTeamLeadExp::GetMemNumFromLevel).
+        assert_eq!(tables.lead_member_count(0), 1);
+        assert_eq!(tables.lead_threshold(1), 100);
+        assert_eq!(tables.lead_threshold(100), 4_139_977_600);
+        assert_eq!(tables.lead_exp_share, [25; 5]);
+    }
+
+    #[test]
+    fn add_lead_exp_levels_up_like_kplayer_add_lead_exp() {
+        let Some(tables) = load_tables() else { return };
+        let mut stats = CharacterStats::new_wood(&tables);
+        assert_eq!((stats.lead_level, stats.lead_exp), (1, 0));
+        assert!(stats.add_lead_exp(99, &tables));
+        assert_eq!((stats.lead_level, stats.lead_exp), (1, 99));
+        assert!(stats.add_lead_exp(1, &tables));
+        assert_eq!(stats.lead_level, 2);
+        // One big gain skips several levels: 18_000 is the level-6 threshold.
+        stats.add_lead_exp(18_000 - 100, &tables);
+        assert_eq!((stats.lead_level, stats.lead_exp), (7, 18_000));
+        stats.add_lead_exp(10_000_000_000, &tables);
+        assert_eq!(stats.lead_level, 100);
+        // Max level: no more gain.
+        let before = stats.lead_exp;
+        assert!(!stats.add_lead_exp(5, &tables));
+        assert_eq!(stats.lead_exp, before);
+        // Dead role gains nothing.
+        let mut dead = CharacterStats::new_wood(&tables);
+        dead.life = 0;
+        assert!(!dead.add_lead_exp(500, &tables));
+        assert_eq!((dead.lead_level, dead.lead_exp), (1, 0));
+        assert!(!dead.add_lead_exp(0, &tables));
     }
 
     #[test]
@@ -2409,5 +3044,122 @@ mod tests {
         assert_eq!(stats.damage_min(), 20 / 5 + 1);
         assert_eq!(stats.mana_max, 38);
         assert!(stats.stat_line(&tables).contains("eng=25 "));
+    }
+
+    #[test]
+    fn split_skill_damage_distinguishes_inner_and_outer_skills() {
+        let root = DataRoot::open(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/server"))
+            .expect("open server DataRoot");
+        let tables = PlayerTables::load(&root);
+        // Độc Sa chưởng (63): inner/elemental poison skill (IsPhysical=0)
+        let inner_def = tables.skill_def(63);
+        // Huyết Đao Độc Sát (65): outer poison skill (IsPhysical=1)
+        let outer_def = tables.skill_def(65);
+        // Ngũ Độc Chưởng Pháp (62): inner palm passive/martial art (IsPhysical=0)
+        let palm_def = tables.skill_def(62).expect("skill 62");
+        assert!(!palm_def.is_outer_attack(), "Ngũ Độc Chưởng Pháp (62) must be inner");
+
+        let ev_inner = SkillDef::evaluate_skill_damage(&root, inner_def, 63, 100, 5, 42);
+        let ev_outer = SkillDef::evaluate_skill_damage(&root, outer_def, 65, 100, 5, 42);
+
+        assert_eq!(ev_inner.elem, Some(SkillElement::Poison));
+        assert_eq!(ev_outer.elem, Some(SkillElement::Poison));
+        assert!(!ev_inner.is_outer);
+        assert!(ev_outer.is_outer);
+        assert_eq!(ev_inner.phys_dmg, 0, "inner skill should not scale outer physical weapon damage");
+        assert!(ev_outer.phys_dmg > 0, "outer skill should scale physical weapon damage");
+        assert!(ev_inner.elem_dmg > 0 && ev_outer.elem_dmg > 0);
+        // In SHXT 2006 wudu.lua (`dusha_zhang`), poisondamage_v interpolates from {1,2} to {20,26} => floor(2 + 24*4/19) = 7 at lv.5
+        assert_eq!(ev_inner.poison_dmg, 7);
+
+        let mut npc = crate::combat::NpcInstance {
+            id: 1,
+            world: 1,
+            template: 0,
+            name: "TestNpc".into(),
+            base_name: "TestNpc".into(),
+            script: String::new(),
+            kind: 0,
+            level: 10,
+            elite: 0,
+            can_be_gold: false,
+            gold_type: None,
+            cur_frame: 0,
+            spawn_x: 0,
+            spawn_y: 0,
+            x: 0,
+            y: 0,
+            hp: 1000,
+            hp_max: 1000,
+            exp: 0,
+            ar: 0,
+            def: 0,
+            min_dmg: 0,
+            max_dmg: 0,
+            walk_speed: 0,
+            ai_mode: 4,
+            vision_radius: 400,
+            active_radius: 700,
+            phys_res: 80,
+            fire_res: 0,
+            cold_res: 0,
+            light_res: 0,
+            poison_res: 0,
+            base_hp_max: 1000,
+            base_exp: 0,
+            base_ar: 0,
+            base_def: 0,
+            base_min_dmg: 0,
+            base_max_dmg: 0,
+            base_walk_speed: 0,
+            base_has_drops: false,
+            revive_ticks: 960,
+            has_drops: false,
+            drop_rate_file: String::new(),
+            state: crate::combat::NpcState::Stand,
+            aggro: None,
+            next_attack_tick: 0,
+            patrol_target: None,
+            next_patrol_tick: 0,
+            slow_until: 0,
+            stun_until: 0,
+            poison_ticks: 0,
+            poison_dmg: 0,
+            next_poison_tick: 0,
+            poison_interval: 0,
+        };
+
+        // High physical resistance (80%) penalizes outer physical skill while inner poison skill keeps full poison channel
+        let dmg_inner = npc.apply_split_resist(ev_inner.phys_dmg, ev_inner.elem_dmg, ev_inner.elem);
+        let dmg_outer = npc.apply_split_resist(ev_outer.phys_dmg, ev_outer.elem_dmg, ev_outer.elem);
+        assert!(dmg_inner > 0 && dmg_outer > 0);
+
+        npc.phys_res = 0;
+        npc.poison_res = 80;
+        let dmg_inner_high_pois_res = npc.apply_split_resist(ev_inner.phys_dmg, ev_inner.elem_dmg, ev_inner.elem);
+        assert!(dmg_inner_high_pois_res < dmg_inner);
+    }
+
+    #[test]
+    fn missles_txt_aoe_matches_wudu_dusha_vs_u_minh_and_chu_cap() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/server");
+        let Ok(root) = DataRoot::open(path) else { return };
+        let tables = PlayerTables::load(&root);
+
+        let dusha = tables.skills.get(&63).expect("skill 63 Độc Sa Chưởng");
+        assert_eq!(dusha.missle_dmg_range, 1);
+        assert!(!dusha.missle_is_range_dmg);
+        assert!(dusha.missle_col_vanish);
+        assert_eq!(dusha.aoe_radius(), 0.0, "Độc Sa Chưởng is single-target");
+
+        let u_minh = tables.skills.get(&68).expect("skill 68 U Minh Khô Lâu");
+        assert_eq!(u_minh.missle_dmg_range, 1);
+        assert!(!u_minh.missle_is_range_dmg);
+
+        let chu_cap = tables.skills.get(&74).expect("skill 74 Chu Cáp Thanh Minh");
+        assert_eq!(chu_cap.missle_dmg_range, 2);
+        assert!(chu_cap.missle_is_range_dmg);
+        assert_eq!(chu_cap.child_skill_num, 2);
+        assert!(chu_cap.aoe_radius() > 0.0, "Chu Cáp Thanh Minh has DmgRange=2 & IsRangeDmg=true in SHXT 2006");
     }
 }

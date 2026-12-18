@@ -1,26 +1,41 @@
-Ãû³Æ	µÀ¾ßÖÖÀà	¾ßÌåÀà±ğ	ÏêÏ¸Àà±ğ	¶¯»­ÎÄ¼şÃû	¶ÔÓ¦Îï¼şË÷Òı	¿í¶È	¸ß¶È	ËµÃ÷ÎÄ×Ö	ÎåĞĞÊôĞÔ	¼Û¸ñ	µÈ¼¶	ÊÇ·ñµş·Å	Ò©Æ·ÊôĞÔ1	ÊôĞÔ1ÊıÖµ	ÊôĞÔ1Ê±¼ä(ÓÎÏ·Ñ­»·Êı£©	Ò©Æ·ÊôĞÔ2	ÊôĞÔ2ÊıÖµ	ÊôĞÔ2Ê±¼ä	Ò©Æ·ÊôĞÔ3	ÊôĞÔ3ÊıÖµ	ÊôĞÔ3Ê±¼ä	Ò©Æ·ÊôĞÔ4	ÊôĞÔ4ÊıÖµ	ÊôĞÔ4Ê±¼ä	Ò©Æ·ÊôĞÔ5	ÊôĞÔ5ÊıÖµ	ÊôĞÔ5Ê±¼ä
-½ğ´´Ò©£¨Ğ¡£©	1	0	0	\spr\item\medecine\obj-potion01.spr	18	1	1	×îÆÕÍ¨µÄÁÆÉËÒ©£¬Ö»ÓĞÖ¹ÑªµÄĞ§¹û¡£		50	1	0	153	10	100												
-½ğ´´Ò©£¨ÖĞ£©	1	0	0	\spr\item\medecine\obj-potion01.spr	18	1	1	ÆÕÍ¨µÄÁÆÉËÒ©£¬ÓĞÖ¹ÑªÉú¼¡µÄĞ§¹û¡£		100	2	0	153	25	100												
-½ğ´´Ò©£¨´ó£©	1	0	0	\spr\item\medecine\obj-potion02.spr	307	1	1	²»´íµÄÁÆÉËÒ©£¬Ö¹ÑªÉú¼¡£¬È¥ÓÙÒæÑª¡£		500	3	0	153	25	200												
-»ØÌìµ¤	1	0	0	\spr\item\medecine\obj-potion02.spr	307	1	1	Ç¿Ğ§ÁÆÉËÒ©£¬ÖÎÁÆÄÚÍâ³öÑª£¬Ğø¶Ï½Ó¹Ç¡£		1000	4	0	153	50	200												
-¾Å×ª»¹»êµ¤	1	0	0	\spr\item\medecine\obj-potion03.spr	310	1	1	ÁÆÉËÊ¥Ò©£¬ÆğËÀ»ØÉú¡£ÉúÃü»Ö¸´9999µã¡£		2000	5	0	153	500	100												
-ÄıÉñµ¤£¨Ğ¡£©	1	1	0	\spr\item\medecine\obj-potion06.spr	20	1	1	×îÆÕÍ¨µÄ²¹Ò©£¬¿É»Ø¸´ÉÙÁ¿ÄÚÁ¦¡£		50	1	0	154	5	200												
-ÄıÉñµ¤£¨ÖĞ£©	1	1	0	\spr\item\medecine\obj-potion06.spr	20	1	1	ÆÕÍ¨µÄ²¹Ò©£¬¿É»Ø¸´Ò»Ğ©ÄÚÁ¦¡£		100	2	0	154	10	200												
-ÄıÉñµ¤£¨´ó£©	1	1	0	\spr\item\medecine\obj-potion07.spr	309	1	1	ÆÕÍ¨µÄ²¹Ò©£¬¿É»Ø¸´²»ÉÙÄÚÁ¦¡£		500	3	0	154	20	250												
-´ó²¹É¢	1	1	0	\spr\item\medecine\obj-potion07.spr	309	1	1	Ç¿Ğ§µÄ²¹Ò©£¬¿É»Ø¸´ºÜ¶àÄÚÁ¦¡£		1000	4	0	154	50	200												
-Ê×ÎÚ»¹Éñµ¤	1	1	0	\spr\item\medecine\obj-potion08.spr	312	1	1	´ó²¹ÉñÒ©£¬¿É»Ø¸´ÄÚÁ¦9999µã¡£		2000	5	0	154	500	100												
-³ĞÏÉÃÛ£¨Ğ¡£©	1	2	0	\spr\item\medecine\obj-potion11.spr	19	1	1	Í¬Ê±»Ö¸´ÉÙÁ¿µÄÉúÃüÓëÄÚÁ¦¡£		80	1	0	153	10	100	154	6	100									
-³ĞÏÉÃÛ£¨ÖĞ£©	1	2	0	\spr\item\medecine\obj-potion11.spr	19	1	1	Í¬Ê±»Ö¸´Ò»¶¨µÄÉúÃüÓëÄÚÁ¦¡£		150	2	0	153	25	100	154	6	250									
-³ĞÏÉÃÛ£¨´ó£©	1	2	0	\spr\item\medecine\obj-potion12.spr	308	1	1	Í¬Ê±»Ö¸´²»ÉÙµÄÉúÃüÓëÄÚÁ¦¡£		750	3	0	153	25	200	154	15	200									
-ÆßÇÉ²¹ĞÄµ¤	1	2	0	\spr\item\medecine\obj-potion12.spr	308	1	1	Í¬Ê±»Ö¸´´óÁ¿µÄÉúÃüÓëÄÚÁ¦¡£		1500	4	0	153	50	200	154	30	200									
-Îå»¨ÓñÂ¶Íè	1	2	0	\spr\item\medecine\obj-potion13.spr	311	1	1	ÏÉ·½ÉñÒ©£¬ÄÜÍ¬Ê±½«ÉúÃüÄÚÁ¦ÍêÈ«»Ö¸´¡£		3000	5	0	153	500	100	154	500	100									
-Èı»¨É¢	1	3	0	\spr\item\medecine\obj-potion16.spr	19	1	1	ÆÕÍ¨²¹Ò©£¬ÄÜ»Ö¸´1000µãµÄÌåÁ¦¡£		50	1	0	95	50	200			
-Èı»¨É¢	1	3	0	\spr\item\medecine\obj-potion16.spr	19	1	1	ÆÕÍ¨²¹Ò©£¬ÄÜ»Ö¸´1000µãµÄÌåÁ¦¡£		50	2	0	95	50	200			
-ÔÂ±ı	1	3	0	\spr\item\special\ÔÂ±ı.spr	329	1	1	¿ìÒª±äÖÊµÄË«»ÆÁ«ÈØÔÂ±ı£¬³ÔÆğÀ´Î¶µÀ¹Ö¹ÖµÄ¡£		88	3	0	153	100	100	154	100	100
-È«¹ûÍè	1	3	0	\spr\item\medecine\obj-potion17.spr	19	1	1	²»´íµÄ²¹Ò©£¬ÄÜ»Ö¸´5000ÌåÁ¦¡£		100	4	0	95	200	200			
-È«¹ûÍè	1	3	0	\spr\item\medecine\obj-potion17.spr	19	1	1	²»´íµÄ²¹Ò©£¬ÄÜ»Ö¸´5000ÌåÁ¦¡£		100	5	0	95	200	200			
-ÇàÅ£½â¶¾É¢	1	4	0	\spr\item\medecine\obj-potion23.spr	19	1	1	¼òµ¥µÄ½â¶¾Ò©£¬×÷ÓÃÎ¢Ğ¡¡£		10	1	0	109	2	200			
-Ş½ÏãÕıÆøÍè	1	4	0	\spr\item\medecine\obj-potion24.spr	19	1	1	ÉÔÎ¢ÓĞµã×÷ÓÃµÄ½â¶¾Ò©¡£		20	2	0	109	5	200			
-ÈıË³É¢	1	4	0	\spr\item\medecine\obj-potion25.spr	19	1	1	ÓĞ²»´íĞ§¹ûµÄ½â¶¾Ò©¡£		50	3	0	109	10	200			
-ÒøÇÌÈ¥¶¾µ¤	1	4	0	\spr\item\medecine\obj-potion26.spr	19	1	1	ÓĞºÜºÃµÄ½â¶¾Ğ§¹û¡£		100	4	0	109	20	200			
-ÁúÑÓ»¯¶¾µ¤	1	4	0	\spr\item\medecine\obj-potion27.spr	19	1	1	ÎŞ¶¾²»ÄÜ½â¡£		200	5	0	109	100	200			
+ï»¿åç§°	é“å…·ç§ç±»	å…·ä½“ç±»åˆ«	è¯¦ç»†ç±»åˆ«	åŠ¨ç”»æ–‡ä»¶å	å¯¹åº”ç‰©ä»¶ç´¢å¼•	å®½åº¦	é«˜åº¦	è¯´æ˜æ–‡å­—	äº”è¡Œå±æ€§	ä»·æ ¼	ç­‰çº§	æ˜¯å¦å æ”¾	è¯å“å±æ€§1	å±æ€§1æ•°å€¼	å±æ€§1æ—¶é—´(æ¸¸æˆå¾ªç¯æ•°ï¼‰	è¯å“å±æ€§2	å±æ€§2æ•°å€¼	å±æ€§2æ—¶é—´	è¯å“å±æ€§3	å±æ€§3æ•°å€¼	å±æ€§3æ—¶é—´	è¯å“å±æ€§4	å±æ€§4æ•°å€¼	å±æ€§4æ—¶é—´	è¯å“å±æ€§5	å±æ€§5æ•°å€¼	å±æ€§5æ—¶é—´
+Kim SÃ¡ng DÆ°á»£c(Tiá»ƒu )	1	0	0	\spr\item\medecine\obj-potion01.spr	18	1	1	Loáº¡i dÆ°á»£c liá»‡u trá»‹ thÆ°Æ¡ng thÃ´ng thÆ°á»ng, chá»‰ cÃ³ hiá»‡u quáº£ cáº§m mÃ¡u. 		50	1	0	153	10	100												
+Kim SÃ¡ng DÆ°á»£c(Trung)	1	0	0	\spr\item\medecine\obj-potion01.spr	18	1	1	Loáº¡i dÆ°á»£c liá»‡u trá»‹ thÆ°Æ¡ng thÃ´ng thÆ°á»ng, phá»¥c há»“i váº¿t thÆ°Æ¡ng, mÃ¡u huyáº¿t lÆ°u thÃ´ng. 		100	2	0	153	25	100												
+Kim SÃ¡ng DÆ°á»£c(Äáº¡i )	1	0	0	\spr\item\medecine\obj-potion02.spr	307	1	1	Trá»‹ thÆ°Æ¡ng ráº¥t hiá»‡u quáº£, phá»¥c há»“i váº¿t thÆ°Æ¡ng, mÃ¡u huyáº¿t lÆ°u thÃ´ng. 		250	3	0	153	25	200												
+Há»“i ThiÃªn Äan	1	0	0	\spr\item\medecine\obj-potion02.spr	307	1	1	Tháº§n dÆ°á»£c trá»‹ thÆ°Æ¡ng, trá»‹ liá»‡u ná»™i ngoáº¡i xuáº¥t huyáº¿t, hÃ n ná»‘i xÆ°Æ¡ng cá»‘t. 		500	4	0	153	50	200												
+Cá»­u Chuyá»ƒn HoÃ n Há»“n Äan	1	0	0	\spr\item\medecine\obj-potion03.spr	310	1	1	Tháº§n dÆ°á»£c trá»‹ thÆ°Æ¡ng, cáº£i tá»­ hoÃ n sinh, phá»¥c há»“i sinh má»‡nh 5000 Ä‘iá»ƒm.		2000	5	0	153	500	100												
+NgÆ°ng Tháº§n Äan(Tiá»ƒu )	1	1	0	\spr\item\medecine\obj-potion06.spr	20	1	1	Loáº¡i bá»• dÆ°á»£c thÃ´ng thÆ°á»ng, cÃ³ thá»ƒ phá»¥c há»“i chÃºt Ã­t ná»™i lá»±c. 		50	1	0	154	5	200												
+NgÆ°ng Tháº§n Äan(Trung)	1	1	0	\spr\item\medecine\obj-potion06.spr	20	1	1	Loáº¡i bá»• dÆ°á»£c thÃ´ng thÆ°á»ng, cÃ³ thá»ƒ há»“i phá»¥c má»™t chÃºt ná»™i lá»±c. 		100	2	0	154	10	200												
+NgÆ°ng Tháº§n Äan(Äáº¡i )	1	1	0	\spr\item\medecine\obj-potion07.spr	309	1	1	Loáº¡i tháº§n dÆ°á»£c thÃ´ng thÆ°á»ng, cÃ³ thá»ƒ há»“i phá»¥c khÃ´ng Ã­t ná»™i lá»±c. 		250	3	0	154	20	250												
+Äáº¡i Bá»• TÃ¡n 	1	1	0	\spr\item\medecine\obj-potion07.spr	309	1	1	Loáº¡i bá»• dÆ°á»£c cÃ´ng hiá»‡u, cÃ³ thá»ƒ há»“i phá»¥c ráº¥t nhiá»u ná»™i lá»±c. 		500	4	0	154	50	200												
+Thá»§ Ã” HoÃ n tháº§n Ä‘Æ¡n	1	1	0	\spr\item\medecine\obj-potion08.spr	312	1	1	Äáº¡i bá»• tháº§n dÆ°á»£c, cÃ³ thá»ƒ phá»¥c há»“i ná»™i lá»±c 5000 Ä‘iá»ƒm.		2000	5	0	154	500	100												
+Thá»«a TiÃªn Máº­t(Tiá»ƒu )	1	2	0	\spr\item\medecine\obj-potion11.spr	19	1	1	Phá»¥c há»“i Ä‘á»“ng thá»i má»™t Ã­t sinh má»‡nh vÃ  ná»™i lá»±c. 		80	1	0	153	10	100	154	6	100									
+Thá»«a TiÃªn Máº­t(Trung)	1	2	0	\spr\item\medecine\obj-potion11.spr	19	1	1	Phá»¥c há»“i Ä‘á»“ng thá»i sinh má»‡nh vÃ  ná»™i lá»±c. 		150	2	0	153	25	100	154	6	250									
+Thá»«a TiÃªn Máº­t(Äáº¡i )	1	2	0	\spr\item\medecine\obj-potion12.spr	308	1	1	Phá»¥c há»“i Ä‘á»“ng thá»i khÃ´ng Ã­t sinh má»‡nh vÃ  ná»™i lá»±c. 		375	3	0	153	25	200	154	15	200									
+Tháº¥t Khiáº¿u Bá»• TÃ¢m Äan	1	2	0	\spr\item\medecine\obj-potion12.spr	308	1	1	Phá»¥c há»“i Ä‘á»“ng thá»i cáº£ sinh má»‡nh vÃ  ná»™i lá»±c. 		750	4	0	153	50	200	154	30	200									
+Trung NgÅ© Hoa Ngá»c Lá»™ hoÃ n	1	2	0	\spr\item\medecine\obj-potion13.spr	311	1	1	Má»™t loáº¡i tháº§n dÆ°á»£c, phá»¥c há»“i cáº£ sinh má»‡nh vÃ  ná»™i lá»±c. 		3000	5	0	153	500	100	154	500	100									
+Tam Hoa TÃ¡n 	1	3	0	\spr\item\medecine\obj-potion16.spr	19	1	1	Bá»• dÆ°á»£c thÃ´ng thÆ°á»ng, cÃ³ thá»ƒ há»“i phá»¥c 1000 má»™t Ã­t thá»ƒ lá»±c.		50	1	0	95	50	200												
+é¸¡è…¿	1	3	0	\spr\item\questkey\taskobj106.spr	41	1	1	ä¸€æ”¯é¸¡è…¿ï¼Œèƒ½è¡¥å……æ°”è¡€ã€‚		50	2	0	153	500	100												
+BÃ¡nh Trung thu biáº¿n cháº¥t	1	3	0	\spr\item\special\æœˆé¥¼.spr	329	1	1	BÃ¡nh Trung thu biáº¿n cháº¥t, Äƒn vÃ o sáº½ Ä‘au bá»¥ng.		50	3	0	153	-10	100	154	-10	100									
+ToÃ n Quáº£ hoÃ n	1	3	0	\spr\item\medecine\obj-potion17.spr	19	1	1	Bá»• dÆ°á»£c Ä‘áº·c hiá»‡u, cÃ³ thá»ƒ há»“i phá»¥c 5000 Thá»ƒ lá»±c.		100	4	0	95	200	200												
+ToÃ n Quáº£ hoÃ n	1	3	0	\spr\item\medecine\obj-potion17.spr	19	1	1	Bá»• dÆ°á»£c Ä‘áº·c hiá»‡u, cÃ³ thá»ƒ há»“i phá»¥c 5000 Thá»ƒ lá»±c.		100	5	0	95	200	200												
+Thanh NgÆ°u giáº£i Äá»™c TÃ¡n 	1	4	0	\spr\item\medecine\obj-potion23.spr	19	1	1	Loáº¡i thuá»‘c giáº£i Ä‘á»™c thÃ´ng thÆ°á»ng, TÃ¡c dá»¥ng khÃ´ng cao. 		10	1	0	109	100	200												
+Hoáº¯c HÆ°Æ¡ng ChÃ­nh khÃ­ hoÃ n	1	4	0	\spr\item\medecine\obj-potion24.spr	19	1	1	Chá»‰ cÃ³ chÃºt Ã­t tÃ¡c dá»¥ng giáº£i Ä‘á»™c		20	2	0	109	200	200												
+Tam Thuáº­n tÃ¡n	1	4	0	\spr\item\medecine\obj-potion25.spr	19	1	1	Giáº£i Ä‘á»™c ráº¥t tuyá»‡t hiá»‡u. 		50	3	0	109	400	200												
+NgÃ¢n Kiá»u Khá»© Äá»™c Äan	1	4	0	\spr\item\medecine\obj-potion26.spr	19	1	1	Kháº£ nÄƒng giáº£i Ä‘á»™c ráº¥t hiá»‡u quáº£. 		100	4	0	109	800	200												
+Long DiÃªn HÃ³a Äá»™c Äan	1	4	0	\spr\item\medecine\obj-potion27.spr	19	1	1	Giáº£i Ä‘á»™c ráº¥t hiá»‡u quáº£		200	5	0	109	1200	200												
+TrÆ°á»ng thá» hoÃ n	1	5	0	\spr\item\medecine\obj-potion15.spr	19	1	1	5åˆ†é’Ÿå†…ï¼Œç”Ÿå‘½ä¸Šé™å¢åŠ 500ç‚¹ã€‚		5	1	0	85	500	6000												
+Gia BÃ o hoÃ n	1	5	0	\spr\item\medecine\obj-potion15.spr	19	1	1	5åˆ†é’Ÿå†…ï¼Œç§»åŠ¨é€Ÿåº¦åŠ å¿«20%ã€‚		5	2	0	111	20	6000												
+Äáº¡i lá»±c hoÃ n	1	5	0	\spr\item\medecine\obj-potion15.spr	19	1	1	5åˆ†é’Ÿå†…ï¼Œç‰©åŠ›æ”»å‡»å¢åŠ 100ç‚¹ã€‚		5	3	0	121	100	6000												
+Cao Thiá»ƒm hoÃ n	1	5	0	\spr\item\medecine\obj-potion15.spr	19	1	1	5åˆ†é’Ÿå†…ï¼Œé—ªé¿ç‡æé«˜500ç‚¹ã€‚		5	4	0	150	500	6000												
+Cao Trung hoÃ n	1	5	0	\spr\item\medecine\obj-potion15.spr	19	1	1	5åˆ†é’Ÿå†…ï¼Œå‘½ä¸­ç‡æé«˜500ç‚¹ã€‚		5	5	0	166	500	6000												
+Phi Tá»‘c hoÃ n	1	6	0	\spr\item\medecine\obj-potion15.spr	19	1	1	5åˆ†é’Ÿå†…ï¼Œæ”»å‡»é€Ÿåº¦å¢åŠ 50%ã€‚		5	1	0	115	50	6000												
+PhÃ²ng bÄƒng hoÃ n	1	6	0	\spr\item\medecine\obj-potion15.spr	19	1	1	5åˆ†é’Ÿå†…ï¼Œå†°é˜²å¾¡æé«˜50%ã€‚		5	2	0	105	50	6000												
+PhÃ²ng sáº¥m hoÃ n	1	6	0	\spr\item\medecine\obj-potion15.spr	19	1	1	5åˆ†é’Ÿå†…ï¼Œé›·é˜²å¾¡æé«˜50%ã€‚		5	3	0	103	50	6000												
+PhÃ²ng Há»a hoÃ n	1	6	0	\spr\item\medecine\obj-potion15.spr	19	1	1	5åˆ†é’Ÿå†…ï¼Œç«é˜²å¾¡æé«˜50%ã€‚		5	4	0	102	50	6000												
+NÃ¢ng cao kháº£ nÄƒng phÃ²ng ngá»± Ä‘á»™c ná»™i trong vÃ²ng. . . phÃºt	1	6	0	\spr\item\medecine\obj-potion15.spr	19	1	1	5åˆ†é’Ÿå†…ï¼Œæ¯’é˜²å¾¡æé«˜50%ã€‚		5	5	0	101	50	6000												
+BÃ¡nh chÆ°ng nhÃ¢n tÃ¡o	1	7	0	\spr\item\questkey\taskobj400.spr	366	1	1	Sau khi Äƒn xong, sáº½ tÄƒng theo tá»«ng giÃ¢y sá»‘ lÆ°á»£ng... 1000 Huyáº¿t		100	1	0	153	500	100												
+BÃ¡nh chÆ°ng nhÃ¢n tÃ¡o	1	7	0	\spr\item\questkey\taskobj400.spr	366	1	1	Sau khi Äƒn xong, sáº½ tÄƒng theo tá»«ng giÃ¢y sá»‘ lÆ°á»£ng... 1000 Huyáº¿t		100	2	0	153	500	100												
+BÃ¡nh chÆ°ng nhÃ¢n tÃ¡o	1	7	0	\spr\item\questkey\taskobj400.spr	366	1	1	Sau khi Äƒn xong, sáº½ tÄƒng theo tá»«ng giÃ¢y sá»‘ lÆ°á»£ng... 1000 Huyáº¿t		100	3	0	153	500	100												
+BÃ¡nh chÆ°ng nhÃ¢n tÃ¡o	1	7	0	\spr\item\questkey\taskobj400.spr	366	1	1	Sau khi Äƒn xong, sáº½ tÄƒng theo tá»«ng giÃ¢y sá»‘ lÆ°á»£ng... 1000 Huyáº¿t		100	4	0	153	500	100												
+BÃ¡nh chÆ°ng nhÃ¢n tÃ¡o	1	7	0	\spr\item\questkey\taskobj400.spr	366	1	1	Sau khi Äƒn xong, sáº½ tÄƒng theo tá»«ng giÃ¢y sá»‘ lÆ°á»£ng... 1000 Huyáº¿t		100	5	0	153	500	100												

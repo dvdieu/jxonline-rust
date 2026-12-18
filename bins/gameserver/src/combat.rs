@@ -76,11 +76,16 @@ impl NpcGoldTemplateTable {
 #[derive(Clone, Debug)]
 pub struct NpcTemplate {
     pub kind: i16,
+    pub series: i32,
     pub level_script: String,
     pub params: NpcFormulaParams,
     pub walk_speed: i32,
+    pub vision_radius: i32,
+    pub active_radius: i32,
+    pub ai_mode: i32,
     pub revive_ticks: u64,
     pub has_drops: bool,
+    pub drop_rate_file: String,
 }
 
 #[derive(Default)]
@@ -103,10 +108,15 @@ impl NpcTemplateTable {
         let mut rows = Vec::with_capacity(tab.data_rows());
         for row in 2..=tab.height() {
             let kind = tab.get_int(row, "Kind", 0) as i16;
+            let series = tab.get_int(row, "Series", 0);
             let level_script = tab.get(row, "LevelScript").unwrap_or("").trim().to_string();
             let walk_speed = tab.get_int(row, "WalkSpeed", 4);
+            let vision_radius = tab.get_int(row, "VisionRadius", 400);
+            let active_radius = tab.get_int(row, "ActiveRadius", 700);
+            let ai_mode = tab.get_int(row, "AIMode", 4);
             let revive_frame = tab.get_int(row, "ReviveFrame", 0);
-            let has_drops = !tab.get(row, "DropRateFile").unwrap_or("").trim().is_empty();
+            let drop_rate_file = tab.get(row, "DropRateFile").unwrap_or("").trim().to_string();
+            let has_drops = !drop_rate_file.is_empty();
             let revive_ticks = if revive_frame > 0 {
                 (revive_frame as u64).max(180)
             } else if walk_speed == 0 {
@@ -143,11 +153,16 @@ impl NpcTemplateTable {
             };
             rows.push(NpcTemplate {
                 kind,
+                series,
                 level_script,
                 params,
                 walk_speed,
+                vision_radius,
+                active_radius,
+                ai_mode,
                 revive_ticks,
                 has_drops,
+                drop_rate_file,
             });
         }
         Self { rows }
@@ -212,6 +227,10 @@ pub struct NpcInstance {
     pub min_dmg: i32,
     pub max_dmg: i32,
     pub walk_speed: i32,
+    /// Authentic `NpcS.txt` `AIMode`: `1..=3` = aggressive (auto-aggro in `vision_radius`), `4..=6` = passive.
+    pub ai_mode: i32,
+    pub vision_radius: i32,
+    pub active_radius: i32,
     pub phys_res: i32,
     pub fire_res: i32,
     pub cold_res: i32,
@@ -227,6 +246,7 @@ pub struct NpcInstance {
     pub base_has_drops: bool,
     pub revive_ticks: u64,
     pub has_drops: bool,
+    pub drop_rate_file: String,
     pub state: NpcState,
     pub aggro: Option<String>,
     pub next_attack_tick: u64,
@@ -237,9 +257,21 @@ pub struct NpcInstance {
     pub poison_ticks: u8,
     pub poison_dmg: i32,
     pub next_poison_tick: u64,
+    pub poison_interval: u64,
 }
 
 impl NpcInstance {
+    /// Mirrors `KNpcAI::ProcessAIType01..03` (`AIMode 1..=3` actively scan for enemies within `VisionRadius`).
+    #[inline]
+    pub fn is_aggressive(&self) -> bool {
+        matches!(self.ai_mode, 1..=3)
+            && self.kind == 0
+            && self.max_dmg > 0
+            && self.walk_speed > 0
+            && self.vision_radius > 0
+            && self.active_radius > 0
+    }
+
     pub fn visible_at(&self, now: u64) -> bool {
         match self.state {
             NpcState::Dead { death_tick, revive_at } => {
@@ -261,6 +293,27 @@ impl NpcInstance {
         }
         .clamp(-100, 90);
         ((raw_dmg.max(1) as i64 * (100 - res) as i64) / 100).max(1) as i32
+    }
+
+    /// Mirrors `KNpc::ReceiveDamage` + `KNpc::CalcDamage` per channel: evaluates physical
+    /// damage against `phys_res` and elemental damage against the skill's element resistance.
+    pub fn apply_split_resist(
+        &self,
+        phys_dmg: i32,
+        elem_dmg: i32,
+        elem: Option<crate::player::SkillElement>,
+    ) -> i32 {
+        let mut total = 0i32;
+        if phys_dmg > 0 {
+            total += self.apply_resist(phys_dmg, None);
+        }
+        if elem_dmg > 0 {
+            total += match elem {
+                Some(_) => self.apply_resist(elem_dmg, elem),
+                None => self.apply_resist(elem_dmg, None),
+            };
+        }
+        total.max(1)
     }
 
     /// Mirrors `KNpcGold::RecoverBackData()` (`KNpc.cpp:1076`): revert elite/gold monster back to base stats on death.
@@ -309,7 +362,7 @@ impl NpcInstance {
 
     /// Mirrors `KNpcGold::RandChangeGold()` (`KNpc.cpp:5059`): 20% chance on revive for `bSpecialNpc` spawns.
     pub fn rand_change_gold(&mut self, seed: u64, gold_templates: &NpcGoldTemplateTable) -> bool {
-        if !self.can_be_gold || self.gold_type.is_some() || self.elite == 2 || gold_templates.is_empty() {
+        if !self.can_be_gold || self.gold_type.is_some() || gold_templates.is_empty() {
             return false;
         }
         if rng_percent(seed) >= NPC_GOLD_RATE {
@@ -326,19 +379,33 @@ impl NpcInstance {
     }
 }
 
+pub fn translate_npc_name_vi(root: &DataRoot, raw_name: &str) -> String {
+    let trimmed = raw_name.trim();
+    if trimmed.is_empty() {
+        return String::new();
+    }
+    let dict = load_npc_names_vi(root);
+    dict.get(trimmed).cloned().unwrap_or_else(|| trimmed.to_string())
+}
+
 fn load_npc_names_vi(root: &DataRoot) -> HashMap<String, String> {
     let mut out = HashMap::new();
-    let Ok(txt) = root.read_text(r"\settings\npc_names_vi.txt") else {
+    let Ok(txt) = root.read_text(r"\settings\vi_dict.tsv") else {
         return out;
     };
-    for raw in txt.lines().skip(1) {
+    for raw in txt.lines() {
         let line = raw.trim_end_matches('\r');
-        if let Some((zh, vi)) = line.split_once('\t') {
-            let zh = zh.trim();
-            let vi = vi.trim();
-            if !zh.is_empty() && !vi.is_empty() {
-                out.insert(zh.to_string(), vi.to_string());
-            }
+        let mut cols = line.splitn(3, '\t');
+        let (Some(kind), Some(zh), Some(vi)) = (cols.next(), cols.next(), cols.next()) else {
+            continue;
+        };
+        if kind.trim() != "npc" {
+            continue;
+        }
+        let zh = zh.trim();
+        let vi = vi.trim();
+        if !zh.is_empty() && !vi.is_empty() {
+            out.insert(zh.to_string(), vi.to_string());
         }
     }
     out
@@ -352,7 +419,7 @@ pub fn build_npcs(root: &DataRoot, maps: &[LoadedMap], templates: &NpcTemplateTa
     let mut next_id: u32 = 1;
 
     for map in maps {
-        let map_start = out.len();
+        let _map_start = out.len();
         for s in &map.npcs {
             let tpl = templates.get(s.template);
             let kind = if s.kind != 0 {
@@ -364,7 +431,7 @@ pub fn build_npcs(root: &DataRoot, maps: &[LoadedMap], templates: &NpcTemplateTa
             let stats = if kind == 0 {
                 *cache.entry((s.template, lv)).or_insert_with(|| {
                     if let Some(t) = tpl {
-                        eval.eval(&t.level_script, lv as i32, &t.params)
+                        eval.eval_with_series(&t.level_script, t.series, lv as i32, &t.params)
                     } else {
                         NpcComputedStats {
                             hp_max: 50,
@@ -388,7 +455,11 @@ pub fn build_npcs(root: &DataRoot, maps: &[LoadedMap], templates: &NpcTemplateTa
             };
             let resolved_name = vi_names.get(&s.name).cloned().unwrap_or_else(|| s.name.clone());
             let walk_speed = tpl.map(|t| t.walk_speed).unwrap_or(4);
+            let ai_mode = tpl.map(|t| t.ai_mode).unwrap_or(4);
+            let vision_radius = tpl.map(|t| t.vision_radius).unwrap_or(400);
+            let active_radius = tpl.map(|t| t.active_radius).unwrap_or(700);
             let has_drops = tpl.is_some_and(|t| t.has_drops);
+            let drop_rate_file = tpl.map(|t| t.drop_rate_file.clone()).unwrap_or_default();
             // Mirrors KNpcSet::Add (`KNpcSet.cpp:324`): only `bSpecialNpc` spawns get `m_cGold.SetGoldTypeAndBackData()`
             let can_be_gold = s.special && kind == 0 && walk_speed > 0 && s.script.is_empty();
             out.push(NpcInstance {
@@ -416,6 +487,9 @@ pub fn build_npcs(root: &DataRoot, maps: &[LoadedMap], templates: &NpcTemplateTa
                 min_dmg: stats.min_dmg,
                 max_dmg: stats.max_dmg,
                 walk_speed,
+                ai_mode,
+                vision_radius,
+                active_radius,
                 phys_res: 0,
                 fire_res: 0,
                 cold_res: 0,
@@ -431,6 +505,7 @@ pub fn build_npcs(root: &DataRoot, maps: &[LoadedMap], templates: &NpcTemplateTa
                 base_has_drops: has_drops,
                 revive_ticks: tpl.map(|t| t.revive_ticks).unwrap_or(960),
                 has_drops,
+                drop_rate_file,
                 state: NpcState::Stand,
                 aggro: None,
                 next_attack_tick: 0,
@@ -441,46 +516,9 @@ pub fn build_npcs(root: &DataRoot, maps: &[LoadedMap], templates: &NpcTemplateTa
                 poison_ticks: 0,
                 poison_dmg: 0,
                 next_poison_tick: 0,
+                poison_interval: 0,
             });
             next_id += 1;
-        }
-        // Promote 1-2 monsters per combat map (lv >= 12) to Boss Hoàng Kim / Thủ Lĩnh (gold, elite=2).
-        // Quái Tinh Anh (blue, elite=1) follows authentic Minh Phụng `KNpcGold`: `bSpecialNpc` spawns start
-        // as normal monsters and roll a 20% chance (`NPC_GOLD_RATE`) on each revive via `NpcGoldTemplate.txt`.
-        let boss_candidates: Vec<usize> = (map_start..out.len())
-            .filter(|&idx| {
-                let n = &out[idx];
-                n.kind == 0 && n.walk_speed > 0 && n.script.is_empty() && n.level >= 12
-            })
-            .collect();
-        if boss_candidates.len() >= 40 {
-            let mut boss_indices = HashSet::new();
-            boss_indices.insert(boss_candidates[boss_candidates.len() / 3]);
-            if boss_candidates.len() >= 140 {
-                boss_indices.insert(boss_candidates[(boss_candidates.len() * 2) / 3]);
-            }
-            for idx in boss_indices {
-                let n = &mut out[idx];
-                n.elite = 2;
-                n.can_be_gold = false;
-                if !n.name.starts_with("[Boss]") {
-                    n.name = format!("[Boss] {}", n.base_name);
-                }
-                n.hp_max = n.hp_max.saturating_mul(12).max(1200);
-                n.hp = n.hp_max;
-                n.exp = n.exp.saturating_mul(12).max(1500);
-                n.ar = n.ar.saturating_mul(3).max(1);
-                n.def = n.def.saturating_mul(3).max(1);
-                n.min_dmg = ((n.min_dmg as f32) * 1.65) as i32;
-                n.max_dmg = ((n.max_dmg as f32) * 1.65) as i32;
-                n.phys_res = 60;
-                n.fire_res = 60;
-                n.cold_res = 60;
-                n.light_res = 60;
-                n.poison_res = 60;
-                n.has_drops = true;
-                n.revive_ticks = 1800;
-            }
         }
     }
     out
@@ -519,10 +557,10 @@ pub fn scene_dist(ax: i32, ay: i32, bx: i32, by: i32) -> f64 {
 }
 
 fn walkable(obstacles: &HashMap<(i32, i32, i32), Obstacles>, world: i32, x: i32, y: i32) -> bool {
-    let ((rx, ry), cell) = locate(x, y);
+    let ((rx, ry), cell, dx, dy) = jx_data::locate_with_offset(x, y);
     obstacles
         .get(&(world, rx, ry))
-        .is_some_and(|g| !is_blocked(g, cell))
+        .is_some_and(|g| !jx_data::is_blocked_at(g, cell, dx, dy))
 }
 
 fn step_toward(
@@ -557,7 +595,28 @@ fn step_toward(
     }
 }
 
+/// Snapshot of an NPC killed by a player (direct hit, AOE splash, or Poison DoT),
+/// used by `listen::process_npc_death` so every death path runs `OnDeath`, EXP/level-up,
+/// drops, Dã Tẩu progress, and F12 quest sync uniformly (mirrors `KNpc::DeathPunish` / `KNpc.cpp:1070`).
+#[derive(Debug, Clone)]
+pub struct NpcDeathEvent {
+    pub acct: String,
+    pub npc_id: u32,
+    pub exp: i32,
+    pub npc_level: i16,
+    pub npc_elite: u8,
+    pub npc_name: String,
+    pub npc_world: i32,
+    pub npc_x: i32,
+    pub npc_y: i32,
+    pub has_drops: bool,
+    pub drop_rate_file: String,
+    pub script: String,
+    pub prev_temps: [i32; 3],
+}
+
 /// Advances all NPC state machines at 18 FPS. Lock order caller MUST keep: `accounts` -> `npcs` -> `ground_items`.
+/// Returns any NPCs killed by Poison DoT this tick so the caller can run unified death handling (`OnDeath`, drops, EXP, F12).
 pub fn tick_npcs(
     now: u64,
     accounts: &mut HashMap<String, Account>,
@@ -567,7 +626,29 @@ pub fn tick_npcs(
     next_uid: &AtomicU32,
     obstacles: &HashMap<(i32, i32, i32), Obstacles>,
     safe_zones: &HashMap<i32, HashSet<(i32, i32)>>,
-) {
+) -> Vec<NpcDeathEvent> {
+    let mut poison_deaths = Vec::new();
+    // Pre-index online combat-ready players per world so aggressive NPCs (`AIMode 1..=3`)
+    // can scan nearby targets in O(players_on_map) without scanning accounts on empty maps.
+    let mut combat_players: HashMap<i32, Vec<(String, i32, i32)>> = HashMap::new();
+    for (acct, acc) in accounts.iter() {
+        let Some(role) = acc.role.as_ref() else {
+            continue;
+        };
+        if role.stats.fight_state == 0 || role.stats.is_dead() {
+            continue;
+        }
+        let in_safe = safe_zones
+            .get(&role.world)
+            .is_some_and(|s| s.contains(&(role.x.div_euclid(32), role.y.div_euclid(32))));
+        if in_safe {
+            continue;
+        }
+        combat_players
+            .entry(role.world)
+            .or_default()
+            .push((acct.clone(), role.x, role.y));
+    }
     for npc in npcs.iter_mut() {
         match npc.state {
             NpcState::Dead { revive_at, .. } => {
@@ -583,6 +664,8 @@ pub fn tick_npcs(
                     npc.slow_until = 0;
                     npc.stun_until = 0;
                     npc.poison_ticks = 0;
+                    npc.poison_dmg = 0;
+                    npc.poison_interval = 0;
                     npc.state = NpcState::Stand;
                     let seed = now ^ ((npc.id as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15));
                     npc.rand_change_gold(seed, gold_templates);
@@ -605,15 +688,93 @@ pub fn tick_npcs(
 
         // Five-Elements Poison DoT (Độc sát)
         if npc.poison_ticks > 0 && now >= npc.next_poison_tick {
-            npc.poison_ticks -= 1;
-            npc.next_poison_tick = now + 18;
             let pdmg = npc.apply_resist(npc.poison_dmg, Some(crate::player::SkillElement::Poison));
-            npc.hp = (npc.hp - pdmg).max(1);
+            npc.poison_ticks -= 1;
+            let iv = if npc.poison_interval > 0 { npc.poison_interval } else { 18 };
+            npc.next_poison_tick = now + iv;
+            if npc.poison_ticks == 0 {
+                npc.poison_dmg = 0;
+                npc.poison_interval = 0;
+            }
+            npc.hp = (npc.hp - pdmg).max(0);
+            if let Some(ref acct) = npc.aggro.clone() {
+                if let Some(role) = accounts.get_mut(acct).and_then(|a| a.role.as_mut()) {
+                    role.pending_events
+                        .push(format!("hit {} {} {} {}", npc.id, pdmg, npc.hp, npc.hp_max));
+                }
+            }
+            if npc.hp <= 0 {
+                npc.state = NpcState::Dead {
+                    death_tick: now,
+                    revive_at: now + npc.revive_ticks,
+                };
+                if let Some(acct) = npc.aggro.take() {
+                    let prev_temps = accounts
+                        .get(&acct)
+                        .and_then(|a| a.role.as_ref())
+                        .map(|r| {
+                            [
+                                r.stats.task_temps.get(&28).copied().unwrap_or(0),
+                                r.stats.task_temps.get(&29).copied().unwrap_or(0),
+                                r.stats.task_temps.get(&30).copied().unwrap_or(0),
+                            ]
+                        })
+                        .unwrap_or([0, 0, 0]);
+                    poison_deaths.push(NpcDeathEvent {
+                        acct,
+                        npc_id: npc.id,
+                        exp: npc.exp,
+                        npc_level: npc.level,
+                        npc_elite: npc.elite,
+                        npc_name: npc.name.clone(),
+                        npc_world: npc.world,
+                        npc_x: npc.x,
+                        npc_y: npc.y,
+                        has_drops: npc.has_drops,
+                        drop_rate_file: npc.drop_rate_file.clone(),
+                        script: npc.script.clone(),
+                        prev_temps,
+                    });
+                }
+                npc.recover_gold_data();
+                continue;
+            }
         }
         // Five-Elements Lightning Stun (Lôi sát choáng)
         if now < npc.stun_until {
             npc.state = NpcState::Stand;
             continue;
+        }
+
+        let leash = if npc.active_radius > 0 {
+            npc.active_radius as f64
+        } else {
+            550.0
+        };
+
+        // Proactive aggro for aggressive monsters (`AIMode 1..=3`, mirrors `KNpcAI::ProcessAIType01..03`).
+        if npc.aggro.is_none() && npc.is_aggressive() {
+            if let Some(players) = combat_players.get(&npc.world) {
+                let vision = npc.vision_radius as f64;
+                let mut best: Option<(f64, &str)> = None;
+                for (acct, px, py) in players {
+                    let dist = scene_dist(npc.x, npc.y, *px, *py);
+                    if dist > vision {
+                        continue;
+                    }
+                    if scene_dist(*px, *py, npc.spawn_x, npc.spawn_y) > leash {
+                        continue;
+                    }
+                    if best.is_none_or(|(bd, _)| dist < bd) {
+                        best = Some((dist, acct.as_str()));
+                    }
+                }
+                if let Some((_, best_acct)) = best {
+                    npc.aggro = Some(best_acct.to_string());
+                    npc.patrol_target = None;
+                    npc.next_attack_tick = now + 8;
+                }
+            }
         }
 
         if let Some(ref acct) = npc.aggro.clone() {
@@ -629,7 +790,10 @@ pub fn tick_npcs(
                     r.world == npc.world
                         && r.stats.fight_state != 0
                         && !r.stats.is_dead()
-                        && scene_dist(r.x, r.y, npc.spawn_x, npc.spawn_y) <= 550.0
+                        && !safe_zones
+                            .get(&npc.world)
+                            .is_some_and(|s| s.contains(&(r.x.div_euclid(32), r.y.div_euclid(32))))
+                        && scene_dist(r.x, r.y, npc.spawn_x, npc.spawn_y) <= leash
                 });
             let Some(role) = target else {
                 npc.aggro = None;
@@ -789,6 +953,7 @@ pub fn tick_npcs(
             }
         }
     }
+    poison_deaths
 }
 
 #[cfg(test)]
@@ -820,6 +985,8 @@ mod tests {
         for want in ["Võ Sư", "Hươu Sao", "Đường Môn Thị Vệ", "Thiên Nhẫn Tử Sĩ"] {
             assert!(npcs.iter().any(|n| n.name == want), "missing translated NPC {want}");
         }
+        assert_eq!(translate_npc_name_vi(&root, "豺狼"), "Chó Sói");
+        assert_eq!(translate_npc_name_vi(&root, "猕猴"), "Khỉ Đen");
     }
 
     #[test]
@@ -827,7 +994,7 @@ mod tests {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/server");
         let Ok(root) = DataRoot::open(path) else { return };
         let gold_templates = NpcGoldTemplateTable::load(&root);
-        assert_eq!(gold_templates.len(), 12, "expected 12 rows in NpcGoldTemplate.txt");
+        assert_eq!(gold_templates.len(), 15, "expected 15 rows in SHXT 2006 NpcGoldTemplate.txt");
         for tpl in &gold_templates.rows {
             assert!(tpl.def_mul >= 2, "gold defense multiplier should be >= 2");
             assert!(tpl.ar_mul >= 2, "gold AR multiplier should be >= 2");
@@ -891,5 +1058,260 @@ mod tests {
         for trial in 1..=50u64 {
             assert!(!npcs[normal_idx].rand_change_gold(trial * 7919, &gold_templates));
         }
+    }
+
+    #[test]
+    fn aggressive_npcs_auto_aggro_while_passive_and_safe_zone_stay_calm() {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/server");
+        let Ok(root) = DataRoot::open(path) else { return };
+        let templates = NpcTemplateTable::load(&root);
+        assert!(
+            templates.rows.iter().any(|t| t.kind == 0 && matches!(t.ai_mode, 1..=3) && t.vision_radius > 0),
+            "expected aggressive Kind=0 templates parsed from NpcS.txt"
+        );
+        assert!(
+            templates.rows.iter().any(|t| t.kind == 0 && t.ai_mode >= 4),
+            "expected passive Kind=0 templates parsed from NpcS.txt"
+        );
+
+        let tables = crate::player::PlayerTables::load(&root);
+        let make_npc = |id: u32, ai_mode: i32, x: i32, y: i32| NpcInstance {
+            id,
+            world: 53,
+            template: 0,
+            name: "TestMob".into(),
+            base_name: "TestMob".into(),
+            script: String::new(),
+            kind: 0,
+            level: 10,
+            cur_frame: 0,
+            spawn_x: x,
+            spawn_y: y,
+            x,
+            y,
+            hp: 500,
+            hp_max: 500,
+            exp: 100,
+            ar: 100,
+            def: 20,
+            min_dmg: 10,
+            max_dmg: 20,
+            walk_speed: 6,
+            ai_mode,
+            vision_radius: 400,
+            active_radius: 700,
+            can_be_gold: false,
+            elite: 0,
+            gold_type: None,
+            phys_res: 0,
+            fire_res: 0,
+            cold_res: 0,
+            light_res: 0,
+            poison_res: 0,
+            base_hp_max: 500,
+            base_exp: 100,
+            base_ar: 100,
+            base_def: 20,
+            base_min_dmg: 10,
+            base_max_dmg: 20,
+            base_walk_speed: 6,
+            base_has_drops: false,
+            revive_ticks: 360,
+            has_drops: false,
+            drop_rate_file: String::new(),
+            state: NpcState::Stand,
+            aggro: None,
+            next_attack_tick: 0,
+            patrol_target: None,
+            next_patrol_tick: 999,
+            slow_until: 0,
+            stun_until: 0,
+            poison_ticks: 0,
+            poison_dmg: 0,
+            next_poison_tick: 0,
+            poison_interval: 0,
+        };
+
+        let mut stats = crate::player::CharacterStats::new_wood(&tables);
+        stats.fight_state = 1;
+        let role = crate::listen::Role {
+            name: "tester".into(),
+            world: 53,
+            x: 10_000,
+            y: 10_000,
+            stats,
+            stat_dirty: false,
+            inv_dirty: false,
+            last_combat_tick: 0,
+            last_trap_id: 0,
+            dialog: None,
+            pending_events: Vec::new(),
+            pending_msgs: Vec::new(),
+            pending_warp: None,
+            open_box_at: None,
+            open_shop_at: None,
+            open_shop_id: 0,
+            open_ktc: false,
+            active_aura: None,
+            last_move_at: None,
+            last_attack_at: None,
+            team_id: 0,
+        };
+
+        let mut accounts = HashMap::new();
+        accounts.insert(
+            "tester".into(),
+            Account {
+                password: String::new(),
+                role: Some(role),
+                active_session: Some(1),
+            },
+        );
+        let gold_templates = NpcGoldTemplateTable::default();
+        let mut ground = Vec::new();
+        let next_uid = AtomicU32::new(1);
+        let obstacles = HashMap::new();
+        let mut safe_zones: HashMap<i32, HashSet<(i32, i32)>> = HashMap::new();
+
+        // 1. Aggressive mob in vision (dist=200 <= 400) auto-aggros; passive mob (ai_mode=4) & far mob (dist=500 > 400) do not
+        let mut npcs = vec![
+            make_npc(1, 3, 10_200, 10_000),
+            make_npc(2, 4, 10_200, 10_000),
+            make_npc(3, 1, 10_500, 10_000),
+        ];
+        tick_npcs(
+            100,
+            &mut accounts,
+            &mut npcs,
+            &gold_templates,
+            &mut ground,
+            &next_uid,
+            &obstacles,
+            &safe_zones,
+        );
+        assert_eq!(npcs[0].aggro.as_deref(), Some("tester"), "AIMode=3 must auto-aggro player in VisionRadius");
+        assert_eq!(npcs[1].aggro, None, "AIMode=4 (passive) must not auto-aggro");
+        assert_eq!(npcs[2].aggro, None, "mob outside VisionRadius must not auto-aggro");
+
+        // 2. Player standing in safe zone or with fight_state=0 must not be auto-aggroed
+        let mut npcs_safe = vec![make_npc(4, 1, 10_200, 10_000)];
+        safe_zones
+            .entry(53)
+            .or_default()
+            .insert((10_000_i32.div_euclid(32), 10_000_i32.div_euclid(32)));
+        tick_npcs(
+            101,
+            &mut accounts,
+            &mut npcs_safe,
+            &gold_templates,
+            &mut ground,
+            &next_uid,
+            &obstacles,
+            &safe_zones,
+        );
+        assert_eq!(npcs_safe[0].aggro, None, "must not aggro player inside safe_zones");
+
+        safe_zones.clear();
+        accounts.get_mut("tester").unwrap().role.as_mut().unwrap().stats.fight_state = 0;
+        tick_npcs(
+            102,
+            &mut accounts,
+            &mut npcs_safe,
+            &gold_templates,
+            &mut ground,
+            &next_uid,
+            &obstacles,
+            &safe_zones,
+        );
+        assert_eq!(npcs_safe[0].aggro, None, "must not aggro player with fight_state == 0");
+    }
+
+    #[test]
+    fn poison_dot_kill_emits_npc_death_event_with_script_and_drops() {
+        let mut npc = NpcInstance {
+            id: 42,
+            template: 1,
+            world: 179,
+            x: 57909,
+            y: 83279,
+            spawn_x: 57909,
+            spawn_y: 83279,
+            name: "罗宵七鬼".into(),
+            base_name: "罗宵七鬼".into(),
+            level: 30,
+            cur_frame: 0,
+            kind: 0,
+            script: r"\script\江南区\罗霄山\罗霄山
+pc\战斗_wul20_罗宵七鬼.lua".into(),
+            hp: 5,
+            hp_max: 500,
+            exp: 350,
+            ar: 100,
+            def: 20,
+            min_dmg: 10,
+            max_dmg: 20,
+            walk_speed: 6,
+            ai_mode: 3,
+            vision_radius: 400,
+            active_radius: 700,
+            can_be_gold: false,
+            elite: 0,
+            gold_type: None,
+            phys_res: 0,
+            fire_res: 0,
+            cold_res: 0,
+            light_res: 0,
+            poison_res: 0,
+            base_hp_max: 500,
+            base_exp: 350,
+            base_ar: 100,
+            base_def: 20,
+            base_min_dmg: 10,
+            base_max_dmg: 20,
+            base_walk_speed: 6,
+            base_has_drops: true,
+            revive_ticks: 960,
+            has_drops: true,
+            drop_rate_file: String::new(),
+            state: NpcState::Stand,
+            aggro: Some("matansat".into()),
+            next_attack_tick: 999,
+            patrol_target: None,
+            next_patrol_tick: 999,
+            slow_until: 0,
+            stun_until: 0,
+            poison_ticks: 2,
+            poison_dmg: 25,
+            next_poison_tick: 100,
+            poison_interval: 18,
+        };
+        let mut accounts = HashMap::new();
+        let gold_templates = NpcGoldTemplateTable::default();
+        let mut ground = Vec::new();
+        let next_uid = AtomicU32::new(1);
+        let obstacles = HashMap::new();
+        let safe_zones = HashMap::new();
+
+        let deaths = tick_npcs(
+            100,
+            &mut accounts,
+            std::slice::from_mut(&mut npc),
+            &gold_templates,
+            &mut ground,
+            &next_uid,
+            &obstacles,
+            &safe_zones,
+        );
+        assert!(npc.state.is_dead());
+        assert_eq!(deaths.len(), 1);
+        assert_eq!(deaths[0].acct, "matansat");
+        assert_eq!(deaths[0].npc_id, 42);
+        assert_eq!(deaths[0].exp, 350);
+        assert_eq!(
+            deaths[0].script,
+            r"\script\江南区\罗霄山\罗霄山
+pc\战斗_wul20_罗宵七鬼.lua"
+        );
+        assert!(deaths[0].has_drops);
     }
 }

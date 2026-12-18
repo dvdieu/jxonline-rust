@@ -18,4 +18,3 @@ result = floor(log10(level+1)/2*60)
 return Param2String(result,-1,0)
 end;
 
-

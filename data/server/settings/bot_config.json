@@ -1,0 +1,55 @@
+{
+  "enabled": true,
+  "move_interval_ticks": 12,
+  "chat_interval_ticks": 180,
+  "names": [
+    "LâmPhong",
+    "TiêuDaoTử",
+    "MộDungTuyết",
+    "BạchVânPhi",
+    "HàThanhSơn",
+    "DiệpThuPhong",
+    "LiễuNhưYên",
+    "TôMộHàn",
+    "TriệuVânLong",
+    "ThẩmThiênTinh",
+    "CốThươngHải",
+    "HoaVôKhuyết",
+    "ĐoànPhiVân",
+    "YếnThanhThu"
+  ],
+  "chat": [
+    "Ai bán huyết 50 không? Giá mềm thôi!",
+    "Vừa nhặt được đồ ngon, ai mua không?",
+    "Bản đồ này đông vui ghê!",
+    "Có ai đi săn quái cùng không?",
+    "Mới chơi, mong mọi người giúp đỡ nhé!",
+    "Bán rẻ vài món đồ, ghé qua xem thử!",
+    "Đường này nhiều quái quá, cẩn thận nha!",
+    "Chúc mọi người chơi vui vẻ!"
+  ],
+  "maps": [
+    {
+      "world": 53,
+      "count": 6,
+      "min": 4,
+      "max": 14,
+      "level_min": 5,
+      "level_max": 18
+    },
+    {
+      "world": 195,
+      "count": 4,
+      "min": 2,
+      "max": 10,
+      "level_min": 10,
+      "level_max": 25
+    }
+  ],
+  "director_interval_ticks": 90,
+  "loot_enabled": true,
+  "sell_enabled": true,
+  "combat_enabled": true,
+  "price_multiplier": 2,
+  "cash_start": 2500
+}

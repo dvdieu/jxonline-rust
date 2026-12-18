@@ -1,7 +1,7 @@
 function GetSkillLevelData(levelname, data, level)
 
-if (levelname == "physicsdamage_v") then
-return Getphysicsdamage_v(level)
+if (levelname == "physicsenhance_p") then
+return Getphysicsenhance_p(level)
 end;
 
 if (levelname == "colddamage_v") then
@@ -20,22 +20,20 @@ function Param2String(Param1, Param2, Param3)
 return Param1..","..Param2..","..Param3
 end;
 
-function Getphysicsdamage_v(level)
-result1 = 8+level
-result2 = 18+floor(level*1.6)
-return Param2String(result1,0,result2)
-end;
-
-function Getcolddamage_v(level)
-result = 5+floor(level*0.5)
-return Param2String(result,0,result)
-end;
-
-function Getskill_cost_v(level)
-result = 30
+function Getphysicsenhance_p(level)
+result= 50+level*12
 return Param2String(result,0,0)
 end;
 
+function Getcolddamage_v(level)
+result = 15+level*2
+return Param2String(result,20,result)
+end;
+
+function Getskill_cost_v(level)
+result = 15
+return Param2String(result,0,0)
+end;
 
 
 

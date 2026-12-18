@@ -1,6 +1,6 @@
-Ïµ±ð	LifePerLevel	StaminaPerLevel	ManaPerLevel	LifePerVitality	StaminaPerVitality	ManaPerEnergy	LeadExpShare	fireres	coldres	poisonres	lightingres	physicres
-½ðÏµ	4	1	1	8	1	1	25	-25	0	25	0	0
-Ä¾Ïµ	3	1	2	5	1	3	25	0	0	0	25	-15
-Ë®Ïµ	3	1	2	6	1	3	25	25	0	0	-25	0
-»ðÏµ	3	1	1	7	1	2	25	0	-25	0	0	15
-ÍÁÏµ	1	1	3	3	1	4	25	0	25	-25	0	0
+Ïµ±ð	LifePerLevel	StaminaMalePerLevel	StaminaFemalePerLevel	ManaPerLevel	LifePerVitality	StaminaPerVitality	ManaPerEnergy	LeadExpShare	fireres	coldres	poisonres	lightingres	physicres	StaminaMaleBase	StaminaFemaleBase
+hÖ Kim	4	9	8	1	8	0	1	25	-25	0	25	0	0	180	180
+hÖ Méc	3	9	8	2	5	0	3	25	0	0	0	25	-15	180	180
+hÖ Thñy	3	9	8	2	6	0	3	25	25	0	0	-25	0	180	180
+hÖ Háa	3	9	8	1	7	0	2	25	0	-25	0	0	15	180	180
+hÖ Thæ 	1	9	8	3	3	0	4	25	0	25	-25	0	0	180	180

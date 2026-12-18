@@ -1,7 +1,11 @@
 function GetSkillLevelData(levelname, data, level)
 
-if (levelname == "stuntime_v") then
-return Getstuntime_v(level)
+if (levelname == "stun_p") then
+return Getstun_p(level)
+end;
+
+if (levelname == "skill_eventskilllevel") then
+return Getskill_eventskilllevel(level)
 end;
 
 if (levelname == "skill_cost_v") then
@@ -21,13 +25,19 @@ return Param1..","..Param2..","..Param3
 end;
 
 
-function Getstuntime_v(level)
-result = 3+level
-return Param2String(0,result,0)
+function Getstun_p(level)
+result = 18+level
+time = 10+floor(level/2)
+return Param2String(result,time,0)
 end;
 
 function Getskill_cost_v(level)
 result = 60
+return Param2String(result,0,0)
+end;
+
+function Getskill_eventskilllevel(level)
+result = level
 return Param2String(result,0,0)
 end;
 

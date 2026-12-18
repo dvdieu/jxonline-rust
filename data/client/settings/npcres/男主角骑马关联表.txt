@@ -1,33 +1,34 @@
-ÎäÆ÷Àà±ğ	Õ½¶·Õ¾Á¢	ÆÕÍ¨Õ¾Á¢1	ÆÕÍ¨Õ¾Á¢2	Õ½¶·ĞĞ×ß	ÆÕÍ¨ĞĞ×ß	Õ½¶·ÅÜ²½	ÆÕÍ¨ÅÜ²½	ÊÜÉË	ËÀÍö	¹¥»÷1	¹¥»÷2	Ä§·¨	´ò×ø	ÌøÔ¾
-¿ÕÊÖ	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-µ¥ÊÖ½£1	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-µ¥ÊÖ½£2	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-µ¥ÊÖ½£3	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-µ¥ÊÖµ¶1	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-µ¥ÊÖµ¶2	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-µ¥ÊÖµ¶3	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-³¤Ç¹Àà1	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-³¤Ç¹Àà2	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-³¤Ç¹Àà3	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-³¤¹÷Àà1	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-³¤¹÷Àà2	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-³¤¹÷Àà3	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-Ë«½£Àà1	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-Ë«½£Àà2	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨		
-Ë«½£Àà3	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-Ë«´¸Àà1	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-Ë«´¸Àà2	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-Ë«´¸Àà3	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-°µÆ÷	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂíÄ§·¨	ÆïÂíÄ§·¨	ÆïÂíÄ§·¨
-µ¥ÊÖ½£4	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-µ¥ÊÖ½£5	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-µ¥ÊÖµ¶4	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-µ¥ÊÖµ¶5	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-³¤Ç¹Àà4	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-³¤Ç¹Àà5	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-³¤¹÷Àà4	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-³¤¹÷Àà5	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-Ë«½£Àà4	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-Ë«½£Àà5	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-Ë«´¸Àà4	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
-Ë«´¸Àà5	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢	ÆïÂíÕ¾Á¢2	ÆïÂí×ßÂ·	ÆïÂí×ßÂ·	ÆïÂíÅÜ²½	ÆïÂíÅÜ²½	ÆïÂíÊÜÉË	ÆïÂíËÀÍö	ÆïÂí¹¥»÷Åü	ÆïÂí¹¥»÷´Ì	ÆïÂíÄ§·¨
+EqType	FightStand	NormalStand1	NormalStand2	FightWalk	NormalWalk	FightRun	NormalRun	Wound	Die	Attack1	Attack2	Magic	SitDown	JunpFly
+Tay kh«ng	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+®¬n thñ kiÕm 1	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+®¬n thñ kiÕm 2	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+®¬n thñ kiÕm 3	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+®¬n thñ ®ao 1	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+®¬n thñ ®ao 2	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+®¬n thñ ®ao 3	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+Lo¹i tr­êng th­¬ng 1	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+Lo¹i tr­êng th­¬ng 2	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+Lo¹i tr­êng th­¬ng 3	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+Lo¹i tr­êng c«n 1	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+Lo¹i tr­êng c«n 2	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+Lo¹i tr­êng c«n 3	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+Lo¹i Song kiÕm 1	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+Lo¹i Song kiÕm 2	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic		
+Lo¹i Song kiÕm 3	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+Lo¹i Song chïy 1	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+Lo¹i Song chïy 2	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+Lo¹i Song chïy 3	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+¸m khİ 	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideMagic	RideMagic	RideMagic
+®¬n thñ kiÕm 4	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+®¬n thñ kiÕm 5	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+®¬n thñ ®ao 4	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+®¬n thñ ®ao 5	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+Lo¹i tr­êng th­¬ng 4	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+Lo¹i tr­êng th­¬ng 5	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+Lo¹i tr­êng c«n 4	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+Lo¹i tr­êng c«n 5	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+Lo¹i Song kiÕm 4	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+Lo¹i Song kiÕm 5	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+Lo¹i Song chïy 4	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+Lo¹i Song chïy 5	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic
+Null	RideStand	RideStand	RideStand2	RideWalk	RideWalk	RideRun	RideRun	RideWound	RideDie	RideCut	RidePuncture	RideMagic

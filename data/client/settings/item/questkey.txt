@@ -1,242 +1,435 @@
-Ãû³Æ	µÀ¾ßÖÖÀà	¾ßÌåÀà±ğ	¶¯»­ÎÄ¼şÃû	¶ÔÓ¦Îï¼şË÷Òı	¿í¶È	¸ß¶È	ËµÃ÷ÎÄ×Ö	ÏêÏ¸Àà±ğ
-´äÓğô¢	4	0	\spr\item\questkey\taskobj001.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-´óÂüÍÓÂŞ»¨	4	1	\spr\item\questkey\taskobj002.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÒøÑ©Óã	4	2	\spr\item\questkey\taskobj003.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-±ÌÉÑ·ïµû	4	3	\spr\item\questkey\taskobj004.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ºìòÇò¾	4	4	\spr\item\questkey\taskobj005.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÓêÍ­¹ÛÒô	4	5	\spr\item\questkey\taskobj006.spr	41	1	2	ÈÎÎñµÀ¾ß	0
-³öÊ¦½ûµØÈÎÎñË¿ÅÁ	4	6	\spr\item\questkey\taskobj007.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÂæÍÕÍ·¹Ç	4	7	\spr\item\questkey\taskobj008.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-½ğË¿ºï	4	8	\spr\item\questkey\taskobj009.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ñª»êÉñ½£	4	9	\spr\item\questkey\taskobj010.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ò»ÂÆÍ··¢	4	10	\spr\item\questkey\taskobj011.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-·üôËËø	4	11	\spr\item\questkey\taskobj012.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ñ×µÛËø	4	12	\spr\item\questkey\taskobj013.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÉÙê»Ëø	4	13	\spr\item\questkey\taskobj014.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ò§çïËø	4	14	\spr\item\questkey\taskobj015.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-»ÆµÛËø	4	15	\spr\item\questkey\taskobj016.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÎåÉ«Ê¯	4	16	\spr\item\questkey\taskobj017.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-°×ÓñÈçÒâ	4	17	\spr\item\questkey\taskobj018.spr	41	1	1	ÉÏµÈ°×ÓñÖÆ×÷µÄÈçÒâ£¬¹â»¬Ô²Èó¡£¶ëáÒÅÉÈëÃÅÆ¾Ö¤¡£	0
-×ó°ëÃæÍ­¾µ	4	18	\spr\item\questkey\taskobj019.spr	41	1	1	Ò»¿é²ĞÈ±µÄ»ÆÍ­¾µµÄ×ó°ëÃæ¡£	0
-ÓÒ°ëÃæÍ­¾µ	4	19	\spr\item\questkey\taskobj019-1.spr	41	1	1	Ò»¿é²ĞÈ±µÄ»ÆÍ­¾µµÄÓÒ°ëÃæ¡£	0
-Í­¾µ	4	20	\spr\item\questkey\taskobj020.spr	41	1	1	Ò»ÃæÍêÕûµÄ»ÆÍ­¾µ¡£	0
-Ü½ÈØ½õ¼¦Í¼	4	21	\spr\item\questkey\taskobj021.spr	41	1	1	ËÎ»Õ×ÚÃû×÷£¬Ãè»æÁËÒ»·ùÜ½ÈØÑ¹½õ¼¦£¬½õ¼¦Ï·ºûµûµÄÉú»ú°»È»µÄ»­¾í£¬ÓÃ±Ê¾«Ï¸£¬»ªÀö¸»¹ó¡£	0
-°ÙÄñ³¯·ïÇúÆ×	4	22	\spr\item\questkey\taskobj022.spr	41	1	1	ÇúÖĞ¼«Æ·£¬Ê§´«ÒÑ¾Ã¡£ÃèÄ¡µÄÊÇÌìÏÂ°ÙÄñÏò·ï»ËºØÊÙµÄ»­Ãæ¡£ 	0
-½ğÏßĞåÏñ½ğ¸Õ¾­	4	23	\spr\item\questkey\taskobj023.spr	41	1	1	¾­ÖĞ·ğÏñÓë¾­ÎÄ½ÔÓÃ½ğÏßĞå³É£¬ÄË·ğÃÅÖÁ±¦¡£	0
-ÑÌÓñÖ¸»·	4	24	\spr\item\questkey\taskobj024.spr	41	1	1	·ÛºìÉ«µÄÓñÖÊÖ¸»·£¬¶ëáÒÅÉµÄÕÆÃÅĞÅÎï¡£	0
-×êÊ¯	4	25	\spr\item\questkey\taskobj025.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-½ğÁ«»¨	4	26	\spr\item\questkey\taskobj026.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-°ãÈô²¨ÂŞÃÛ¶àĞÄ¾­	4	27	\spr\item\questkey\taskobj027.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ò×¹Ç¾­	4	28	\spr\item\questkey\taskobj028.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ò»´®ÄîÖé	4	29	\spr\item\questkey\taskobj029.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ò»¸ùìøÕÈ	4	30	\spr\item\questkey\taskobj030.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ò»¸öÄ¾Óã	4	31	\spr\item\questkey\taskobj031.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ò»Ö»²§ÓÛ	4	32	\spr\item\questkey\taskobj032.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÇàÉ«ÖñÕÈ	4	33	\spr\item\questkey\taskobj033.spr	41	1	2	ÇàÉ«µÄ¶ÌÖñÕÈ£¬Ğ¡ÇÉ¾«ÖÂ£¬ÌÆÃÅÈëÃÅÆ¾Ö¤¡£	0
-°×É«ÖñÕÈ	4	34	\spr\item\questkey\taskobj034.spr	41	1	2	°×É«µÄ¶ÌÖñÕÈ£¬Ğ¡ÇÉ¾«ÖÂ£¬ÌÆÃÅÈëÃÅÆ¾Ö¤¡£	0
-×ÏÉ«ÖñÕÈ	4	35	\spr\item\questkey\taskobj035.spr	41	1	2	×ÏÉ«µÄ¶ÌÖñÕÈ£¬Ğ¡ÇÉ¾«ÖÂ£¬ÌÆÃÅÈëÃÅÆ¾Ö¤¡£	0
-Ä§ÓêÕë	4	36	\spr\item\questkey\taskobj036.spr	41	1	2	Ò»ÖÖÏóÎÃĞëÒ»ÑùµÄÏ¸Õë£¬Í¨ÌåÆáºÚ£¬ÄÜ¹»É±ÈËÓÚÎŞĞÎ£¬ÌÆÃÅµÄ¶ÀÃÅ°µÆ÷¡£	0
-¹ÖÊ¯ÕóË¿ÅÁÒ»	4	37	\spr\item\questkey\taskobj040.spr	41	1	1	Ò»Ìõ°×É«µÄË¿ÅÁ£¬ÉÏĞ´Ò»¸ö¡°ÉÃ¡±×Ö¡£	0
-¹ÖÊ¯ÕóË¿ÅÁ¶ş	4	38	\spr\item\questkey\taskobj038.spr	41	1	1	Ò»Ìõ°×É«µÄË¿ÅÁ£¬ÉÏĞ´Ò»¸ö¡°´³¡±×Ö¡£	0
-¹ÖÊ¯ÕóË¿ÅÁÈı	4	39	\spr\item\questkey\taskobj037.spr	41	1	1	Ò»Ìõ°×É«µÄË¿ÅÁ£¬ÉÏĞ´Ò»¸ö¡°Õß¡±×Ö¡£	0
-¹ÖÊ¯ÕóË¿ÅÁËÄ	4	40	\spr\item\questkey\taskobj039.spr	41	1	1	Ò»Ìõ°×É«µÄË¿ÅÁ£¬ÉÏĞ´Ò»¸ö¡°ËÀ¡±×Ö¡£	0
-½ğÏîÈ¦	4	41	\spr\item\questkey\taskobj041.spr	41	1	1	½ğÖÊÏîÈ¦£¬Ç¶ÓĞ±¦Ê¯£¬Ê®·Ö¾«ÖÂ¡£	0
-»ğÆ÷Æ×	4	42	\spr\item\questkey\taskobj042.spr	41	1	1	ÌÆÃÅÃØóÅ£¬ÀïÃæÏêÏ¸¼ÇÔØÁËÌÆÃÅËùÓĞ»ğÆ÷µÄÖÆ·¨ºÍÓÃ·¨¡£	0
-ó¸òÜµÄÆ¤	4	43	\spr\item\questkey\taskobj043.spr	41	1	1	Ò»ÖÖÖÎÁÆ¹Ö²¡µÄÒ©²Ä¡£	0
-¶¾ÉßµÄµ¨	4	44	\spr\item\questkey\taskobj044.spr	41	1	1	Ò»ÖÖÖÎÁÆ¹Ö²¡µÄÒ©²Ä¡£	0
-ó¿ËÚµÄ¿Ç	4	45	\spr\item\questkey\taskobj045.spr	41	1	1	Ò»ÖÖÖÎÁÆ¹Ö²¡µÄÒ©²Ä¡£	0
-¶¾Ğ«µÄÎ²	4	46	\spr\item\questkey\taskobj046.spr	41	1	1	Ò»ÖÖÖÎÁÆ¹Ö²¡µÄÒ©²Ä¡£	0
-½©²ÏµÄÍ·	4	47	\spr\item\questkey\taskobj047.spr	41	1	1	Ò»ÖÖÖÎÁÆ¹Ö²¡µÄÒ©²Ä¡£	0
-°µÆ÷Æ×	4	48	\spr\item\questkey\taskobj048.spr	41	1	1	ÌÆÃÅÃØóÅ£¬ÀïÃæÏêÏ¸¼ÇÔØÁËÌÆÃÅËùÓĞ°µÆ÷µÄÖÆ·¨ºÍÓÃ·¨¡£	0
-ÆßĞÇ¾øÃü½£	4	49	\spr\item\questkey\taskobj049.spr	41	1	1	Ò»±ú²ĞÆÆÉúĞâµÄÌú½£¡£	0
-ÓíÍõ½£	4	50	\spr\item\questkey\taskobj050.spr	41	1	1	Ò»°Ñ¹ÅÆÓµÄ±¦½££¬²ØÓÚ»ªÉ½Ö®ÉÏ¡£	0
-ÁîÅÆËéÆ¬Ò»	4	51	\spr\item\questkey\taskobj051-1.spr	41	1	1	ÆßÉ±ÁîÅÆµÄµÚÒ»¿éËéÆ¬¡£	0
-ÁîÅÆËéÆ¬¶ş	4	52	\spr\item\questkey\taskobj051-2.spr	41	1	1	ÆßÉ±ÁîÅÆµÄµÚ¶ş¿éËéÆ¬¡£	0
-ÁîÅÆËéÆ¬Èı	4	53	\spr\item\questkey\taskobj051-3.spr	41	1	1	ÆßÉ±ÁîÅÆµÄµÚÈı¿éËéÆ¬¡£	0
-ÁîÅÆËéÆ¬ËÄ	4	54	\spr\item\questkey\taskobj051-4.spr	41	1	1	ÆßÉ±ÁîÅÆµÄµÚËÄ¿éËéÆ¬¡£	0
-ÁîÅÆËéÆ¬Îå	4	55	\spr\item\questkey\taskobj051-5.spr	41	1	1	ÆßÉ±ÁîÅÆµÄµÚÎå¿éËéÆ¬¡£	0
-ÁîÅÆËéÆ¬Áù	4	56	\spr\item\questkey\taskobj051-6.spr	41	1	1	ÆßÉ±ÁîÅÆµÄµÚÁù¿éËéÆ¬¡£	0
-ÁîÅÆËéÆ¬Æß	4	57	\spr\item\questkey\taskobj051.spr	41	1	2	ÆßÉ±ÁîÅÆµÄµÚÆß¿éËéÆ¬¡£	0
-ÈÕÔÂË«ÂÖ	4	58	\spr\item\questkey\taskobj052.spr	41	1	1	Ò»Ö»½ğÉ«µÄÈÕÂÖºÍÒ»Ö»ÒøÉ«µÄÔÂÂÖ£¬ÊÇÌìÈÌ½ÌÈÕÔÂË«Ì³Ì³Ö÷µÄ¶ÀÃÅ±øÈĞ¡£	0
-¸ëÑªºì	4	59	\spr\item\questkey\taskobj053.spr	41	1	1	Ò»ÖÖÑªºìÉ«µÄ±¦Ê¯¡£	0
-±ù¾§À¶	4	60	\spr\item\questkey\taskobj054.spr	41	1	1	Ò»ÖÖÀ¼É«µÄ±¦Ê¯¡£	0
-×æÄ¸ÂÌ	4	61	\spr\item\questkey\taskobj055.spr	41	1	1	Ò»¸öÂÌÉ«µÄ±¦Ê¯¡£	0
-ÔÆÃÎ×Ï	4	62	\spr\item\questkey\taskobj056.spr	41	1	1	Ò»ÖÖ×ÏÉ«µÄ±¦Ê¯¡£	0
-Òøô¢	4	63	\spr\item\questkey\taskobj057.spr	41	1	2	Ò»Ö»Å®×ÓÊ¹ÓÃµÄÒøô¢¡£	0
-ÏãÄÒ	4	64	\spr\item\questkey\taskobj058.spr	41	1	2	·ÛºìÉ«µÄÏãÄÒ£¬ÉÏĞåÔ§Ñì¡£	0
-Ä¾Í°	4	65	\spr\item\questkey\taskobj059.spr	41	1	1	Ò»Ö»Ä¾Í°¡£	0
-²ĞÆÆµÄÌì²ÏµÀÅÛ	4	66	\spr\item\questkey\taskobj060.spr	41	1	2	Ò»¼ş±»»ğÀÇÒ§ÆÆµÄ»ÒÉ«µÀÅÛ¡£	0
-Ìì²Ï  	4	67	\spr\item\questkey\taskobj061.spr	41	1	1	Ò»ÖÖ°×É«µÄ²Ï£¬ÆäË¿ÈáÈÍÎŞ±È¡£	0
-²¹ºÃµÄÌì²ÏµÀÅÛ	4	68	\spr\item\questkey\taskobj062.spr	41	1	2	Ò»¼şÍêºÃµÄ»ÒÉ«µÀÅÛ	0
-ÓñÇåÕæ¾­	4	69	\spr\item\questkey\taskobj063.spr	41	1	1	µÀ½ÌÈıÇå±¦µä¡£	0
-ÉÏÇåÕæ¾­	4	70	\spr\item\questkey\taskobj064.spr	41	1	1	µÀ½ÌÈıÇå±¦µä¡£	0
-Ì«ÇåÕæ¾­	4	71	\spr\item\questkey\taskobj065.spr	41	1	1	µÀ½ÌÈıÇå±¦µä¡£	0
-ºúĞë	4	72	\spr\item\questkey\taskobj066.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÉÈ×Ó	4	73	\spr\item\questkey\taskobj067.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÊÖÅÁ	4	74	\spr\item\questkey\taskobj068.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-°âÖ¸	4	75	\spr\item\questkey\taskobj069.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-»İÈª¾Æ	4	76	\spr\item\questkey\taskobj070.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-½ğÁê´º	4	77	\spr\item\questkey\taskobj071.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-°Ù»¨Äğ	4	78	\spr\item\questkey\taskobj072.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Çí»¨Â¶	4	79	\spr\item\questkey\taskobj073.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ë«¹µ´óÇú	4	80	\spr\item\questkey\taskobj074.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÎÄÊé	4	81	\spr\item\questkey\taskobj075.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-É½ºÓÉçğ¢Í¼	4	82	\spr\item\questkey\taskobj076.spr	41	2	1	ÈÎÎñµÀ¾ß	0
-²¼´ü	4	83	\spr\item\questkey\taskobj077.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ò»¸ù¿×È¸ÓğÃ«	4	84	\spr\item\questkey\taskobj078.spr	41	1	2	ÈÎÎñµÀ¾ß	0
-ÈËÍ·	4	85	\spr\item\questkey\taskobj079.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ö©Öë	4	86	\spr\item\questkey\taskobj080.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ä¾Ïã¶¦	4	87	\spr\item\questkey\taskobj081.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÓñÉºº÷	4	88	\spr\item\questkey\taskobj082.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Õò½ÌÖ®±¦	4	89	\spr\item\questkey\taskobj083.spr	41	1	2	ÈÎÎñµÀ¾ß	0
-ÅîÀ³´º	4	90	\spr\item\questkey\taskobj084.spr	41	1	1	¶´Í¥¼ÑÄğ£¬¾ÆÖĞÏÉÆ·¡£Èë¿Ú´¼Ïã£¬»ØÎ¶Ãà³¤£¬ºó¾¢¼«´ó£¬ºÜÊÊºÏ´ÖºÀ×³ºº´óÍë³©Òû£¬Ò»×í·½Ğİ¡£	0
-¼¦ÑªÊ¯	4	91	\spr\item\questkey\taskobj085.spr	41	1	1	Ò»ÖÖº±¼ûµÄ±¦Ê¯£¬É«Èç¼¦Ñª£¬ÏÊºìÑŞÀö¡¢¾§Ó¨ÌŞÍ¸¡£Ïà´«ÄÜĞË¼Ò±ÜĞ°¡¢Ï¢ÔÖ»¤Éí£¬´øÀ´ºÃÔË¡£	0
-Ò»Ãæ½õÆì	4	92	\spr\item\questkey\taskobj086.spr	41	1	2	Ò»ÃæºìÉ«µÄ½õÆì£¬ÉÏÊé¡°°®ÃñÈç×Ó¡±ËÄ¸ö½ğ×Ö¡£	0
-»ğòáòæÁÛÆ¬	4	93	\spr\item\questkey\taskobj087.spr	41	1	1	ÀàËÆÒ»ÖÖÍÉÆ¤£¬ÉÏÓĞîø¼×Ê½µÄÁÛÆ¬¡£	0
-ÂÌÃ«¹ê	4	94	\spr\item\questkey\taskobj088.spr	41	1	1	Ò»ÖÖÕäÏ¡¶¯Îï£¬Òò¹ê¼×ÉÏÉúÓĞ´óÁ¿Ë¿×´ÂÌÔå¶øµÃÃû¡£	0
-Îå²ÊÊ¯	4	95	\spr\item\questkey\taskobj089.spr	41	1	1	´«ËµÖĞÒ»ÖÖÏóÕ÷ĞÒ¸£¡¢±£ÓÓÆ½°²µÄÆæÊ¯£¬¹â½àÈçÓñ£¬ÄÜ¹»É¢·¢³öÎå²Ê¹âÃ¢¡£	0
-ÌìÍõÒÅÊé	4	96	\spr\item\questkey\taskobj090.spr	41	1	1	ÌìÍõ°ïÃÜÊé£¬ÀïÃæ²»½ö¼ÇÔØÁË´óÊ¥ÌìÍõÑîÃ´ĞĞ¾ü²¼ÕóµÄĞÄµÃÃÜÒª£¬»¹ÏêÏ¸¼ÇÂ¼ÁË¶´Í¥ºş¸÷´¦¾üÊÂÒªµØºÍË®Â·ÒªÈûµÄ·Ö²¼¡£	0
-ÊéĞÅ¡¢ÃÜĞÅ¡¢ÃÜº¯µÈ	4	97	\spr\item\questkey\taskobj091.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ô¿³×Ò»	4	98	\spr\item\questkey\taskobj092.spr	41	1	1	ÓÃÀ´¿ªÆô±¦Ïä£¬±¦ÏäÀïÃæ²ØÓĞÌÆÃÅÃØóÅ¡¶»ğÆ÷Æ×¡·¡£	0
-Ô¿³×¶ş	4	99	\spr\item\questkey\taskobj092-1.spr	41	1	1	ÓÃÀ´½øÈëÌÆÃÅÖñË¿¶´µÚ¶ş²ã¡£	0
-Ô¿³×Èı	4	100	\spr\item\questkey\taskobj092-2.spr	41	1	1	ÓÃÀ´½øÈëÌÆÃÅÖñË¿¶´µÚÈı²ã¡£	0
-ÌìÍõ°ïÔ¿³×	4	101	\spr\item\questkey\taskobj092-3.spr	41	1	1	Ò»°Ñ¿ªÆô±¦ÏäµÄÔ¿³×¡£	0
-Ê¥¶´Ô¿³×	4	102	\spr\item\questkey\taskobj092-4.spr	41	1	1	Ò»°Ñ´ò¿ªÊ¥¶´±¦ÏäµÄÔ¿³×¡£	0
-Ô¿³×ÎŞ	4	103	\spr\item\questkey\taskobj092-5.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ô¿³×	4	104	\spr\item\questkey\taskobj092-6.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ô¿³×	4	105	\spr\item\questkey\taskobj092.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Çé»¨	4	106	\spr\item\questkey\taskobj093.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-µ±¹é	4	107	\spr\item\questkey\taskobj094.spr	41	1	1	Ò»ÖÖÖĞÒ©²Ä¡£	0
-´¨Üº	4	108	\spr\item\questkey\taskobj095.spr	41	1	1	Ò»ÖÖÖĞÒ©²Ä¡£	0
-Âé»Æ	4	109	\spr\item\questkey\taskobj096.spr	41	1	1	Ò»ÖÖÖĞÒ©²Ä¡£	0
-»³Ï¥	4	110	\spr\item\questkey\taskobj097.spr	41	1	1	Ò»ÖÖÖĞÒ©²Ä¡£	0
-Ò¹Ã÷Öé	4	111	\spr\item\questkey\taskobj098.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-×ÏÜÙŞ£	4	112	\spr\item\questkey\taskobj099.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-µØ½õ²İ	4	113	\spr\item\questkey\taskobj100.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Üç²İ	4	114	\spr\item\questkey\taskobj101.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-»¢¶ú²İ	4	115	\spr\item\questkey\taskobj102.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÁéÖ¥	4	116	\spr\item\questkey\taskobj103.spr	41	1	1	Ò»ÖÖÕäÏ¡Ò©²Ä£¬ÄÜ¹»ÒæĞÄÆø£¬ÔöÖÇ»Û£¬¾ÃÊ³ÇáÉí²»ÀÏ£¬¾ßÓĞÆğËÀ»ØÉúµÄ¹¦Ğ§£¬ÓĞÏÉ²İÖ®³Æ¡£	0
-É½Àïºì	4	117	\spr\item\questkey\taskobj104.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÁÁÒø¿ó	4	118	\spr\item\questkey\taskobj105.spr	41	1	1	Ò»ÖÖï­ÁÁµÄÒøÉ«¿óÊ¯£¬¿ÉÓÃÀ´ĞŞ²¹Í­¾µ¡£	0
-¼¦ÍÈ	4	119	\spr\item\questkey\taskobj106.spr	41	1	1	Ò»Ö§Íâ½¹ÄÚÄÛ¡¢ÓÍ¹â¿É¼û¡¢ÏãÆøÆË±Ç¡¢ÈÃÈË´¹ÏÑÓûµÎµÄ¼¦ÍÈ¡£	0
-»ğºü	4	120	\spr\item\questkey\taskobj107.spr	41	1	1	Ò»ÖÖÌåĞÎÏ¸³¤µÄĞ¡ºüÀê£¬È«ÉíÑªºìÉ«£¬¹ÊÃû»ğºü£¬»úÃô¿É°®¡£	0
-³àÍ­¿ó	4	121	\spr\item\questkey\taskobj108.spr	41	1	1	Ò»ÖÖ¿óÊ¯¡£	0
-¹ãŞ½Ïã	4	122	\spr\item\questkey\taskobj109.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÉÕ¼¦	4	123	\spr\item\questkey\taskobj110.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ê¯Í·	4	124	\spr\item\questkey\taskobj111.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ğ¡»Æ¹·	4	125	\spr\item\questkey\taskobj112.spr	41	1	1	Ò»Ö»»ÆÉ«µÄĞ¡ÍÁ¹·¡£	0
-Ğ¡»ÒÂ¿	4	126	\spr\item\questkey\taskobj113.spr	41	1	1	Ò»Ö»»ÒÉ«³öĞ¡Ã«Â¿¡£	0
-¶Ï½£¡°ÑÚÈÕ¡±	4	127	\spr\item\questkey\taskobj114.spr	41	1	2	Ò»±úÔ¶¹ÅµÄ¶Ï½££¬ÃûÔ»¡°ÑÚÈÕ¡±¡£	0
-¶Ï½£¡°¶ÏË®¡±	4	128	\spr\item\questkey\taskobj115.spr	41	1	2	Ò»±úÔ¶¹ÅµÄ¶Ï½££¬ÃûÔ»¡°¶ÏË®¡±¡£	0
-¶Ï½£¡°×ªÆÇ¡±	4	129	\spr\item\questkey\taskobj116.spr	41	1	2	Ò»±úÔ¶¹ÅµÄ¶Ï½££¬ÃûÔ»¡°×ªÆÇ¡±¡£	0
-¶Ï½£¡°È¥Ğ°¡±	4	130	\spr\item\questkey\taskobj117.spr	41	1	2	Ò»±úÔ¶¹ÅµÄ¶Ï½££¬ÃûÔ»¡°È¥Ğ°¡±¡£	0
-¶Ï½£¡°Ãğ»ê¡±	4	131	\spr\item\questkey\taskobj118.spr	41	1	2	Ò»±úÔ¶¹ÅµÄ¶Ï½££¬ÃûÔ»¡°Ãğ»ê¡±¡£	0
-ÑòÆ¤Êé	4	132	\spr\item\questkey\taskobj119.spr	41	1	1	Ò»¾í¼ÇÔØÁË½ğ¹ú¹ú½ÌÈøÂú½Ì¾­ÎÄµÄÃÜÊé£¬²ØÔÚÌìÈÌ½ÌÊ¥¶´ÀïÃæ¡£	0
-»­Ã¼²İ	4	133	\spr\item\questkey\taskobj120.spr	41	1	2	Ò»ÖÖÉú³¤ÔÚÉ½Ò°¼äµÄ²İ±¾Ö²Îï¡£	0
-ºÏ»¶	4	134	\spr\item\questkey\taskobj121.spr	41	1	1	Ò»ÖÖÖĞÒ©²Ä¡£	0
-Ğş²Î	4	135	\spr\item\questkey\taskobj122.spr	41	1	1	Ò»ÖÖÒ©²Ä£¬ÄÜ¹»×ÌÒõ½µ»ğ¡¢½â¶¾ÈóÔï¡£	0
-·À¼º	4	136	\spr\item\questkey\taskobj123.spr	41	1	1	Ò»ÖÖÖĞÒ©²Ä¡£	0
-ÖìÉ°	4	137	\spr\item\questkey\taskobj124.spr	41	1	1	Ò»ÖÖÖĞÒ©²Ä¡£	0
-´ÅÌú¿ó	4	138	\spr\item\questkey\taskobj125.spr	41	1	1	Ò»ÖÖ¿óÊ¯¡£	0
-»Ê¹¬Í¨ĞĞÁî	4	139	\spr\item\questkey\taskobj126.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ò»Ã¶ĞÜµ¨	4	140	\spr\item\questkey\taskobj127.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ò»°üÅøËª	4	141	\spr\item\questkey\taskobj128.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-÷êÏã	4	142	\spr\item\questkey\taskobj129.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÑÛ¾µÍõòşÉß	4	143	\spr\item\questkey\taskobj130.spr	41	2	1	ÈÎÎñµÀ¾ß	0
-ºÎÊ×ÎÚ	4	144	\spr\item\questkey\taskobj131.spr	41	1	1	Ò»ÖÖÒ©²Ä£¬ÄÜ¹»²¹¸ÎÉö£¬Òæ¾«Ñª£¬ÎÚĞë·¢£¬Ç¿½î¹Ç¡£	0
-ÌìÍõÁî	4	145	\spr\item\questkey\taskobj132.spr	41	1	1	Ä¾ÖÊÁîÅÆ£¬ÉÏ¿Ì¡°ÌìÍõ¡±¶ş×Ö£¬ËäÈ»Ã²²»ÆğÑÛ£¬µ«È´ÊÇÌìÍõ°ïĞÅÎï£¬²»¿ÉĞ¡êï¡£	0
-ÍÃ×Ó	4	146	\spr\item\questkey\taskobj133.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-°×»¨ÉßÉà²İ	4	147	\spr\item\questkey\taskobj134.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Á«×Ó	4	148	\spr\item\questkey\taskobj135.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Èı¸ö¼¦µ°	4	149	\spr\item\questkey\taskobj136.spr	41	1	1	ÆÕÍ¨µÄ¼¦µ°¡£	0
-ÎåÌõòÇò¾	4	150	\spr\item\questkey\taskobj137.spr	41	1	1	ÆÕÍ¨µÄºÖÉ«òÇò¾¡£	0
-¾ŞÊ¯	4	151	\spr\item\questkey\taskobj138.spr	41	2	2	ÈÎÎñµÀ¾ß	0
-ÏåÑôËÍÍù·ïÏèµÄ¹«ÎÄ	4	152	\spr\item\questkey\taskobj075.spr	41	1	1	´ÓÏåÑô¸®ËÍÍù·ïÏè¸®µÄæäÕ¾¹«ÎÄ¡£	0
-·ïÏèËÍÍù´óÀíµÄ¹«ÎÄ	4	153	\spr\item\questkey\taskobj075.spr	41	1	1	´Ó·ïÏè¸®ËÍÍù´óÀí¸®µÄæäÕ¾¹«ÎÄ¡£	0
-·ïÏèËÍÍùÁÙ°²µÄ¹«ÎÄ	4	154	\spr\item\questkey\taskobj075.spr	41	1	1	´Ó·ïÏè¸®ËÍÍùÁÙ°²¸®µÄæäÕ¾¹«ÎÄ¡£	0
-³É¶¼ËÍÍùãê¾©µÄ¹«ÎÄ	4	155	\spr\item\questkey\taskobj075.spr	41	1	1	´Ó³É¶¼¸®ËÍÍùãê¾©¸®µÄæäÕ¾¹«ÎÄ¡£	0
-´óÀíËÍÍùÏåÑôµÄ¹«ÎÄ	4	156	\spr\item\questkey\taskobj075.spr	41	1	1	´Ó´óÀí¸®ËÍÍùÏåÑô¸®µÄæäÕ¾¹«ÎÄ¡£	0
-´óÀíËÍÍùÑïÖİµÄ¹«ÎÄ	4	157	\spr\item\questkey\taskobj075.spr	41	1	1	´Ó´óÀí¸®ËÍÍùÑïÖİ¸®µÄæäÕ¾¹«ÎÄ¡£	0
-ÏåÑôËÍÍù³É¶¼µÄ¹«ÎÄ	4	158	\spr\item\questkey\taskobj075.spr	41	1	1	´ÓÏåÑô¸®ËÍÍù³É¶¼¸®µÄæäÕ¾¹«ÎÄ¡£	0
-ÌìÈÌÃÜĞÅ	4	159	\spr\item\questkey\taskobj091.spr	41	1	1	Ò»·âÃÜ¼ã¡£	0
-ÌúËşÔ¿³×Ò»	4	160	\spr\item\questkey\taskobj092-6.spr	41	1	1	´ò¿ªÌúËşµÚÒ»µÀ»ú¹ØµÄÔ¿³×¡£	0
-ÌúËşÔ¿³×¶ş	4	161	\spr\item\questkey\taskobj092-6.spr	41	1	1	´ò¿ªÌúËşµÚ¶şµÀ»ú¹ØµÄÔ¿³×¡£	0
-ÌúËşÔ¿³×Èı	4	162	\spr\item\questkey\taskobj092-6.spr	41	1	1	´ò¿ªÌúËşµÚÈıµÀ»ú¹ØµÄÔ¿³×¡£	0
-Îäµ±ÕÆÃÅÊéĞÅ	4	163	\spr\item\questkey\taskobj091.spr	41	1	1	Ò»·âÊé¼ò¡£	0
-ÈóÄïµÄ»ØĞÅ	4	164	\spr\item\questkey\taskobj091.spr	41	1	1	Ò»·âÊé¼ò¡£	0
-Âêè§½äÖ¸	4	165	\spr\item\equip\ring\obj-ring09.spr	41	1	1	Ò»¸öÂêè§½äÖ¸¡£	0
-Áé÷êÏãÄÒ	4	166	\spr\item\equip\waist\obj-waist08.spr	41	1	2	Ò»¸öÁé÷êÏãÄÒ¡£	0
-Ó¥¾¦»¤Éí·û	4	167	\spr\item\equip\nick\obj-neck14.spr	41	2	1	Ò»¸öÓ¥¾¦»¤Éí·û¡£	0
-±Ìçô½äÖ¸	4	168	\spr\item\equip\ring\obj-ring04.spr	41	1	1	Ò»¸ö±Ìçô½äÖ¸¡£	0
-ÑïÖİËÍÍù·ïÏèµÄ¹«ÎÄ	4	169	\spr\item\questkey\taskobj075.spr	41	1	1	´ÓÑïÖİ¸®ËÍÍù·ïÏè¸®µÄæäÕ¾¹«ÎÄ¡£	0
-ãê¾©ËÍÍù´óÀíµÄ¹«ÎÄ	4	170	\spr\item\questkey\taskobj075.spr	41	1	1	´Óãê¾©¸®ËÍÍù´óÀí¸®µÄæäÕ¾¹«ÎÄ¡£	0
-³É¶¼ËÍÍùÁÙ°²µÄ¹«ÎÄ	4	171	\spr\item\questkey\taskobj075.spr	41	1	1	´Ó³É¶¼¸®ËÍÍùÁÙ°²¸®µÄæäÕ¾¹«ÎÄ¡£	0
-ÁÙ°²ËÍÍùãê¾©µÄ¹«ÎÄ	4	172	\spr\item\questkey\taskobj075.spr	41	1	1	´ÓÁÙ°²¸®ËÍÍùãê¾©¸®µÄæäÕ¾¹«ÎÄ¡£	0
-ÁÙ°²ËÍÍùÏåÑôµÄ¹«ÎÄ	4	173	\spr\item\questkey\taskobj075.spr	41	1	1	´ÓÁÙ°²¸®ËÍÍùÏåÑô¸®µÄæäÕ¾¹«ÎÄ¡£	0
-ãê¾©ËÍÍùÑïÖİµÄ¹«ÎÄ	4	174	\spr\item\questkey\taskobj075.spr	41	1	1	´Óãê¾©¸®ËÍÍùÑïÖİ¸®µÄæäÕ¾¹«ÎÄ¡£	0
-ÑïÖİËÍÍù³É¶¼µÄ¹«ÎÄ	4	175	\spr\item\questkey\taskobj075.spr	41	1	1	´ÓÑïÖİ¸®ËÍÍù³É¶¼¸®µÄæäÕ¾¹«ÎÄ¡£	0
-µ¯¹­	4	176	\spr\item\questkey\taskobj139.spr	41	1	1	¸Õ×öºÃµÄµ¯¹­£¬ÊÇĞ¡º¢×Ó×îÏ²»¶µÄ¶«Î÷Ö®Ò»¡£	0
-Ê÷è¾	4	177	\spr\item\questkey\taskobj142.spr	41	1	1	Ñ¾×ÖĞÍµÄÊ÷è¾¡£	0
-Å£Æ¤	4	178	\spr\item\questkey\taskobj143.spr	41	1	1	Ò»°ãµÄÊìÅ£Æ¤¡£	0
-´¨±´Íè	4	179	\spr\item\questkey\taskobj144.spr	41	1	1	³£ÓÃµÄÖ¹¿ÈÁ¼Ò©¡£	0
-èÁèËÍè	4	180	\spr\item\questkey\taskobj144.spr	41	1	1	ÖÎÁÆ·çº®µÄÒ»°ãÒ©Æ·¡£	0
-¶ú»·	4	181	\spr\item\questkey\taskobj145.spr	41	1	1	Ò»¶ÔĞ¡Ğ¡µÄ½ğÖÊ¶ú»·¡£	0
-×ÏÑÌÓñÅå	4	182	\spr\item\questkey\taskobj140.spr	41	1	1	Ò»¿éºÜ¾ÉµÄ´äÓñÓñÅå£¬ÓñÊ¯ÉÏÓĞºÜ¶àÎÛµã¡£	0
-×Ö»­	4	183	\spr\item\questkey\taskobj141.spr	41	1	1	Ò»·ù¹ÅÀÏµÄ×Ö»­£¬¿´ÉÏÈ¥ÒÑ¾­°ß²µ²»¿°¡£	0
-½ğÑü´ø	4	184	\spr\item\equip\sash\obj-sash09.spr	41	2	1	ÈÎÎñµÀ¾ß	0
-»¢¹Ç	4	185	\spr\item\questkey\taskobj146.spr	41	1	1	ÀÏ»¢µÄ¹ÇÍ·£¬ÖĞÒ©ÈëÒ©³£ÓÃ¡£	0
-÷êÏã»¢¹Ç¸à	4	186	\spr\item\questkey\taskobj147.spr	41	1	1	Ò»ÖÖÖĞÒ©£¬ÓÃÓÚÖÎÁÆ¹Ø½ÚÌÛÍ´¡£	0
-ÎåÏã¶¹¸¯¸É	4	187	\spr\item\questkey\taskobj148.spr	41	1	1	ÖìÏÉÕò¿ÍÕ»ÄÃÊÖ²ËÊ½£¬Ô¶½üÎÅÃû¡£	0
-»üÉñÂ¼	4	188	\spr\item\questkey\taskobj075.spr	41	1	1	ËÎ³õÖ¾¹ÖĞ¡Ëµ£¬º¬150¸öÉñ¹Ö¹ÊÊÂ¡£	0
-ÒÄ¼áÖ¾	4	189	\spr\item\questkey\taskobj075.spr	41	1	1	ËÎ´úÖ¾¹ÖĞ¡Ëµ£¬ºÜÓĞÃûÆø¡£	0
-ºÉ»¨ÉÈ	4	190	\spr\item\questkey\taskobj067.spr	41	1	1	ĞåÓĞºÉ»¨µÄ³ñÉÈ£¬ÎÄÈËÑÅÊ¿Ï²ÓÃÖ®Îï¡£	0
-ÊÖ»·	4	191	\spr\item\equip\bangle\obj-bangle06.spr	41	1	2	ÆÕÍ¨µÄÅ®×ÓÓÃÊÖ»·£¬¹ÅÆÓ´ó·½£¬ÓĞĞ©ÄêÔÂÁË¡£	0
-Ô§ÑìÅÁ	4	192	\spr\item\questkey\taskobj068.spr	41	1	1	ĞåÓĞÔ§ÑìÏ·Ë®Í¼ÑùµÄÊÖÅÁ£¬×ö¹¤¾«Ï¸¡£	0
-BUG	4	193	\spr\item\questkey\taskobj005.spr	41	1	1	¹§Ï²£¬ÄãÓöµ½bugÁË£¡	0
-ÏÊ»¨	4	194	\spr\item\questkey\flower.spr	330	1	1	ÃÀÀöµÄ»¨¶ä£¬¿ÉÒÔ±í´ï×Ô¼ºµÄ°®ĞÄ¡£	1
-ÔÀÍõ½£	4	195	\spr\item\questkey\ÔÀÍõ½£.spr	41	2	3	ÔÀ·ÉµÄÅå½££¬½¨Á¢°ï»áµÄĞÅÎï¡£	1
-ÌúÔ¿³×	4	196	\spr\item\questkey\taskobj092-6.spr	41	1	1	µã²ÔÉ½¶´Àï¼ñµ½µÄÒ»°ÑÌúÔ¿³×	0
-Í­Ô¿³×	4	197	\spr\item\questkey\taskobj092-6.spr	41	1	1	µã²ÔÉ½¶´Àï¼ñµ½µÄÒ»°ÑÍ­Ô¿³×	0
-ÒøÔ¿³×	4	198	\spr\item\questkey\taskobj092-6.spr	41	1	1	µã²ÔÉ½¶´Àï¼ñµ½µÄÒ»°ÑÒøÔ¿³×	0
-ÖĞÔ­µØĞÎÍ¼	4	199	\spr\item\questkey\taskobj076.spr	41	2	1	ÈÎÎñµÀ¾ß	0
-°ËºÅ²¼´ü	4	200	\spr\item\questkey\taskobj077.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-¶şºÅ²¼´ü	4	201	\spr\item\questkey\taskobj077.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ø¤°ïÔ¿³×±û	4	202	\spr\item\questkey\taskobj092-6.spr	41	1	1	ÔÚØ¤°ïÃÜ¶´Àï¼ñµ½µÄÔ¿³×£¬Ô¿³×ÉÏ±ê¼Ç×ÅÒ»¸ö¡°±û¡±×Ö	0
-Ø¤°ïÔ¿³×¼×	4	203	\spr\item\questkey\taskobj092-6.spr	41	1	1	ÔÚØ¤°ïÃÜ¶´Àï¼ñµ½µÄÔ¿³×£¬Ô¿³×ÉÏ±ê¼Ç×ÅÒ»¸ö¡°¼×¡±×Ö	0
-Ø¤°ïÔ¿³×ÒÒ	4	204	\spr\item\questkey\taskobj092-6.spr	41	1	1	ÔÚØ¤°ïÃÜ¶´Àï¼ñµ½µÄÔ¿³×£¬Ô¿³×ÉÏ±ê¼Ç×ÅÒ»¸ö¡°ÒÒ¡±×Ö	0
-¾ÅºÅ²¼´ü	4	205	\spr\item\questkey\taskobj077.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÁùºÅ²¼´ü	4	206	\spr\item\questkey\taskobj077.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÆßºÅ²¼´ü	4	207	\spr\item\questkey\taskobj077.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÈıºÅ²¼´ü	4	208	\spr\item\questkey\taskobj077.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ËÄºÅ²¼´ü	4	209	\spr\item\questkey\taskobj077.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÎåºÅ²¼´ü	4	210	\spr\item\questkey\taskobj077.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ò»ºÅ²¼´ü	4	211	\spr\item\questkey\taskobj077.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-¼ûĞÔ·åÉ½¶´Ô¿³×	4	212	\spr\item\questkey\taskobj092.spr	41	1	1	ÔÚ¼ûĞÔ·åÉ½¶´ÖĞ¼ñµ½µÄÒ»°ÑÔ¿³×	0
-±ùÀÎÔ¿³×	4	213	\spr\item\questkey\taskobj092.spr	41	1	1	´ò¿ª±ùÀÎÓÃµÄÔ¿³×	0
-²§ÓÛ	4	214	\spr\item\questkey\taskobj032.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ìøÕÈ	4	215	\spr\item\questkey\taskobj030.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ä¾Óã	4	216	\spr\item\questkey\taskobj031.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÄîÖé	4	217	\spr\item\questkey\taskobj029.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-¼á¾§Ê¯	4	218	\spr\item\questkey\taskobj025.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-Ö¤Ã÷ÊéĞÅ	4	219	\spr\item\questkey\taskobj091.spr	41	1	1	ãê¾©µÄÆòØ¤Ğ´¸øÉÙÁÖÅÉÖª¿ÍÉ®µÄÖ¤Ã÷ÊéĞÅ	0
-Ê®°üÅøËª	4	220	\spr\item\questkey\taskobj128.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÕæÄ¾Ïã¶¦	4	221	\spr\item\questkey\taskobj081.spr	41	1	1	·¢³öÓÄÓÄÀ¶¹âµÄÕæÄ¾Ïã¶¦	0
-±Ù¶¾Öé	4	222	\spr\item\questkey\taskobj083.spr	41	1	2	ÈÎÎñµÀ¾ß	0
-µÚ¶ş¸ù¿×È¸ÓğÃ«	4	223	\spr\item\questkey\taskobj079.spr	41	1	2	ÈÎÎñµÀ¾ß	0
-µÚÈı¸ù¿×È¸ÓğÃ«	4	224	\spr\item\questkey\taskobj080.spr	41	1	2	ÈÎÎñµÀ¾ß	0
-µÚËÄ¸ù¿×È¸ÓğÃ«	4	225	\spr\item\questkey\taskobj081.spr	41	1	2	ÈÎÎñµÀ¾ß	0
-µÚÎå¸ù¿×È¸ÓğÃ«	4	226	\spr\item\questkey\taskobj082.spr	41	1	2	ÈÎÎñµÀ¾ß	0
-µÚÒ»¸ù¿×È¸ÓğÃ«	4	227	\spr\item\questkey\taskobj078.spr	41	1	2	ÈÎÎñµÀ¾ß	0
-Ò°ÖíÈâ	4	228	\spr\item\questkey\taskobj150.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-ÆÆµ¶	4	229	\spr\item\questkey\taskobj152.spr	41	1	2	Ò»°ÑÆÆËğµÄµ¶£¬È±ÁËºÃ¼¸¸ö¿Ú×Ó	0
-±¦µ¶	4	230	\spr\item\questkey\taskobj151.spr	41	1	2	Ò»°ÑÉÁ×Åº®¹âµÄ±¦µ¶£¬µ¶ïÉ´¦¿Ì×ÅÒ»¸ö¡°Åí¡±×Ö	0
-Ñô´ºÁéÖ¥	4	231	\spr\item\questkey\taskobj153.spr	41	1	1	Ò»ÖÖº±¼ûµÄÒ°ÉúÁéÖ¥	0
-°×Ñ©°ÙºÏ	4	232	\spr\item\questkey\taskobj103.spr	41	1	1	Ò»ÖÖÆæÌØµÄ°ÙºÏ»¨£¬·Ç³£Ï¡ÉÙ	0
-·¹Àº	4	233	\spr\item\questkey\taskobj154.spr	41	1	1	Ò»¸öÆÕÍ¨·¹Àº£¬ÀïÃæÊ¢×ÅÈÈÆøÌÚÌÚµÄ·¹²Ë	0
-°¢ÇíµÄ½äÖ¸	4	234	\spr\item\equip\ring\obj-ring09.spr	41	1	1	Ò»Ö»Âêè§ËùÖÆµÄ½äÖ¸£¬ÑùÊ½¾«ÃÀ±ğÖÂ	0
-ÎŞÃûÀÏÕßµÄÊéĞÅ	4	235	\spr\item\questkey\taskobj091.spr	41	1	1	¶Ï³¦¹ÈÖĞµÄÎŞÃûÀÏÕßĞ´¸øµ±½ñÕÆÃÅµÄÊéĞÅ	0
-´ÌÉ±ÃÜº¯	4	236	\spr\item\questkey\taskobj091.spr	41	1	1	½ğ¹úÃÜÁî´ÌÉ±ÕÅ¿¡µÄº¯¼ş	0
-´äÑÌ½ûµØË¿ÅÁ	4	237	\spr\item\questkey\taskobj007.spr	41	1	1	ÈÎÎñµÀ¾ß	0
-À¼Ë®¾§	4	238	\spr\item\questkey\baoshi_zhuanxu.spr	333	1	1	ÔÌ²Ø¿ÉÒÔ¸Ä±äÊÂÎïÎåĞĞÖ®ÆøµÄË®¾§¡£	1
-×ÏË®¾§	4	239	\spr\item\questkey\baoshi_xingtian.spr	333	1	1	ÔÌ²Ø¿ÉÒÔÌáÉıÊÂÎïµÈ¼¶ÄÜÁ¦µÄË®¾§¡£	1
-ÂÌË®¾§	4	240	\spr\item\questkey\baoshi_nvwa.spr	333	1	1	ÔÌ²Ø¿ÉÒÔ¸Ä±äÊÂÎïÄ§Á¦ÕÆÎÕµÄË®¾§¡£	1
+ï»¿åç§°	é“å…·ç§ç±»	å…·ä½“ç±»åˆ«	åŠ¨ç”»æ–‡ä»¶å	å¯¹åº”ç‰©ä»¶ç´¢å¼•	å®½åº¦	é«˜åº¦	è¯´æ˜æ–‡å­—	è¯¦ç»†ç±»åˆ«
+ThÃºy VÅ© TrÃ¢m	4	0	\spr\item\questkey\taskobj001.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Hoa Äáº¡i Man ÄÃ  La 	4	1	\spr\item\questkey\taskobj002.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+CÃ¡ NgÃ¢n Tuyáº¿t	4	2	\spr\item\questkey\taskobj003.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+BÃ­ch ThÆ°á»ng Phá»¥ng Äiá»‡p	4	3	\spr\item\questkey\taskobj004.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Con giun Ä‘á»	4	4	\spr\item\questkey\taskobj005.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+VÅ© Äá»“ng Quan Ã¢m 	4	5	\spr\item\questkey\taskobj006.spr	41	1	2	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Nhiá»‡m vá»¥ xuáº¥t sÆ°	4	6	\spr\item\questkey\taskobj007.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Láº¡c ÄÃ  Äáº§u Cá»‘t	4	7	\spr\item\questkey\taskobj008.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Kim TÆ¡ Háº§u	4	8	\spr\item\questkey\taskobj009.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Huyáº¿t Há»“n Tháº§n Kiáº¿m	4	9	\spr\item\questkey\taskobj010.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Má»™t nÃºm tÃ³c	4	10	\spr\item\questkey\taskobj011.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Phá»¥c Hy Tá»a	4	11	\spr\item\questkey\taskobj012.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+ViÃªm Ä‘áº¿ Tá»a	4	12	\spr\item\questkey\taskobj013.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Thiáº¿u Háº¡o Tá»a	4	13	\spr\item\questkey\taskobj014.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+ChuyÃªn HÃºc Tá»a	4	14	\spr\item\questkey\taskobj015.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+HoÃ ng Äáº¿ Tá»a	4	15	\spr\item\questkey\taskobj016.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+NgÅ© Sáº¯c Tháº¡ch	4	16	\spr\item\questkey\taskobj017.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Báº¡ch Ngá»c NhÆ° Ã½	4	17	\spr\item\questkey\taskobj018.spr	41	1	1	Loáº¡i ngá»c Ä‘Æ°á»£c mÃ i tá»« nhá»¯ng loáº¡i báº£o tháº¡ch thÆ°á»£ng Ä‘áº³ng, mÃ u sáº¯c lÃ³ng lÃ¡nh, lá»… váº­t Ä‘á»ƒ gia nháº­p Nga Mi phÃ¡i. 	0
+Táº£ bÃ¡n diá»‡n Ä‘á»“ng kÃ­nh	4	18	\spr\item\questkey\taskobj019.spr	41	1	1	Má»™t táº¥m gÆ°Æ¡ng báº±ng Ä‘á»“ng Ä‘á», chá»‰ nhÃ¬n Ä‘Æ°á»£c ná»­a bÃªn trÃ¡i. 	0
+Há»¯u bÃ¡n diá»‡n Ä‘á»“ng kÃ­nh	4	19	\spr\item\questkey\taskobj019-1.spr	41	1	1	Má»™t táº¥m gÆ°Æ¡ng báº±ng Ä‘á»“ng Ä‘á», chá»‰ nhÃ¬n Ä‘Æ°á»£c ná»­a bÃªn pháº£i. 	0
+Äá»“ng KÃ­nh	4	20	\spr\item\questkey\taskobj020.spr	41	1	1	Má»™t táº¥m gÆ°Æ¡ng báº±ng Ä‘á»“ng Ä‘á», nhÃ¬n Ä‘Æ°á»£c toÃ n diá»‡n. 	0
+PhÃ¹ Dung Cáº©m KÃª Äá»“	4	21	\spr\item\questkey\taskobj021.spr	41	1	1	Má»™t bá»©c danh há»a thá»i Tá»‘ng, váº½ cáº£nh Ä‘Ã n gÃ  Ä‘ang chÆ¡i Ä‘Ã¹a vá»›i bÆ°á»›m, nÃ©t váº½ tinh táº¿ sá»‘ng Ä‘á»™ng nhÆ° tháº­tvá»«a hoa lá»‡ vá»«a phÃº quÃ½. 	0
+BÃ¡ch Äiá»ƒu Triá»u Phá»¥ng Äiá»ƒn Phá»•	4	22	\spr\item\questkey\taskobj022.spr	41	1	1	Má»™t bá»©c tranh tuyá»‡t pháº©m tháº¥t truyá»n Ä‘Ã£ lÃ¢u. váº½ cáº£nh hÃ ng trÄƒm loáº¡i chim Ä‘áº¿n chÃºc thá» cho Phá»¥ng HoÃ ng.	0
+Kim Tuyáº¿n TÃº TÆ°á»£ng Kim Cang Kinh	4	23	\spr\item\questkey\taskobj023.spr	41	1	1	Nhá»¯ng tÆ°á»£ng Pháº­t vÃ  kinh sÃ¡ch Ä‘Æ°á»£c lÃ m tá»« nhá»¯ng sá»£i Kim tuyáº¿n, lÃ  Pháº­t mÃ´n chi báº£o. 	0
+YÃªn Ngá»c Chá»‰ HoÃ n	4	24	\spr\item\questkey\taskobj024.spr	41	1	1	Má»™t chiáº¿c vÃ²ng ngá»c há»“ng sáº¯c, tÃ­n váº­t cá»§a chÆ°á»Ÿng mÃ´n Nga Mi phÃ¡i. 	0
+ToÃ n Tháº¡ch	4	25	\spr\item\questkey\taskobj025.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Kim LiÃªn Hoa	4	26	\spr\item\questkey\taskobj026.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+BÃ¡t NhÃ£ Ba La Máº­t Äa TÃ¢m Kinh	4	27	\spr\item\questkey\taskobj027.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Dá»‹ch CÃ¢n Kinh	4	28	\spr\item\questkey\taskobj028.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Má»™t xÃ¢u trÃ ng háº¡t	4	29	\spr\item\questkey\taskobj029.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Má»™t cÃ¢y thiá»n trÆ°á»£ng	4	30	\spr\item\questkey\taskobj030.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Má»™t cÃ¡i Má»™c NgÆ°	4	31	\spr\item\questkey\taskobj031.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Má»™t cÃ¡i bÃ¡t cá»§a nhÃ  sÆ°	4	32	\spr\item\questkey\taskobj032.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Thanh Sáº¯c TrÃºc trÆ°á»£ng	4	33	\spr\item\questkey\taskobj033.spr	41	1	2	Má»™t cÃ¢y gáº­y trÃºc ngáº¯n mÃ u xanh, cháº¡m trá»• khÃ©o lÃ©o, lÃ m lá»… váº­t gia nháº­p ÄÆ°á»ng mÃ´n. 	0
+Báº¡ch Sáº¯c TrÃºc trÆ°á»£ng	4	34	\spr\item\questkey\taskobj034.spr	41	1	2	Má»™t cÃ¢y gáº­y trÃºc ngáº¯n mÃ u tráº¯ng, cháº¡m trá»• khÃ©o lÃ©o, lÃ m lá»… váº­t gia nháº­p ÄÆ°á»ng mÃ´n. 	0
+Tá»­ Sáº¯c TrÃºc trÆ°á»£ng	4	35	\spr\item\questkey\taskobj035.spr	41	1	2	Má»™t cÃ¢y gáº­y trÃºc mÃ u tÃ­m, cháº¡m trá»• khÃ©o lÃ©o, lÃ m lá»… váº­t gia nháº­p ÄÆ°á»ng mÃ´n. 	0
+Ma VÅ© ChÃ¢m 	4	36	\spr\item\questkey\taskobj036.spr	41	1	2	Má»™t loáº¡i kim nhá» giá»‘ng nhÆ° rÃ¢u kiáº¿n, mÃ u Ä‘en, cÃ³ thá»ƒ giáº¿t ngÆ°á»i vÃ´ hÃ¬nh, Ä‘á»™c mÃ´n Ã¡m khÃ­ cá»§a ÄÆ°á»ng mÃ´n. 	0
+Chiáº¿c khÄƒn QuÃ¡i Tháº¡ch tráº­n thá»© nháº¥t	4	37	\spr\item\questkey\taskobj040.spr	41	1	1	Má»™t chiáº¿c khÄƒn tÆ¡ mÃ u tráº¯ng, phÃ­a trÃªn viáº¿t má»™t chá»¯ "Thiá»‡n". 	0
+Chiáº¿c khÄƒn QuÃ¡i Tháº¡ch tráº­n thá»© hai	4	38	\spr\item\questkey\taskobj038.spr	41	1	1	Má»™t chiáº¿c khÄƒn tÆ¡ mÃ u tráº¯ng, phÃ­a trÃªn viáº¿t má»™t chá»¯ "Sáº¥n". 	0
+Chiáº¿c khÄƒn QuÃ¡i Tháº¡ch tráº­n thá»© ba	4	39	\spr\item\questkey\taskobj037.spr	41	1	1	Má»™t chiáº¿c khÄƒn tÆ¡ mÃ u tráº¯ng, phÃ­a trÃªn viáº¿t má»™t chá»¯ "Giáº£". 	0
+Chiáº¿c khÄƒn QuÃ¡i Tháº¡ch tráº­n thá»© tÆ°	4	40	\spr\item\questkey\taskobj039.spr	41	1	1	Má»™t chiáº¿c khÄƒn tÆ¡ mÃ u tráº¯ng, phÃ­a trÃªn viáº¿t má»™t chá»¯ "Tá»­". 	0
+Kim Háº¡ng Quyá»n	4	41	\spr\item\questkey\taskobj041.spr	41	1	1	Tinh cháº¿ tá»« vÃ ng, cÃ³ kháº£m báº£o tháº¡ch, vÃ´ cÃ¹ng quÃ½ hiáº¿m. 	0
+Há»a khÃ­ Phá»•	4	42	\spr\item\questkey\taskobj042.spr	41	1	1	Máº­t phá»• cá»§a ÄÆ°á»ng mÃ´n, trong Ä‘Ã³ chá»‰ ráº¥t tÆ°á»ng táº­n vá» cÃ¡c loáº¡i há»a khÃ­ vÃ  cÃ¡ch sá»­ dá»¥ng. 	0
+Da cá»§a ve sáº§u	4	43	\spr\item\questkey\taskobj043.spr	41	1	1	Loáº¡i dÆ°á»£c liá»‡u chuyÃªn trá»‹ cÃ¡c bá»‡nh ká»³ quÃ¡i. 	0
+Gan ráº¯n Ä‘á»™c	4	44	\spr\item\questkey\taskobj044.spr	41	1	1	Loáº¡i dÆ°á»£c liá»‡u chuyÃªn trá»‹ cÃ¡c bá»‡nh ká»³ quÃ¡i. 	0
+VÃµ háº¡t Anh TÃºc	4	45	\spr\item\questkey\taskobj045.spr	41	1	1	Loáº¡i dÆ°á»£c liá»‡u chuyÃªn trá»‹ cÃ¡c bá»‡nh ká»³ quÃ¡i. 	0
+ÄuÃ´i cá»§a ráº¿t Ä‘á»™c	4	46	\spr\item\questkey\taskobj046.spr	41	1	1	Loáº¡i dÆ°á»£c liá»‡u chuyÃªn trá»‹ cÃ¡c bá»‡nh ká»³ quÃ¡i. 	0
+Äáº§u cá»§a ThiÃªn TÃ m	4	47	\spr\item\questkey\taskobj047.spr	41	1	1	Loáº¡i dÆ°á»£c liá»‡u chuyÃªn trá»‹ cÃ¡c bá»‡nh ká»³ quÃ¡i. 	0
+Ã¡m khÃ­ Phá»•	4	48	\spr\item\questkey\taskobj048.spr	41	1	1	Máº­t phá»• cá»§a ÄÆ°á»ng mÃ´n, trong Ä‘Ã³ chá»‰ ráº¥t tÆ°á»ng táº­n vá» cÃ¡c loáº¡i Ã¡m khÃ­ vÃ  cÃ¡ch sá»­ dá»¥ng. . 	0
+Tháº¥t Tinh Tuyá»‡t má»‡nh Kiáº¿m	4	49	\spr\item\questkey\taskobj049.spr	41	1	1	Má»™t loáº¡i kiáº¿m sáº¯t sá»©c tÃ n phÃ¡ khá»§ng khiáº¿p. 	0
+VÅ© VÆ°Æ¡ng Kiáº¿m	4	50	\spr\item\questkey\taskobj050.spr	41	1	1	Má»™t thanh báº£o kiáº¿m thá»i cá»•, Ä‘Æ°á»£c lÆ°u giá»¯ trÃªn nÃºi Hoa SÆ¡n. 	0
+Miáº¿ng lá»‡nh bÃ i vá»¡ thá»© nháº¥t	4	51	\spr\item\questkey\taskobj051-1.spr	41	1	1	Miáº¿ng vá»¡ thá»© nháº¥t cá»§a Tháº¥t SÃ¡t Lá»‡nh bÃ i. 	0
+Miáº¿ng lá»‡nh bÃ i vá»¡ thá»© nhÃ¬	4	52	\spr\item\questkey\taskobj051-2.spr	41	1	1	Miáº¿ng vá»¡ thá»© nhÃ¬ cá»§a Tháº¥t SÃ¡t Lá»‡nh bÃ i. 	0
+Miáº¿ng lá»‡nh bÃ i vá»¡ thá»© ba	4	53	\spr\item\questkey\taskobj051-3.spr	41	1	1	Miáº¿ng vá»¡ thá»© ba cá»§a Tháº¥t SÃ¡t Lá»‡nh bÃ i. 	0
+Miáº¿ng lá»‡nh bÃ i vá»¡ thá»© tÆ°	4	54	\spr\item\questkey\taskobj051-4.spr	41	1	1	Miáº¿ng vá»¡ thá»© tÆ° cá»§a Tháº¥t SÃ¡t Lá»‡nh bÃ i. 	0
+Miáº¿ng lá»‡nh bÃ i vá»¡ thá»© nÄƒm	4	55	\spr\item\questkey\taskobj051-5.spr	41	1	1	Miáº¿ng vá»¡ thá»© nÄƒm cá»§a Tháº¥t SÃ¡t Lá»‡nh bÃ i. 	0
+Miáº¿ng lá»‡nh bÃ i vá»¡ thá»© sÃ¡u	4	56	\spr\item\questkey\taskobj051-6.spr	41	1	1	Miáº¿ng vá»¡ thá»© sÃ¡u cá»§a Tháº¥t SÃ¡t Lá»‡nh bÃ i. 	0
+Miáº¿ng lá»‡nh bÃ i vá»¡ thá»© báº£y	4	57	\spr\item\questkey\taskobj051.spr	41	1	2	Miáº¿ng vá»¡ thá»© báº£y cá»§a Tháº¥t SÃ¡t Lá»‡nh bÃ i. 	0
+Nháº­t Nguyá»‡t Song LuÃ¢n	4	58	\spr\item\questkey\taskobj052.spr	41	1	1	LÃ  loáº¡i vÅ© khÃ­ Ä‘áº·c biá»‡t cá»§a ThiÃªn nháº«n giÃ¡o, má»™t chiáº¿c báº±ng vÃ ng vÃ  má»™t chiáº¿c báº±ng báº¡c	0
+CÃ¡p Huyáº¿t Há»“ng 	4	59	\spr\item\questkey\taskobj053.spr	41	1	1	Má»™t loáº¡i báº£o tháº¡ch mÃ u há»“ng huyáº¿t. 	0
+BÄƒng Tinh Lam 	4	60	\spr\item\questkey\taskobj054.spr	41	1	1	Má»™t loáº¡i báº£o tháº¡ch mÃ u lam. 	0
+Tá»• Máº«u Lá»¥c 	4	61	\spr\item\questkey\taskobj055.spr	41	1	1	Má»™t viÃªn báº£o tháº¡ch mÃ u xanh lá»¥c. 	0
+VÃ¢n Má»™ng Tá»­ 	4	62	\spr\item\questkey\taskobj056.spr	41	1	1	Má»™t loáº¡i báº£o tháº¡ch mÃ u xanh tÃ­m. 	0
+NgÃ¢n TrÃ¢m	4	63	\spr\item\questkey\taskobj057.spr	41	1	2	Má»™t chiáº¿c NgÃ¢n trÃ¢m cá»§a ná»¯ giá»›i. 	0
+ HÆ°Æ¡ng Nang	4	64	\spr\item\questkey\taskobj058.spr	41	1	2	Má»™t loáº¡i hÆ°Æ¡ng dÆ°á»£c báº±ng pháº¥n há»“ng, mÃ¹i thÆ¡m quyáº¿n rÅ©. 	0
+ThÃ¹ng gá»—	4	65	\spr\item\questkey\taskobj059.spr	41	1	1	Má»™t cÃ¡i thÃ¹ng gá»—. 	0
+Chiáº¿c Äáº¡o bÃ o báº±ng tÆ¡ ThiÃªn TÃ m	4	66	\spr\item\questkey\taskobj060.spr	41	1	2	Má»™t chiáº¿c Äáº¡o bÃ o mÃ u xÃ¡m Ä‘Ã£ bá»‹ Há»a Lang cáº¯n phÃ¡. 	0
+å¤©èš•  	4	67	\spr\item\questkey\taskobj061.spr	41	1	1	Má»™t loáº¡i tÆ¡ báº¡ch sáº¯c, tÃ­nh má»m dáº»o khÃ³ loáº¡i nÃ o cÃ³ thá»ƒ bÃ¬. 	0
+Chiáº¿c Äáº¡o bÃ o báº±ng tÆ¡ ThiÃªn TÃ m Ä‘Ã£ Ä‘Æ°á»£c vÃ¡ láº¡i	4	68	\spr\item\questkey\taskobj062.spr	41	1	2	Má»™t chiáº¿c Äáº¡o bÃ o mÃ u xÃ¡m hoÃ n háº£o	0
+Ngá»c Thanh ChÃ¢n Kinh	4	69	\spr\item\questkey\taskobj063.spr	41	1	1	Äáº¡o giÃ¡o Tam Thanh Báº£o Äiá»ƒn. 	0
+ThÆ°á»£ng Thanh ChÃ¢n Kinh	4	70	\spr\item\questkey\taskobj064.spr	41	1	1	Äáº¡o giÃ¡o Tam Thanh Báº£o Äiá»ƒn. 	0
+ThÃ¡i Thanh ChÃ¢n Kinh	4	71	\spr\item\questkey\taskobj065.spr	41	1	1	Äáº¡o giÃ¡o Tam Thanh Báº£o Äiá»ƒn. 	0
+RÃ¢u cáº±m	4	72	\spr\item\questkey\taskobj066.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+CÃ¡i quáº¡t	4	73	\spr\item\questkey\taskobj067.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Thá»§ phÃ¡ch	4	74	\spr\item\questkey\taskobj068.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Ban Chá»‰	4	75	\spr\item\questkey\taskobj069.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Huá»‡ Tuyá»n Tá»­u 	4	76	\spr\item\questkey\taskobj070.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Kim LÄƒng XuÃ¢n	4	77	\spr\item\questkey\taskobj071.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+BÃ¡ch Hoa NhÆ°á»¡ng	4	78	\spr\item\questkey\taskobj072.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Kinh Hoa Lá»™	4	79	\spr\item\questkey\taskobj073.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Song CÃ¢u Äáº¡i KhÃºc	4	80	\spr\item\questkey\taskobj074.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+VÄƒn thÆ° 	4	81	\spr\item\questkey\taskobj075.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Äá»‹a Ä‘á»“ SÆ¡n HÃ  XÃ£ Táº¯c 	4	82	\spr\item\questkey\taskobj076.spr	41	2	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+TÃºi váº£i	4	83	\spr\item\questkey\taskobj077.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Má»™t sá»£i lÃ´ng chim Khá»•ng TÆ°á»›c	4	84	\spr\item\questkey\taskobj078.spr	41	1	2	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Äáº§u ngÆ°á»i	4	85	\spr\item\questkey\taskobj079.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+ Nhá»n Nhá»‡n	4	86	\spr\item\questkey\taskobj080.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Má»™c HÆ°Æ¡ng Äá»‰nh	4	87	\spr\item\questkey\taskobj081.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Ngá»c San hÃ´	4	88	\spr\item\questkey\taskobj082.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+"ChÃ¡nh phÃ¡i chi báº£o"	4	89	\spr\item\questkey\taskobj083.spr	41	1	2	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Bá»“ng Lai XuÃ¢n	4	90	\spr\item\questkey\taskobj084.spr	41	1	1	LÃ  "TiÃªn Tá»­u" á»Ÿ Äá»™ng ÄÃ¬nh há»“. mÃ¹i vá»‹ thÆ¡m ná»“ng, nuá»‘t rá»“i váº«n cÃ²n tiáº¿c, ráº¥t thÃ­ch há»£p vá»›i cÃ¡c vá»‹ Ä‘áº¡i hÃ¡n. 	0
+KÃª Huyáº¿t tháº¡ch 	4	91	\spr\item\questkey\taskobj085.spr	41	1	1	Má»™t loáº¡i báº£o tháº¡ch hiáº¿m tháº¥y, mÃ u Ä‘á» nhÆ° mÃ¡u, tÆ°Æ¡i há»“ng quÃ½ phÃ¡i, khÃ´ng dá»… mua Ä‘Æ°á»£c. TÆ°Æ¡ng truyá»n cÃ³ thá»ƒ trá»« yÃªu diá»‡t tÃ , mang Ä‘áº¿n nhiá»u may máº¯n	0
+Má»™t lÃ¡ cá» Gáº¥m	4	92	\spr\item\questkey\taskobj086.spr	41	1	2	Má»™t lÃ¡ cá» Gáº¥m mÃ u há»“ng, phÃ­a trÃªn cÃ³ thÃªu 4 chá»¯ VÃ ng "YÃªu dÃ¢n nhÆ° con". 	0
+Há»a TÃ­ch Dá»‹ch LÃ¢n Phiáº¿n	4	93	\spr\item\questkey\taskobj087.spr	41	1	1	Má»™t loáº¡i giÃ¡p thÃ´ng thÆ°á»ng, Ä‘Æ°á»£c may thÃªm da ká»³ lÃ¢n. 	0
+Lá»¥c Thá»§ Quy	4	94	\spr\item\questkey\taskobj088.spr	41	1	1	Má»™t loáº¡i Ä‘á»™ng váº­t quÃ½ hiáº¿m, vÃµ cá»§a nÃ³ cá»©ng cÃ³ thá»ƒ thá»ƒ sá»­ dá»¥ng nhiá»u phÆ°Æ¡ng diá»‡n. 	0
+NgÅ© Sáº¯c Tháº¡ch	4	95	\spr\item\questkey\taskobj089.spr	41	1	1	Trong truyá»n thuyáº¿t, nÃ³ tÆ°á»£ng trÆ°ng cho háº¡nh phÃºc, Loáº¡i Ä‘Ã¡ cÃ³ thá»ƒ mang Ä‘áº¿n sá»± an bÃ¬nh, phÃ¡t ra hÃ o quang ngÅ© sáº¯c lung linh	0
+ThiÃªn VÆ°Æ¡ng Di thÆ°	4	96	\spr\item\questkey\taskobj090.spr	41	1	1	Máº­t thÆ° cá»§a ThiÃªn VÆ°Æ¡ng Bang, bÃªn trong khÃ´ng nhá»¯ng chá»‰ cÃ³ ghi láº¡i nhá»¯ng phÆ°Æ¡ng thá»©c bá»‘ tráº­n tÃ¢m Ä‘áº¯c cá»§a ThiÃªn VÆ°Æ¡ng, mÃ  cÃ²n váº½ ráº¥t chi tiáº¿t vá»‹ trÃ­ bá»‘ trÃ­ háº£i quÃ¢n, bá»™ quÃ¢n xung quanh Äá»™ng ÄÃ¬nh há»“. 	0
+ThÆ° tÃ­n, Máº­t tÃ­n, Máº­t hÃ m. . . v. v. . 	4	97	\spr\item\questkey\taskobj091.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+ChÃ¬a khÃ³a thá»© nháº¥t	4	98	\spr\item\questkey\taskobj092.spr	41	1	1	DÃ¹ng Ä‘á»ƒ má»Ÿ Báº£o rÆ°Æ¡ng, bÃªn trong cÃ³ giáº¥u quyá»ƒn Máº­t phá»• "Há»a KhÃ­ Phá»•" cá»§a ÄÆ°á»ng mÃ´n. 	0
+ChÃ¬a khÃ³a thá»© hai	4	99	\spr\item\questkey\taskobj092-1.spr	41	1	1	DÃ¹ng Ä‘á»ƒ Ä‘i vÃ o táº§ng thá»© hai TrÃºc TÆ¡ Ä‘á»™ng cá»§a ÄÆ°á»ng mÃ´n. 	0
+ChÃ¬a khÃ³a thá»© ba	4	100	\spr\item\questkey\taskobj092-2.spr	41	1	1	DÃ¹ng Ä‘á»ƒ Ä‘i vÃ o táº§ng thá»© ba TrÃºc TÆ¡ Ä‘á»™ng cá»§a ÄÆ°á»ng mÃ´n. 	0
+ChÃ¬a khÃ³a ThiÃªn VÆ°Æ¡ng Bang	4	101	\spr\item\questkey\taskobj092-3.spr	41	1	1	Má»™t chiáº¿c chÃ¬a khÃ³a Ä‘á»ƒ má»Ÿ báº£o rÆ°Æ¡ng. 	0
+ChÃ¬a khÃ³a ThÃ¡nh Ä‘á»™ng	4	102	\spr\item\questkey\taskobj092-4.spr	41	1	1	Má»™t chiáº¿c chÃ¬a khÃ³a Ä‘á»ƒ má»Ÿ báº£o rÆ°Æ¡ng trong ThÃ¡nh Ä‘á»™ng. 	0
+ChÃ¬a khÃ³a	4	103	\spr\item\questkey\taskobj092-5.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+ChÃ¬a khÃ³a	4	104	\spr\item\questkey\taskobj092-6.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+ChÃ¬a khÃ³a	4	105	\spr\item\questkey\taskobj092.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+TÃ¬nh Hoa	4	106	\spr\item\questkey\taskobj093.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+ÄÆ°Æ¡ng Quy	4	107	\spr\item\questkey\taskobj094.spr	41	1	1	Má»™t loáº¡i dÆ°á»£c liá»‡u trong ÄÃ´ng Y. 	0
+XuyÃªn Khung	4	108	\spr\item\questkey\taskobj095.spr	41	1	1	Má»™t loáº¡i dÆ°á»£c liá»‡u trong ÄÃ´ng Y. 	0
+Ma HoÃ ng	4	109	\spr\item\questkey\taskobj096.spr	41	1	1	Má»™t loáº¡i dÆ°á»£c liá»‡u trong ÄÃ´ng Y. 	0
+HoÃ i Táº¥t	4	110	\spr\item\questkey\taskobj097.spr	41	1	1	Má»™t loáº¡i dÆ°á»£c liá»‡u trong ÄÃ´ng Y. 	0
+Dáº¡ Minh ChÃ¢u	4	111	\spr\item\questkey\taskobj098.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Tá»­ Má»¥c TÃºc	4	112	\spr\item\questkey\taskobj099.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	1
+Äá»‹a Cáº©m tháº£o	4	113	\spr\item\questkey\taskobj100.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	1
+Thiáº¿n tháº£o	4	114	\spr\item\questkey\taskobj101.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	1
+Há»• NhÄ© tháº£o	4	115	\spr\item\questkey\taskobj102.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	1
+Linh Chi	4	116	\spr\item\questkey\taskobj103.spr	41	1	1	"Má»™t loáº¡i dÆ°á»£c pháº©m quÃ½, tÄƒng cÆ°á»ng khÃ­ lá»±c, tÄƒng trÃ­ huá»‡. DÃ¹ng nhiá»u sáº½ trÆ°á»ng thá», cÃ³ cÃ´ng hiá»‡u cáº£i tá»­ hoÃ n sinh""TiÃªn tháº£o""tÃªn gá»i."	1
+SÆ¡n LÃ½ Há»“ng	4	117	\spr\item\questkey\taskobj104.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+LÆ°á»£ng NgÃ¢n KhoÃ¡ng	4	118	\spr\item\questkey\taskobj105.spr	41	1	1	Má»™t loáº¡i khoÃ¡ng tháº¡ch ráº¥t bÃ³ng sÃ¡ng, cÃ³ thá»ƒ dÃ¹ng Ä‘á»ƒ trÃ¡ng gÆ°Æ¡ng. 	1
+ChÃ¢n gÃ 	4	119	\spr\item\questkey\taskobj106.spr	41	1	1	MÃ³n Äƒn nÃ y ngoÃ i chÃ­n trong sá»‘ng, mÃ¹i thÆ¡m ná»±c ná»“ng, ngay cáº£ tháº§n tiÃªn cÅ©ng pháº£i thÃ¨m Äƒn. 	0
+Há»a Há»“	4	120	\spr\item\questkey\taskobj107.spr	41	1	1	Má»™t loáº¡i cÃ¡o thÃ¢n nhá» vÃ  dÃ i, toÃ n thÃ¢n mÃ u Ä‘á» huyáº¿t nÃªn cÃ²n gá»i lÃ  Há»a Há»“, nhanh nháº¹n Ä‘Ã¡ng yÃªu. 	0
+XÃ­ch Äá»“ng KhoÃ¡ng	4	121	\spr\item\questkey\taskobj108.spr	41	1	1	Má»™t loáº¡i KhoÃ¡ng Tháº¡ch. 	1
+Quáº£ng Hoáº¯c HÆ°Æ¡ng	4	122	\spr\item\questkey\taskobj109.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+GÃ  nÆ°á»›ng	4	123	\spr\item\questkey\taskobj110.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+ViÃªn Ä‘Ã¡	4	124	\spr\item\questkey\taskobj111.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Tiá»ƒu HoÃ ng Cáº©u	4	125	\spr\item\questkey\taskobj112.spr	41	1	1	Má»™t loáº¡i chÃ³ hoang nhá», lÃ´ng mÃ u vÃ ng. 	0
+Tiá»ƒu KhÃ´i LÆ°	4	126	\spr\item\questkey\taskobj113.spr	41	1	1	Má»™t loáº¡i La lÃºc nhá» lÃ´ng cÃ³ mÃ u xÃ¡m tro. 	0
+Äoáº¡n Kiáº¿mâ€œYá»ƒm Nháº­tâ€	4	127	\spr\item\questkey\taskobj114.spr	41	1	2	Má»™t thanh kiáº¿m thá»i cá»•, tÃªn gá»iâ€œYá»ƒm Nháº­tâ€. 	0
+Äoáº¡n Kiáº¿mâ€œÄoáº¡n Thá»§yâ€	4	128	\spr\item\questkey\taskobj115.spr	41	1	2	Má»™t thanh kiáº¿m thá»i cá»•, tÃªn gá»iâ€œÄoáº¡n Thá»§yâ€. 	0
+Äoáº¡n Kiáº¿mâ€œChuyá»ƒn PhÃ¡châ€	4	129	\spr\item\questkey\taskobj116.spr	41	1	2	Má»™t thanh kiáº¿m thá»i cá»•, tÃªn gá»iâ€œChuyá»ƒn PhÃ¡châ€. 	0
+Äoáº¡n Kiáº¿mâ€œTrá»« TÃ â€	4	130	\spr\item\questkey\taskobj117.spr	41	1	2	Má»™t thanh kiáº¿m thá»i cá»•, tÃªn gá»iâ€œTrá»« TÃ â€. 	0
+Äoáº¡n Kiáº¿mâ€œDiá»‡t Há»“nâ€	4	131	\spr\item\questkey\taskobj118.spr	41	1	2	Má»™t thanh kiáº¿m thá»i cá»•, tÃªn gá»iâ€œDiá»‡t Há»“nâ€. 	0
+SÃ¡ch da DÃª	4	132	\spr\item\questkey\taskobj119.spr	41	1	1	Má»™t quyá»ƒn máº­t thÆ° ghi láº¡i táº¥t cáº£ nhá»¯ng bÃ­ máº­t hoáº¡t Ä‘á»™ng cá»§a Kim quá»‘c, cáº¥t trong thÃ¡nh Ä‘á»™ng cá»§a ThiÃªn Nháº«n giÃ¡o. 	0
+Cá» Há»a Mi	4	133	\spr\item\questkey\taskobj120.spr	41	1	2	Má»™t loáº¡i tháº£o má»™c chá»‰ sá»‘ng á»Ÿ cÃ¡c vÃ¹ng sÆ¡n cÆ°á»›c hoang dÃ£. 	0
+Há»£p Hoan	4	134	\spr\item\questkey\taskobj121.spr	41	1	1	Má»™t loáº¡i dÆ°á»£c liá»‡u trong ÄÃ´ng Y. 	0
+Huyá»n SÃ¢m	4	135	\spr\item\questkey\taskobj122.spr	41	1	1	Má»™t loáº¡i dÆ°á»£c liá»‡u, cÃ³ thá»ƒ thÄƒng Ã¢m giÃ¡ng há»a, giáº£i Ä‘á»™c nhuáº­n trÆ°á»ng. 	0
+PhÃ²ng Ká»·	4	136	\spr\item\questkey\taskobj123.spr	41	1	1	Má»™t loáº¡i dÆ°á»£c liá»‡u trong ÄÃ´ng Y. 	0
+Chu Sa 	4	137	\spr\item\questkey\taskobj124.spr	41	1	1	Má»™t loáº¡i dÆ°á»£c liá»‡u trong ÄÃ´ng Y. 	0
+Tá»« Thiáº¿t KhoÃ¡ng	4	138	\spr\item\questkey\taskobj125.spr	41	1	1	Má»™t loáº¡i KhoÃ¡ng Tháº¡ch. 	1
+HoÃ ng cung thÃ´ng hÃ nh lá»‡nh	4	139	\spr\item\questkey\taskobj126.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Má»™t miáº¿ng máº­t Gáº¥u	4	140	\spr\item\questkey\taskobj127.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Má»™t bao TÃ­n Tháº¡ch	4	141	\spr\item\questkey\taskobj128.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Xáº¡ HÆ°Æ¡ng	4	142	\spr\item\questkey\taskobj129.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+NhÃ£n KÃ­nh VÆ°Æ¡ng MÃ£ng XÃ 	4	143	\spr\item\questkey\taskobj130.spr	41	2	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+HÃ  Thá»§ Ã”	4	144	\spr\item\questkey\taskobj131.spr	41	1	1	Má»™t loáº¡i dÆ°á»£c liá»‡u, cÃ³ thá»ƒ trÃ¡ng dÆ°Æ¡ng cÆ°á»ng cá»‘t, Ä‘en tÃ³c tráº¯ng da. 	0
+ThiÃªn VÆ°Æ¡ng Lá»‡nh	4	145	\spr\item\questkey\taskobj132.spr	41	1	1	Lá»‡nh bÃ i báº±ng gá»—, trÃªn cÃ³ kháº¯c hai chá»¯ â€œThiÃªn VÆ°Æ¡ngâ€, Máº·c dÃ¹ trÃ´ng khÃ´ng Ä‘Æ°á»£c Ä‘áº¹p nhÆ°ng lÃ  tÃ­n váº­t cá»§a ThiÃªn vÆ°Æ¡ng Bang, khÃ´ng thá»ƒ xem thÆ°á»ng. 	0
+Con thá»	4	146	\spr\item\questkey\taskobj133.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Báº¡ch Hoa XÃ  Thiá»‡t tháº£o	4	147	\spr\item\questkey\taskobj134.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Hoa sen	4	148	\spr\item\questkey\taskobj135.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Ba cÃ¡i trá»©ng gÃ 	4	149	\spr\item\questkey\taskobj136.spr	41	1	1	Loáº¡i trá»©ng gÃ  thÃ´ng thÆ°á»ng. 	0
+NÄƒm con tháº¡ch sÃ¹ng	4	150	\spr\item\questkey\taskobj137.spr	41	1	1	Loáº¡i tháº¡ch sÃ¹ng vÃ ng sáº«m thÆ°á»ng tháº¥y. 	0
+ÄÃ¡ to	4	151	\spr\item\questkey\taskobj138.spr	41	2	2	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+CÃ´ng vÄƒn tá»« TÆ°Æ¡ng DÆ°Æ¡ng Ä‘Æ°a Ä‘áº¿n Phá»¥ng TÆ°á»ng	4	152	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« TÆ°Æ¡ng DÆ°Æ¡ng phá»§ Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ Phá»¥ng TÆ°á»ng. 	0
+CÃ´ng vÄƒn tá»« Phá»¥ng TÆ°á»ng Ä‘Æ°a Ä‘áº¿n Äáº¡i LÃ½	4	153	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« Phá»¥ng TÆ°á»ng phá»§ Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ Äáº¡i LÃ½. 	0
+CÃ´ng vÄƒn tá»« Phá»¥ng TÆ°á»ng Ä‘Æ°a Ä‘áº¿n LÃ¢m An	4	154	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« Phá»¥ng TÆ°á»ng phá»§ Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ LÃ¢m An. 	0
+CÃ´ng vÄƒn tá»« ThÃ nh ÄÃ´ Ä‘Æ°a Ä‘áº¿n Biá»‡n Kinh	4	155	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« ÄÃ´ ThÃ nh phá»§ Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ Biá»‡n Kinh. 	0
+CÃ´ng vÄƒn tá»« Äáº¡i LÃ½ Ä‘Æ°a Ä‘áº¿n TÆ°Æ¡ng DÆ°Æ¡ng	4	156	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« Äáº¡i LÃ½ phá»§ Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ TÆ°Æ¡ng DÆ°Æ¡ng. 	0
+CÃ´ng vÄƒn tá»« Äáº¡i LÃ½ Ä‘Æ°a Ä‘áº¿n DÆ°Æ¡ng ChÃ¢u	4	157	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« Äáº¡i LÃ½ phá»§ Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ DÆ°Æ¡ng ChÃ¢u. 	0
+CÃ´ng vÄƒn tá»« TÆ°Æ¡ng DÆ°Æ¡ng Ä‘Æ°a Ä‘áº¿nThÃ nh ÄÃ´	4	158	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« TÆ°Æ¡ng DÆ°Æ¡ng phá»§ Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ DÆ°Æ¡ng ChÃ¢u. 	0
+ThiÃªn Nháº«n Máº­t thÆ°	4	159	\spr\item\questkey\taskobj091.spr	41	1	1	Má»™t bá»©c máº­t thÆ°. 	0
+ChÃ¬a khÃ³a thá»© nháº¥t cá»§a Thiáº¿t ThÃ¡p	4	160	\spr\item\questkey\taskobj092-6.spr	41	1	1	ChÃ¬a khÃ³a má»Ÿ cÆ¡ quan thá»© nháº¥t cá»§a Thiáº¿t ThÃ¡p. 	0
+ChÃ¬a khÃ³a thá»© hai cá»§a Thiáº¿t ThÃ¡p	4	161	\spr\item\questkey\taskobj092-6.spr	41	1	1	ChÃ¬a khÃ³a má»Ÿ cÆ¡ quan thá»© hai cá»§a Thiáº¿t ThÃ¡p. 	0
+ChÃ¬a khÃ³a thá»© ba cá»§a Thiáº¿t ThÃ¡p	4	162	\spr\item\questkey\taskobj092-6.spr	41	1	1	ChÃ¬a khÃ³a má»Ÿ cÆ¡ quan thá»© ba cá»§a Thiáº¿t ThÃ¡p. 	0
+ThÆ° tÃ­n cá»§a chÆ°á»Ÿng mÃ´n VÃµ Äang	4	163	\spr\item\questkey\taskobj091.spr	41	1	1	Má»™t bá»©c thÆ°. 	0
+Há»“i thÆ° cá»§a Nhuáº­n NÆ°Æ¡ng	4	164	\spr\item\questkey\taskobj091.spr	41	1	1	Má»™t bá»©c thÆ°. 	0
+chiáº¿c nháº«n MÃ£ NÃ£o 	4	165	\spr\item\equip\ring\obj-ring09.spr	41	1	1	Má»™t chiáº¿c nháº«n MÃ£ NÃ£o. 	0
+Linh Xáº¡ HÆ°Æ¡ng Nang	4	166	\spr\item\equip\waist\obj-waist08.spr	41	1	2	Má»™t tÃºi Linh Xáº¡ HÆ°Æ¡ng. 	0
+Nháº¡n TÃ¬nh há»™ thÃ¢n phÃ¹	4	167	\spr\item\equip\nick\obj-neck14.spr	41	2	1	Má»™t cÃ¡i Nháº¡n TÃ¬nh há»™ thÃ¢n phÃ¹. 	0
+BÃ­ch Tá»· Giá»›i Chá»‰	4	168	\spr\item\equip\ring\obj-ring04.spr	41	1	1	Má»™t cÃ¡i BÃ­ch Tá»· Giá»›i Chá»‰. 	0
+CÃ´ng vÄƒn tá»« DÆ°Æ¡ng ChÃ¢u Ä‘Æ°a Ä‘áº¿n Phá»¥ng TÆ°á»ng	4	169	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« phá»§ DÆ°Æ¡ng ChÃ¢u Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ Phá»¥ng TÆ°á»ng. 	0
+CÃ´ng vÄƒn tá»« Biá»‡n Kinh Ä‘Æ°a Ä‘áº¿n Äáº¡i LÃ½	4	170	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« phá»§ Biá»‡n Kinh Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ Äáº¡i LÃ½. 	0
+CÃ´ng vÄƒn tá»« ThÃ nh ÄÃ´ Ä‘Æ°a Ä‘áº¿n LÃ¢m An	4	171	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« phá»§ ThÃ nh ÄÃ´ Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ LÃ¢m An. 	0
+CÃ´ng vÄƒn tá»« LÃ¢m An Ä‘Æ°a Ä‘áº¿n Biá»‡n Kinh	4	172	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« phá»§ LÃ¢m An Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ Biá»‡n Kinh. 	0
+CÃ´ng vÄƒn tá»« LÃ¢m An Ä‘Æ°a Ä‘áº¿n TÆ°Æ¡ng DÆ°Æ¡ng	4	173	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« phá»§ LÃ¢m An Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ TÆ°Æ¡ng DÆ°Æ¡ng. 	0
+CÃ´ng vÄƒn tá»« Biá»‡n Kinh Ä‘Æ°a Ä‘áº¿n DÆ°Æ¡ng ChÃ¢u	4	174	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« phá»§ Biá»‡n Kinh Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ DÆ°Æ¡ng ChÃ¢u. 	0
+CÃ´ng vÄƒn tá»« DÆ°Æ¡ng ChÃ¢u Ä‘Æ°a Ä‘áº¿n ThÃ nh ÄÃ´	4	175	\spr\item\questkey\taskobj075.spr	41	1	1	CÃ´ng vÄƒn tá»« phá»§ DÆ°Æ¡ng ChÃ¢u Ä‘Æ°a Ä‘áº¿n dá»‹ch tráº¡m á»Ÿ phá»§ ThÃ nh ÄÃ´. 	0
+GiÃ n nÃ¡	4	176	\spr\item\questkey\taskobj139.spr	41	1	1	Má»™t cÃ¡i giÃ n nÃ¡ vá»«a lÃ m xong, lÃ  má»™t trong nhá»¯ng mÃ³n mÃ  Ä‘á»©a bÃ© thÃ­ch nháº¥t. 	0
+NhÃ¡nh cÃ¢y	4	177	\spr\item\questkey\taskobj142.spr	41	1	1	NhÃ¡nh cÃ¢y cÃ³ hÃ¬nh chá»¯ Y. 	0
+NgÆ°u BÃ¬	4	178	\spr\item\questkey\taskobj143.spr	41	1	1	Loáº¡i da TrÃ¢u thuá»™c theo cÃ¡ch thÃ´ng thÆ°á»ng. 	0
+XuyÃªn Bá»‘i hoÃ n	4	179	\spr\item\questkey\taskobj144.spr	41	1	1	Loáº¡i thuá»‘c thÆ°á»ng dÃ¹ng Ä‘á»ƒ trá»‹ ho. 	0
+Tá»³ BÃ  hoÃ n	4	180	\spr\item\questkey\taskobj144.spr	41	1	1	Loáº¡i thuá»‘c thÆ°á»ng dÃ¹ng Ä‘á»ƒ trá»‹ phong hÃ n. 	0
+NhÄ© HoÃ n	4	181	\spr\item\questkey\taskobj145.spr	41	1	1	Má»™t Ä‘Ã´i khuyÃªn tai nhá» báº±ng vÃ ng. 	0
+Tá»­ YÃªn Ngá»c Bá»™i	4	182	\spr\item\questkey\taskobj140.spr	41	1	1	Má»™t miáº¿ng ThÃºy Ngá»c Ngá»c Bá»™i ráº¥t cÅ©, trÃªn Ngá»c Tháº¡ch Ä‘Æ°á»£c Ä‘iÃªu kháº£m ráº¥t Ä‘áº¹p. 	0
+Tranh chá»¯	4	183	\spr\item\questkey\taskobj141.spr	41	1	1	Má»™t bá»©c tranh chá»¯ cá»• xÆ°a, nhÃ¬n tháº¥y rá»“i thÃ¬ khÃ´ng thá»ƒ bá» qua. 	0
+Kim YÃªu ÄÃ¡i	4	184	\spr\item\equip\sash\obj-sash09.spr	41	2	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Há»• Cá»‘t	4	185	\spr\item\questkey\taskobj146.spr	41	1	1	XÆ°Æ¡ng Ä‘áº§u cá»§a Há»•, má»™t loáº¡i dÆ°á»£c liá»‡u khÃ´ng thá»ƒ thiáº¿u trong ÄÃ´ng Y. 	0
+Xáº¡ HÆ°Æ¡ng Há»• Cá»‘t Cao	4	186	\spr\item\questkey\taskobj147.spr	41	1	1	Má»™t thá»© ÄÃ´ng dÆ°á»£c chuyÃªn trá»‹ cÃ¡c chá»©ng viÃªm khá»›p. 	0
+NgÅ© HÆ°Æ¡ng Äáº­u HÅ© Can	4	187	\spr\item\questkey\taskobj148.spr	41	1	1	MÃ³n Äƒn ná»•i tiáº¿ng á»Ÿ cÃ¡c lá»¯ quÃ¡n trong Chu TiÃªn tráº¥n, xa gáº§n Ä‘á»u biáº¿t. 	0
+KÃª Tháº§n Lá»¥c	4	188	\spr\item\questkey\taskobj075.spr	41	1	1	Má»™t dáº¡ng tiá»ƒu thuuyáº¿t tháº§n quÃ¡i thá»i sÆ¡ Tá»‘ng, hÃ m 150 Má»™t cÃ¢u chuyá»‡n tháº§n quÃ¡i.	0
+Di KiÃªn ChÃ­	4	189	\spr\item\questkey\taskobj075.spr	41	1	1	Má»™t dáº¡ng tiá»ƒu thuyáº¿t tháº§n quÃ¡i thá»i Tá»‘ng, ráº¥t Ä‘Æ°á»£c Æ°a chuá»™ng. 	0
+Quáº¡t lÃ¡ sen	4	190	\spr\item\questkey\taskobj067.spr	41	1	1	Loáº¡i quáº¡t ghÃ©p tá»« lÃ¡ sen, CÃ¡c vÄƒn nhÃ¢n Nho sÄ© thÃ­ch dÃ¹ng. 	0
+VÃ²ng tay	4	191	\spr\item\equip\bangle\obj-bangle06.spr	41	1	2	Loáº¡i vÃ²ng ná»¯ giá»›i thÆ°á»ng Ä‘eo, ráº¥t cÅ© ká»¹ nhÆ°ng cÃ³ giÃ¡ trá»‹. 	0
+KhÄƒn UyÃªn Æ¯Æ¡ng	4	192	\spr\item\questkey\taskobj068.spr	41	1	1	Loáº¡i khÄƒn quáº¥n cÃ³ thÃªu hÃ¬nh ong bÆ°á»›m, ká»¹ thuáº­t tinh xáº£o. 	0
+BUG	4	193	\spr\item\questkey\taskobj005.spr	41	1	1	ChÃºc má»«ng, báº¡n gáº·p Ä‘Æ°á»£c bug rá»“i!	0
+Hoa tÆ°Æ¡i	4	194	\spr\item\questkey\flower.spr	330	1	1	Má»™t Ä‘Ã³a hoa tÆ°Æ¡i Ä‘áº¹pcÃ³ thá»ƒ biá»ƒu Ä‘áº¡t Ä‘Æ°á»£c tÃ¬nh cáº£m cá»§a mÃ¬nh. 	1
+Nháº¡c VÆ°Æ¡ng Kiáº¿m	4	195	\spr\item\questkey\å²³ç‹å‰‘.spr	41	2	3	Bá»™i kiáº¿m cá»§a Nháº¡c Phi, tÃ­n váº­t Ä‘á»ƒ kiáº¿n láº­p bang há»™i. 	1
+Thiáº¿t ThÆ°á»£c Thi	4	196	\spr\item\questkey\taskobj092-6.spr	41	1	1	Má»™t chiáº¿c chÃ¬a khÃ³a Sáº¯t tÃ¬m tháº¥y trong hang Ä‘á»™ng cá»§a Äiá»ƒm ThÆ°Æ¡ng sÆ¡n	0
+Äá»“ng ThÆ°á»£c Thi	4	197	\spr\item\questkey\taskobj092-6.spr	41	1	1	Má»™t chiáº¿c chÃ¬a khÃ³a Äá»“ng tÃ¬m tháº¥y trong hang Ä‘á»™ng cá»§a Äiá»ƒm ThÆ°Æ¡ng sÆ¡n	0
+NgÃ¢n ThÆ°á»£c Thi	4	198	\spr\item\questkey\taskobj092-6.spr	41	1	1	Má»™t chiáº¿c chÃ¬a khÃ³a Báº¡c tÃ¬m tháº¥y trong hang Ä‘á»™ng cá»§a Äiá»ƒm ThÆ°Æ¡ng sÆ¡n	0
+Bá»©c Ä‘á»‹a Ä‘á»“ Trung NguyÃªn	4	199	\spr\item\questkey\taskobj076.spr	41	2	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+TÃºi váº£i thá»© tÃ¡m	4	200	\spr\item\questkey\taskobj077.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+TÃºi váº£i thá»© hai	4	201	\spr\item\questkey\taskobj077.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+ChÃ¬a khÃ³a CÃ¡i bang BÃ­nh	4	202	\spr\item\questkey\taskobj092-6.spr	41	1	1	ChÃ¬a khÃ³a tÃ¬m tháº¥y Ä‘Æ°á»£c trong máº­t Ä‘á»™ng cá»§a CÃ¡i bang, trÃªn Ä‘Ã³ cÃ³ viáº¿t má»™t chá»¯â€œ BÃ­nh â€ 	0
+ChÃ¬a khÃ³a CÃ¡i bang GiÃ¡p	4	203	\spr\item\questkey\taskobj092-6.spr	41	1	1	ChÃ¬a khÃ³a tÃ¬m tháº¥y Ä‘Æ°á»£c trong máº­t Ä‘á»™ng cá»§a CÃ¡i bang, trÃªn Ä‘Ã³ cÃ³ viáº¿t má»™t chá»¯â€œGiÃ¡pâ€	0
+ChÃ¬a khÃ³a CÃ¡i bang áº¥t	4	204	\spr\item\questkey\taskobj092-6.spr	41	1	1	ChÃ¬a khÃ³a tÃ¬m tháº¥y Ä‘Æ°á»£c trong máº­t Ä‘á»™ng cá»§a CÃ¡i bang, trÃªn Ä‘Ã³ cÃ³ viáº¿t má»™t chá»¯â€œáº¥tâ€	0
+TÃºi váº£i thá»© chÃ­n	4	205	\spr\item\questkey\taskobj077.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+TÃºi váº£i thá»© sÃ¡u	4	206	\spr\item\questkey\taskobj077.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+TÃºi váº£i thá»© báº£y	4	207	\spr\item\questkey\taskobj077.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+TÃºi váº£i thá»© ba	4	208	\spr\item\questkey\taskobj077.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+TÃºi váº£i thá»© tÆ°	4	209	\spr\item\questkey\taskobj077.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+TÃºi váº£i thá»© nÄƒm	4	210	\spr\item\questkey\taskobj077.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+TÃºi váº£i thá»© nháº¥t	4	211	\spr\item\questkey\taskobj077.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+ChÃ¬a khÃ³a Kiáº¿n TÃ­nh Phong SÆ¡n Ä‘á»™ng	4	212	\spr\item\questkey\taskobj092.spr	41	1	1	Má»™t chiáº¿c chÃ¬a khÃ³a tÃ¬m tháº¥y trong hang Ä‘á»™ng cá»§a Kiáº¿n TÃ­nh Phong SÆ¡n	0
+ChÃ¬a khÃ³a bÄƒng lao	4	213	\spr\item\questkey\taskobj092.spr	41	1	1	ChÃ¬a khÃ³a Ä‘á»ƒ má»Ÿ bÄƒng lao	0
+BÃ¡t nhÃ  sÆ°	4	214	\spr\item\questkey\taskobj032.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Thiá»n trÆ°á»£ng	4	215	\spr\item\questkey\taskobj030.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Má»™c NgÆ°	4	216	\spr\item\questkey\taskobj031.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Niá»‡m ChÃ¢u	4	217	\spr\item\questkey\taskobj029.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+KiÃªn Tinh Tháº¡ch	4	218	\spr\item\questkey\taskobj025.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+ThÆ° tÃ­n chá»©ng minh	4	219	\spr\item\questkey\taskobj091.spr	41	1	1	Bá»©c thÆ° tÃ­n mÃ  nhá»¯ng Äƒn mÃ y á»Ÿ Biá»‡n Kinh Ä‘Ã£ giao cho cÃ¡c chÆ° tÄƒng á»Ÿ Thiáº¿u LÃ¢m Tá»±	0
+MÆ°á»i bao TÃ­n Tháº¡ch	4	220	\spr\item\questkey\taskobj128.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Má»™c HÆ°Æ¡ng Äá»‰nh tháº­t	4	221	\spr\item\questkey\taskobj081.spr	41	1	1	Má»™c HÆ°Æ¡ng Äá»‰nh tháº­t sáº½ phÃ¡t ra Ã¡nh sÃ¡ng huyá»n áº£o	0
+TÃ­ch Äá»™c ChÃ¢u	4	222	\spr\item\questkey\taskobj083.spr	41	1	2	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Sá»£i lÃ´ng chim Khá»•ng TÆ°á»›c thá»© hai	4	223	\spr\item\questkey\taskobj079.spr	41	1	2	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Sá»£i lÃ´ng chim Khá»•ng TÆ°á»›c thá»© ba	4	224	\spr\item\questkey\taskobj080.spr	41	1	2	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Sá»£i lÃ´ng chim Khá»•ng TÆ°á»›c thá»© tÆ°	4	225	\spr\item\questkey\taskobj081.spr	41	1	2	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Sá»£i lÃ´ng chim Khá»•ng TÆ°á»›c thá»© nÄƒm	4	226	\spr\item\questkey\taskobj082.spr	41	1	2	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Sá»£i lÃ´ng chim Khá»•ng TÆ°á»›c thá»© nháº¥t	4	227	\spr\item\questkey\taskobj078.spr	41	1	2	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Thá»‹t heo rá»«ng 	4	228	\spr\item\questkey\taskobj150.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+PhÃ¡ Äao	4	229	\spr\item\questkey\taskobj152.spr	41	1	2	Má»™t thanh Ä‘ao bá»‹ gÃ£y máº» ráº¥t nham nhá»Ÿ	0
+Báº£o Ä‘ao	4	230	\spr\item\questkey\taskobj151.spr	41	1	2	Má»™t thanh Ä‘ao phÃ¡t ra Ã¡nh sÃ¡ng láº¡nh, trÃªn Ä‘ao cÃ³ kháº¯c má»™t chá»¯ â€œBÃ nhâ€ 	0
+DÆ°Æ¡ng XuÃ¢n Linh Chi	4	231	\spr\item\questkey\taskobj153.spr	41	1	1	Má»™t loáº¡i dÆ°á»£c tháº£o chá»‰ má»c á»Ÿ nhá»¯ng vÃ¹ng hoang dÃ£	0
+Báº¡ch Tuyáº¿t BÃ¡ch Há»£p	4	232	\spr\item\questkey\taskobj103.spr	41	1	1	Má»™t loáº¡i BÃ¡ch há»£p hoa Ä‘áº·c thÃ¹, ráº¥t hiáº¿m tháº¥y	0
+Pháº¡n Lam	4	233	\spr\item\questkey\taskobj154.spr	41	1	1	Má»™t loáº¡i chÃ©n thÃ´ng thÆ°á»ng	0
+A Kinh Giá»›i chá»‰	4	234	\spr\item\equip\ring\obj-ring09.spr	41	1	1	Má»™t loáº¡i nháº«n Ä‘eo báº±ng MÃ£ NÃ£o, Ä‘iÃªu ráº¥t ráº¥t tinh táº¿	0
+Má»™t bá»©c thÆ° khÃ´ng viáº¿t tÃªn ngÆ°á»i nháº­n	4	235	\spr\item\questkey\taskobj091.spr	41	1	1	Bá»©c thÆ° cá»§a má»™t ngÆ°á»i vÃ´ danh gá»­i cho chÆ°á»Ÿng mÃ´n hiá»‡n thá»i	0
+ThÃ­ch SÃ¡t Máº­t hÃ m	4	236	\spr\item\questkey\taskobj091.spr	41	1	1	Bá»©c máº­t hÃ m cá»§a Kim quá»‘c, muá»‘n thÃ­ch sÃ¡t TrÆ°Æ¡ng Tuáº¥n	0
+ThÃºy YÃªn Cáº¥m Ä‘á»‹a	4	237	\spr\item\questkey\taskobj007.spr	41	1	1	Váº­t pháº©m trong nhiá»‡m vá»¥	0
+Lan Thá»§y Tinh	4	238	\spr\item\questkey\baoshi_zhuanxu.spr	333	1	1	Loáº¡i thá»§y tinh cÃ³ thá»ƒ giÃºp thay Ä‘á»•i thuá»™c tÃ­nh NgÅ© hÃ nh. 	1
+Tá»­ Thá»§y Tinh	4	239	\spr\item\questkey\baoshi_xingtian.spr	333	1	1	Loáº¡i thá»§y tinh cÃ³ thá»ƒ giÃºp thay Ä‘á»•i, nÃ¢ng cao Ä‘áº³ng cáº¥p. 	1
+Lá»¥c Thá»§y Tinh	4	240	\spr\item\questkey\baoshi_nvwa.spr	333	1	1	Loáº¡i thá»§y tinh cÃ³ thá»ƒ giÃºp thay Ä‘á»•i, nÃ¢ng cao Ma lá»±c chÆ°á»Ÿng phÃ¡p. 	1
+Hoa SÆ¡n Anh HÃ¹ng Lá»‡nh	4	241	\spr\item\questkey\taskobj126.spr	41	1	1	TÃ­n váº­t Ä‘á»ƒ tham gia Anh HÃ¹ng Há»™i á»Ÿ Hoa sÆ¡n. 	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	242	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	243	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« LÃ¢m An Ä‘Æ°a Ä‘áº¿n Phá»¥ng TÆ°á»ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	244	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« LÃ¢m An Ä‘Æ°a Ä‘áº¿n ThÃ nh ÄÃ´	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	245	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« LÃ¢m An Ä‘Æ°a Ä‘áº¿n Äáº¡i LÃ½	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	246	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« LÃ¢m An Ä‘Æ°a Ä‘áº¿n Biá»‡n Kinh	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	247	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« LÃ¢m An Ä‘Æ°a Ä‘áº¿n TÆ°Æ¡ng DÆ°Æ¡ng 	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	248	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« LÃ¢m An Ä‘Æ°a Ä‘áº¿n DÆ°Æ¡ng ChÃ¢u	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	249	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	250	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	251	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	252	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Phá»¥ng TÆ°á»ng Ä‘Æ°a Ä‘áº¿n LÃ¢m An	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	253	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	254	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Phá»¥ng TÆ°á»ng Ä‘Æ°a Ä‘áº¿n ThÃ nh ÄÃ´	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	255	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Phá»¥ng TÆ°á»ng Ä‘Æ°a Ä‘áº¿n Äáº¡i LÃ½	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	256	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Phá»¥ng TÆ°á»ng Ä‘Æ°a Ä‘áº¿n Biá»‡n Kinh	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	257	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Phá»¥ng TÆ°á»ng Ä‘Æ°a Ä‘áº¿n TÆ°Æ¡ng DÆ°Æ¡ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	258	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Phá»¥ng TÆ°á»ng Ä‘Æ°a Ä‘áº¿n DÆ°Æ¡ng ChÃ¢u	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	259	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	260	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	261	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	262	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« ThÃ nh ÄÃ´ Ä‘Æ°a Ä‘áº¿n LÃ¢m An	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	263	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« ThÃ nh ÄÃ´ Ä‘Æ°a Ä‘áº¿n Phá»¥ng TÆ°á»ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	264	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	265	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« ThÃ nh ÄÃ´ Ä‘Æ°a Ä‘áº¿n Äáº¡i LÃ½	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	266	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« ThÃ nh ÄÃ´ Ä‘Æ°a Ä‘áº¿n Biá»‡n Kinh	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	267	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« ThÃ nh ÄÃ´ Ä‘Æ°a Ä‘áº¿n TÆ°Æ¡ng DÆ°Æ¡ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	268	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« ThÃ nh ÄÃ´ Ä‘Æ°a Ä‘áº¿n DÆ°Æ¡ng ChÃ¢u	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	269	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	270	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	271	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	272	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Äáº¡i LÃ½ Ä‘Æ°a Ä‘áº¿n LÃ¢m An	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	273	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Äáº¡i LÃ½ Ä‘Æ°a Ä‘áº¿n Phá»¥ng TÆ°á»ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	274	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Äáº¡i LÃ½ Ä‘Æ°a Ä‘áº¿n ThÃ nh ÄÃ´	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	275	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	276	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Äáº¡i LÃ½ Ä‘Æ°a Ä‘áº¿n Biá»‡n Kinh	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	277	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Äáº¡i LÃ½ Ä‘Æ°a Ä‘áº¿n TÆ°Æ¡ng DÆ°Æ¡ng 	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	278	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Äáº¡i LÃ½ Ä‘Æ°a Ä‘áº¿n DÆ°Æ¡ng ChÃ¢u	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	279	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	280	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	281	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	282	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Biá»‡n Kinh Ä‘Æ°a Ä‘áº¿n LÃ¢m An	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	283	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Biá»‡n Kinh Ä‘Æ°a Ä‘áº¿n Phá»¥ng TÆ°á»ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	284	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Biá»‡n Kinh Ä‘Æ°a Ä‘áº¿n ThÃ nh ÄÃ´	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	285	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Biá»‡n Kinh Ä‘Æ°a Ä‘áº¿n Äáº¡i LÃ½	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	286	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	287	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Biá»‡n Kinh Ä‘Æ°a Ä‘áº¿n TÆ°Æ¡ng DÆ°Æ¡ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	288	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« Biá»‡n Kinh Ä‘Æ°a Ä‘áº¿n DÆ°Æ¡ng ChÃ¢u	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	289	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	290	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	291	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	292	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« TÆ°Æ¡ng DÆ°Æ¡ng Ä‘Æ°a Ä‘áº¿n LÃ¢m An	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	293	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« TÆ°Æ¡ng DÆ°Æ¡ng Ä‘Æ°a Ä‘áº¿n Phá»¥ng TÆ°á»ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	294	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« TÆ°Æ¡ng DÆ°Æ¡ng Ä‘Æ°a Ä‘áº¿n ThÃ nh ÄÃ´	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	295	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« TÆ°Æ¡ng DÆ°Æ¡ng Ä‘Æ°a Ä‘áº¿n Äáº¡i LÃ½	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	296	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« TÆ°Æ¡ng DÆ°Æ¡ng Ä‘Æ°a Ä‘áº¿n Biá»‡n Kinh	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	297	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	298	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« TÆ°Æ¡ng DÆ°Æ¡ng Ä‘Æ°a Ä‘áº¿n DÆ°Æ¡ng ChÃ¢u	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	299	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	300	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	301	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	302	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« DÆ°Æ¡ng ChÃ¢u Ä‘Æ°a Ä‘áº¿n LÃ¢m An	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	303	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« DÆ°Æ¡ng ChÃ¢u Ä‘Æ°a Ä‘áº¿n Phá»¥ng TÆ°á»ng	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	304	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« DÆ°Æ¡ng ChÃ¢u Ä‘Æ°a Ä‘áº¿n ThÃ nh ÄÃ´	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	305	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« DÆ°Æ¡ng ChÃ¢u Ä‘Æ°a Ä‘áº¿n Äáº¡i LÃ½	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	306	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« DÆ°Æ¡ng ChÃ¢u Ä‘Æ°a Ä‘áº¿n Biá»‡n Kinh	0
+Dá»‹ch tráº¡m truyá»n thÆ°	4	307	\spr\item\questkey\taskobj075.spr	41	1	1	HÃ m thÆ° tá»« DÆ°Æ¡ng ChÃ¢u Ä‘Æ°a Ä‘áº¿n TÆ°Æ¡ng DÆ°Æ¡ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	308	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	309	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	310	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	311	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	312	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	313	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	314	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	315	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	316	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	317	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	318	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	319	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	320	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	321	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	322	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	323	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	324	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	325	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	326	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	327	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	328	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	329	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	330	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	331	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	332	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	333	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	334	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	335	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	336	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	337	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	338	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	339	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	340	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	4	341	\spr\item\questkey\taskobj075.spr	41	1	1	Bá»©c hÃ m thÆ° vÃ´ dá»¥ng	0
+NgÃ¢n NguyÃªn Báº£o	4	342	\spr\item\questkey\obj_item_cards.spr	339	1	1	Má»™t miáº¿ng Báº¡ch NgÃ¢n NguyÃªn Báº£o to	1
+Kim NguyÃªn Báº£o	4	343	\spr\item\questkey\obj_item_cardg.spr	340	1	1	Má»™t miáº¿ng HoÃ ng Kim NguyÃªn Báº£o to	1
+Bao lÃ¬ xÃ¬ hÃ´n lá»…	4	344	\spr\item\questkey\obj_item_hehuan.spr	348	1	1	Bao lÃ¬ xÃ¬ hÃ´n lá»…	1
+KhÄƒn UyÃªn Æ¯Æ¡ng	4	345	\spr\item\questkey\obj_item_yuanyang.spr	349	1	1	KhÄƒn UyÃªn Æ¯Æ¡ng	1
+TÃ¬nh Ã½ káº¿t	4	346	\spr\item\questkey\obj_item_qingyi.spr	350	1	1	TÃ¬nh Ã½ káº¿t	1
+Huyáº¿t Há»“ng Anh HÃ¹ng Lá»‡nh	4	347	\spr\item\questkey\obj_item_herokey1.spr	352	1	1	Giang há»“ Anh HÃ¹ng lá»‡nh, ngÆ°á»i cÃ³ Ä‘Æ°á»£c nÃ³ cÃ³ thá»ƒ tham gia Äáº¡i há»™i Anh HÃ¹ng. 	1
+Diá»‡p Lá»¥c Anh HÃ¹ng Lá»‡nh	4	348	\spr\item\questkey\obj_item_herokey2.spr	352	1	1	Giang há»“ Anh HÃ¹ng lá»‡nh, ngÆ°á»i cÃ³ Ä‘Æ°á»£c nÃ³ cÃ³ thá»ƒ tham gia Äáº¡i há»™i Anh HÃ¹ng. 	1
+Tinh Há»“ng Anh HÃ¹ng Lá»‡nh	4	349	\spr\item\questkey\obj_item_herokey3.spr	352	1	1	Giang há»“ Anh HÃ¹ng lá»‡nh, ngÆ°á»i cÃ³ Ä‘Æ°á»£c nÃ³ cÃ³ thá»ƒ tham gia Äáº¡i há»™i Anh HÃ¹ng. 	1
+Ã¡m HoÃ ng Anh HÃ¹ng Lá»‡nh	4	350	\spr\item\questkey\obj_item_herokey4.spr	352	1	1	Giang há»“ Anh HÃ¹ng lá»‡nh, ngÆ°á»i cÃ³ Ä‘Æ°á»£c nÃ³ cÃ³ thá»ƒ tham gia Äáº¡i há»™i Anh HÃ¹ng. 	1
+Má»™t mÃ nh cá»§a táº¥m Ä‘á»‹a Ä‘á»“ "SÆ¡n HÃ  XÃ£ Táº¯c "	4	351	\spr\item\questkey\obj_item_shanhe.spr	351	1	1	NgÆ°á»i nÃ o cÃ³ toÃ n bá»™ bá»©c Ä‘á»‹a Ä‘á»“ nÃ y, ná»™i trong vÃ²ng 3 nÄƒm, vÃµ cÃ´ng vÃ  vÄƒn chÆ°Æ¡ng sáº½ vÃ´ Ä‘á»‹ch thiÃªn háº¡. 	1
+ChÃ¬a khÃ³a cÆ¡ quan	4	352	\spr\item\questkey\taskobj092.spr	41	1	1	ChÃ¬a khÃ³a Ä‘á»ƒ Ä‘iá»u chá»‰nh cÆ¡ quan Háº¯c Lao trong Ä‘á»™ng Cá»• DÆ°Æ¡ng. 	0
+Tinh Há»“ng Báº£o Tháº¡ch	4	353	\spr\item\obj_item_red.spr	333	1	1	Má»™t viÃªn báº£o tháº¡ch tháº§n bÃ­ mÃ u há»“ng huyáº¿t, ngÆ°á»i luyá»‡n vÃµ cÃ³ thá»ƒ dÃ¹ng nÃ³ Ä‘á»ƒ thÃ´ng kinh máº¡ch. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe thá»§ thÃ nh ThÃ nh ÄÃ´	4	354	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh ThÃ nh ÄÃ´. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe cÃ´ng thÃ nh ThÃ nh ÄÃ´	4	355	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh ThÃ nh ÄÃ´. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe thá»§ thÃ nh TÆ°Æ¡ng DÆ°Æ¡ng	4	356	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh TÆ°Æ¡ng DÆ°Æ¡ng. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe cÃ´ng thÃ nh TÆ°Æ¡ng DÆ°Æ¡ng	4	357	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh TÆ°Æ¡ng DÆ°Æ¡ng. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe thá»§ thÃ nh Biá»‡n Kinh	4	358	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh Biá»‡n Kinh. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe cÃ´ng thÃ nh Biá»‡n Kinh	4	359	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh Biá»‡n Kinh. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe thá»§ thÃ nh LÃ¢m An	4	360	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh LÃ¢m An. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe cÃ´ng thÃ nh LÃ¢m An	4	361	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh LÃ¢m An. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe thá»§ thÃ nh Phá»¥ng TÆ°á»ng	4	362	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh Phá»¥ng TÆ°á»ng. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe cÃ´ng thÃ nh Phá»¥ng TÆ°á»ng	4	363	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh Phá»¥ng TÆ°á»ng. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe thá»§ thÃ nh DÆ°Æ¡ng ChÃ¢u	4	364	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh DÆ°Æ¡ng ChÃ¢u. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe cÃ´ng thÃ nh DÆ°Æ¡ng ChÃ¢u	4	365	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh DÆ°Æ¡ng ChÃ¢u. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe thá»§ thÃ nh Äáº¡i LÃ½	4	366	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh Äáº¡i LÃ½. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh phe cÃ´ng thÃ nh Äáº¡i LÃ½	4	367	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh Ä‘á»ƒ tham gia cÃ´ng thÃ nh Äáº¡i LÃ½. 	1
+Lá»‡nh bÃ i thÃ´ng hÃ nh tham gia LÃ´i Ä‘Ã i cÃ´ng thÃ nh chiáº¿n	4	368	\spr\item\questkey\taskobj126.spr	41	1	1	Lá»‡nh bÃ i thÃ´ng hÃ nh tham gia LÃ´i Ä‘Ã i cÃ´ng thÃ nh chiáº¿n. 	1
+Con Ä‘áº¡i ÄiÃªu báº¯t Ä‘Æ°á»£c	4	369	\spr\item\questkey\001.spr	41	1	1	Má»™t con Ä‘áº¡i ÄiÃªu báº¯t Ä‘Æ°á»£c, hiá»‡n Ä‘Ã£ thuáº§n phá»¥c	0
+Má»™t chiáº¿c rÄƒng dÃ£ thÃº	4	370	\spr\item\questkey\002.spr	41	1	1	Má»™t chiáº¿c rÄƒng dÃ£ thÃº, sáº¯c nhá»n vÃ  phÃ¡t sÃ¡ng. 	0
+Má»™t chiáº¿c bÃ¬nh chá»©a nÆ°á»›c báº±ng lÆ°u ly	4	371	\spr\item\questkey\003.spr	41	1	1	Má»™t chiáº¿c bÃ¬nh chá»©a nÆ°á»›c báº±ng lÆ°u ly	0
+Má»™t cáº·p cÃ¡nh chim má»m máº¡i tráº¯ng tinh	4	372	\spr\item\questkey\005.spr	41	1	1	Má»™t cáº·p cÃ¡nh chim má»m máº¡i tráº¯ng tinh. 	0
+KÃ©o sáº¯t	4	373	\spr\item\questkey\004.spr	41	1	1	Má»™t cÃ¢y kÃ©o thÃ´, nhá»n vÃ  náº·ng. 	0
+Lá»‡nh tiá»…n thÃ´ng hÃ nh trong phá»§ cÃ´ng chÃºa	4	374	\spr\item\questkey\006.spr	41	1	1	Má»™t miáº¿ng lá»‡nh tiá»…n mÃ u vÃ ng, trÃªn cÃ³ kháº¯c má»™t chá»¯ " Lá»‡nh". 	0
+Huyáº¿t DÅ©ng hoÃ n	4	375	\spr\item\questkey\007.spr	41	1	1	Má»™t viÃªn Chu Sa mÃ u Ä‘á». 	0
+KhÄƒn tÆ¡	4	376	\spr\item\questkey\008.spr	41	1	1	"Má»™t táº¥m khÄƒn tÆ¡ mÃ u há»“ng pháº¥n, trÃªn cÃ³ thÃªu má»™t chá»¯ "HÃ ""	0
+ÄÆ°á»ng mÃ´n Tuyá»‡t há»c Máº­t tá»‹ch	4	377	\spr\item\questkey\009.spr	41	1	1	ÄÆ°á»ng mÃ´n Tuyá»‡t há»c Máº­t tá»‹ch, Ä‘Ã¡ng tiáº¿c lÃ  Báº¡n xem ná»­a ngÃ y cÅ©ng khÃ´ng hiá»ƒu	0
+Má»™t quyá»ƒn máº­t tá»‹ch vá»«a láº¥y Ä‘Æ°á»£c	4	378	\spr\item\questkey\010.spr	41	1	1	Má»™t quyá»ƒn sÃ¡ch bÃ¬a báº±ng Báº¡c	0
+ThÆ° cá»§a ÄÆ°á»ng Báº¥t Nhiá»…m	4	379	\spr\item\questkey\taskobj091.spr	41	1	1	ThÆ° cá»§a ÄÆ°á»ng Báº¥t Nhiá»…m gá»­i cho Báº¡ch CÃ´ng Tá»­	0
+ThÆ° há»“i Ã¢m cá»§a Báº¡ch CÃ´ng Tá»­	4	380	\spr\item\questkey\taskobj091.spr	41	1	1	ThÆ° há»“i Ã¢m cá»§a Báº¡ch CÃ´ng Tá»­ cho ÄÆ°á»ng Báº¥t Nhiá»…m	0
+LÃ´i ThÆ°á»£c	4	381	\spr\item\questkey\taskobj092-2.spr	41	1	1	ChÃ¬a khÃ³a cá»§a LÃ´i Bá»™ Cuá»“ng Lang Ä‘ang giá»¯	0
+VÃ¢n ThÆ°á»£c	4	382	\spr\item\questkey\taskobj092-4.spr	41	1	1	ChÃ¬a khÃ³a cá»§a VÃ¢n Bá»™ SÆ¡n Æ¯ng Ä‘ang giá»¯	0
+Chá»‰ dá»¥ cá»§a HoÃ ng Nhan LÆ°á»£ng	4	383	\spr\item\questkey\taskobj075.spr	41	1	1	"ç™½å§‘å¨˜è¿·æƒ‘å¾ä¸­åŸä¹‹è®¡ç”šå¥½,ç°æ­¦å½“å†…éƒ¨å·²ç°ä¸å’Œ.<enter>æœ›å¤šåŠ åŠªåŠ›,æœ€å¥½æŒæ¡æŠŠæŸ„ä»¤å…¶è°‹å¸ˆå®³çˆ¶,ä¹±æ­¦å½“äºå†…éƒ¨<enter>ã€€ã€€ã€€ã€€å¤§é‡‘å›½ä¸»å®Œé¢œäº®ã€‚"	0
+ThÆ° giá»›i thiá»‡u cá»§a HoÃ ng Cá»­u ThiÃªn	4	384	\spr\item\questkey\taskobj075.spr	41	1	1	ThÆ° giá»›i thiá»‡u báº¡n cá»§a HoÃ ng Cá»­u ThiÃªn	0
+ThÆ° cá»§a VÃ¢n Báº¥t TÃ 	4	385	\spr\item\questkey\taskobj090.spr	41	1	1	ThÆ° cá»§a VÃ¢n Báº¥t TÃ  nhá» báº¡n mang Ä‘áº¿n cho ÄÆ°á»ng DÃ£	0
+ThÆ° cá»§a ÄÆ°á»ng DÃ£	4	386	\spr\item\questkey\taskobj090.spr	41	1	1	ThÆ° cá»§a ÄÆ°á»ng DÃ£ nhá» báº¡n mang Ä‘áº¿n cho VÃ¢n Báº¥t TÃ 	0
+Thuá»‘c giáº£i Ã‚m DÆ°Æ¡ng Tiáº¿u	4	387	\spr\item\questkey\taskobj144.spr	41	1	1	Thuá»‘c giáº£i Ã‚m DÆ°Æ¡ng Tiáº¿u láº¥y Ä‘Æ°á»£c tá»« tay cá»§a VÃ¢n Báº¥t TÃ 	0
+VÃ´ Tá»± ThiÃªn ThÆ°	4	388	\spr\item\questkey\taskobj119.spr	41	1	1	Truyá»n thuyáº¿t Ä‘Ã¢y lÃ  quyá»ƒn sÃ¡ch do sÆ° tá»• cá»§a Nga Mi phÃ¡i Ä‘Ã£ ghi láº¡i nhá»¯ng vÃµ há»c tuyá»‡t ká»¹, nhÆ°ng khi báº¡n Má»Ÿ ra thÃ¬ khÃ´ng há» tháº¥y má»™t chá»¯ nÃ o	0
+Nga Mi lá»‡nh tiá»…n	4	389	\spr\item\questkey\006.spr	41	1	1	Lá»‡nh tiá»…n cá»§a chÆ°á»Ÿng mÃ´n Nga Mi phÃ¡i, cÃ³ thá»ƒ dÃ¹ng nÃ³ Ä‘á»ƒ chá»‰ huy cÃ¡c Ä‘á»‡ tá»­ cá»§a Nga Mi	0
+ThÆ° cá»§a Giá»›i VÃ´ TÃ 	4	390	\spr\item\questkey\taskobj091.spr	41	1	1	ThÆ° cá»§a Giá»›i VÃ´ TÃ  nhá» báº¡n mang Ä‘áº¿n cho La trÆ°á»Ÿng lÃ£o cá»§a CÃ¡i Bang	0
+ThÆ° cá»§a ÄoÃ n Ã‚n ThÃ nh	4	391	\spr\item\questkey\taskobj091.spr	41	1	1	ThÆ° cá»§a ÄoÃ n Ã‚n ThÃ nh viáº¿t cho Lá»‹ch Thu Thá»§y	0
+Thiáº¿u LÃ¢m TÄƒng ChÃºng Lá»‡nh	4	392	\spr\item\questkey\006.spr	41	1	1	Thiáº¿u LÃ¢m Tá»± dÃ¹ng lá»‡nh bÃ i nÃ y Ä‘á»ƒ chiÃªu táº­p cÃ¡c Ä‘á»‡ tá»­ chÃºng tÄƒng	0
+ThÆ° tÃ­n	4	393	\spr\item\questkey\taskobj091.spr	41	1	1	Má»™t bá»©c thÆ° tÃ­n	0
+Há»“ng TÃ¡o	4	394	\spr\item\questkey\taskobj394.spr	360	1	1	Má»™t loáº¡i tÃ¡o Ä‘á» thÆ°á»ng tháº¥y, cÃ³ thá»ƒ dÃ¹ng lÃ m nhÃ¢n bÃ¡nh chÆ°ng	1
+háº¡t dáº»	4	395	\spr\item\questkey\taskobj395.spr	361	1	1	Loáº¡i háº¡t dáº» thÆ°á»ng tháº¥y, cÃ³ thá»ƒ dÃ¹ng lÃ m nhÃ¢n bÃ¡nh chÆ°ng	1
+Tá»‘ng diá»‡p	4	396	\spr\item\questkey\taskobj396.spr	362	1	1	Loáº¡i lÃ¡ khi náº¥u chÃ­n cÃ³ vá»‹ ngá»t, cÃ³ thá»ƒ dÃ¹ng lÃ m nhÃ¢n bÃ¡nh chÆ°ng	1
+gáº¡o náº¿p	4	397	\spr\item\questkey\taskobj397.spr	363	1	1	Loáº¡i gáº¡o náº¿p thÆ°á»ng tháº¥y, cÃ³ thá»ƒ dÃ¹ng lÃ m nhÃ¢n bÃ¡nh chÆ°ng	1
+Thá»‹t heo	4	398	\spr\item\questkey\taskobj398.spr	364	1	1	Thá»‹t heo thÃ´ng thÆ°á»ng, cÃ³ thá»ƒ dÃ¹ng lÃ m nhÃ¢n bÃ¡nh chÆ°ng	1
+Thá»‹t bÃ²	4	399	\spr\item\questkey\taskobj399.spr	365	1	1	Thá»‹t bÃ² thÃ´ng thÆ°á»ng, cÃ³ thá»ƒ dÃ¹ng lÃ m nhÃ¢n bÃ¡nh chÆ°ng	1
+Máº£nh cÃ³ chá»¯ "NgÅ©"	4	400	\spr\item\questkey\hu.spr	41	1	1	Má»™t máº£nh giáº¥y bá»‹ xÃ© ra, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯ "NgÅ©" tháº­t to	1
+Máº£nh cÃ³ chá»¯ "LiÃªn"	4	401	\spr\item\questkey\lian.spr	41	1	1	Má»™t máº£nh giáº¥y bá»‹ xÃ© ra, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯ "LiÃªn" tháº­t to	1
+Máº£nh cÃ³ chá»¯ "Tinh"	4	402	\spr\item\questkey\xing.spr	41	1	1	Má»™t máº£nh giáº¥y bá»‹ xÃ© ra, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯ "Tinh" tháº­t to	1
+Máº£nh cÃ³ chá»¯ "KhÃ´ng"	4	403	\spr\item\questkey\kong.spr	41	1	1	Má»™t máº£nh giáº¥y bá»‹ xÃ© ra, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯ "KhÃ´ng" tháº­t to	1
+Khuáº¥t NguyÃªn máº­t phÆ°Æ¡ng	4	404	\spr\item\questkey\quyuanmifang.spr	368	1	1	Máº­t thÆ° cá»§a TÃ´ thá»‹ á»Ÿ Há»“ ChÃ¢u, trong Ä‘Ã³ ghi láº¡i nhá»¯ng phÆ°Æ¡ng phÃ¡p lÃ m bÃ¡nh chÆ°ng nhÃ¢n tháº­p cáº©m bÃ­ truyá»n	1
+Gáº¡o náº¿p may máº¯n	4	405	\spr\item\questkey\taskobj397.spr	363	1	1	Gáº¡o náº¿p may máº¯n, chuyÃªn dÃ¹ng Ä‘á»ƒ lÃ m BÃ¡nh chÆ°ng may máº¯n 	1
+SÃ¡ch dáº¡y thuáº­t rÃ¨n LÄƒng VÆ°Æ¡ng ThÆ°Æ¡ng	4	406	\spr\item\questkey\taskobj119.spr	341	1	1	æ®‹ç¼ºçš„å¤©ä¸‹ç¬¬ä¸€æªé™µç‹æªçš„é”»é€ å¯†è°±ï¼Œ<enter>å¯ä»¥ç”¨æ¥æå‡æªç±»æ­¦å™¨çš„ç­‰çº§ã€‚	1
+SÃ¡ch dáº¡y thuáº­t Ä‘Ãºc Huyá»n VÅ© ChÃ¹y	4	407	\spr\item\questkey\taskobj119.spr	341	1	1	æ­¦æ—å…«å¤§é”¤ä¹‹ä¸€çš„ç„æ­¦é”¤çš„é“¸é€ æœ¯ï¼Œ<enter>å¯ä»¥ç”¨æ¥æå‡é”¤ç±»æ­¦å™¨çš„ç­‰çº§ã€‚	1
+SÃ¡ch dáº¡y thuáº­t rÃ¨n Long NgÃ¢n Kiáº¿m	4	408	\spr\item\questkey\taskobj119.spr	341	1	1	é¾™åŸä¹å¤©å‰‘å®¢ç•™ä¸‹çš„ç§˜å‰‘åˆ¶é€ å›¾ï¼Œ<enter>å¯ä»¥ç”¨æ¥æå‡å‰‘ç±»æ­¦å™¨çš„ç­‰çº§ã€‚	1
+SÃ¡ch dáº¡y thuáº­t cháº¿ táº¡o ná» Gia CÃ¡t CÆ¡ QuÃ¡t	4	409	\spr\item\questkey\taskobj119.spr	341	1	1	è¯¸è‘›æ­¦ä¾¯ä¼ ä¸‹çš„å…³äºè¯¸è‘›å¼©çš„æœºæ‹¬å¿ƒå¾—ï¼Œ<enter>å¯ä»¥ç”¨æ¥æå‡å¼©ç®­ç±»æš—å™¨çš„ç­‰çº§ã€‚	1
+Liá»…u Diá»‡p ToÃ¡i Phong Äao-Tá»¥y ThÃº BiÃªn	4	410	\spr\item\questkey\taskobj119.spr	341	1	1	é£åˆ€ä¹‹ç‹æŸ³å¶ç¢é£åˆ€çš„èƒå–æœ¯è®°è½½ï¼Œ<enter>å¯ä»¥ç”¨æ¥æå‡é£åˆ€ç±»æš—å™¨çš„ç­‰çº§ã€‚	1
+Huyá»n Nguyá»‡t Äao Tá»­ Kinh Báº£o Lá»¥c	4	411	\spr\item\questkey\taskobj119.spr	341	1	1	å”æœé”»é€ åå¸ˆç„æœˆå­çš„ç´«è†åˆ€é“¸æœ¯ï¼Œ<enter>å¯ä»¥ç”¨æ¥æå‡åˆ€ç±»æ­¦å™¨çš„ç­‰çº§ã€‚	1
+ThiÃªn CÆ¡ CÃ´n Äá»“ Phá»•	4	412	\spr\item\questkey\taskobj119.spr	341	1	1	å¤©æœºé—¨ä¸–ä»£ç›¸ä¼ çš„é“¸æ£ç§˜å›¾ï¼Œ<enter>å¯ä»¥ç”¨æ¥æå‡æ£ç±»æ­¦å™¨çš„ç­‰çº§ã€‚	1
+Ã¡m khÃ­ Tá»•ng Phá»•-Quyá»ƒn má»™t	4	413	\spr\item\questkey\taskobj119.spr	341	1	1	å”é—¨æš—å™¨åˆ¶é€ æœ¯ç¬¬ä¸€å·ï¼Œæè¿°äº†é£é•–åˆ¶é€ çš„æ–¹æ³•ï¼Œ<enter>å¯ä»¥ç”¨æ¥æå‡é£é•–ç±»æš—å™¨çš„ç­‰çº§ã€‚	1
+UyÃªn Æ¯Æ¡ng Äao-Khai Quang biÃªn	4	414	\spr\item\questkey\taskobj119.spr	341	1	1	æ­¦æ—è‡³å®é¸³é¸¯åˆ€ä¸Šé“­åˆ»çš„åŒåˆ€å¼€å…‰æ³•ï¼Œ<enter>å¯ä»¥ç”¨æ¥æå‡åŒåˆ€ç±»æ­¦å™¨çš„ç­‰çº§ã€‚	1
+BÄƒng TÃ m VÃ´ Cá»±c tÆ¡	4	415	\spr\item\questkey\bingcanwujisi.spr	371	1	1	å¤©å±±å†°èš•åçš„ä¸ï¼Œäº§é‡ç¨€å°‘ã€‚<enter>æ˜¯æå‡è¡£æœå¸½å­ç­‰çº§çš„ç§˜å®ã€‚	1
+Nam Minh chi Tinh	4	416	\spr\item\questkey\nanmingzhijing.spr	372	1	1	å°å—çš„çº¢è‰²é™¨æ˜Ÿï¼Œéå¸¸ç½•è§ã€‚<enter>æ˜¯é™ä½è¡£æœå¸½å­ç­‰çº§çš„ç§˜å®ã€‚	1
+Tiá»n Ä‘á»“ng	4	417	\spr\item\tongqian.spr	373	1	1	Má»™t sá»‘ tiá»n Ä‘á»“ng, cÃ³ thá»ƒ mua Ä‘Æ°á»£c má»™t vÃ i váº­t pháº©m Ä‘áº·c thÃ¹. 	1
+â€œNguyá»‡tâ€	4	418	\spr\item\questkey\zq_icon_005.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯â€œNguyá»‡tâ€. 	1
+â€œMinhâ€	4	419	\spr\item\questkey\zq_icon_006.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯â€œMinhâ€. 	1
+â€œThuâ€	4	420	\spr\item\questkey\zq_icon_007.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯â€œThuâ€. 	1
+â€œCaâ€	4	421	\spr\item\questkey\zq_icon_008.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯â€œCaâ€. 	1
+â€œáº£nhâ€	4	422	\spr\item\questkey\zq_icon_009.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯â€œáº£nhâ€. 	1
+â€œCá»­â€	4	423	\spr\item\questkey\zq_icon_010.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯â€œCá»­â€. 	1
+â€œVá»ngâ€	4	424	\spr\item\questkey\zq_icon_011.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯â€œVá»ngâ€. 	1
+â€œNguyÃªnâ€	4	425	\spr\item\questkey\zq_icon_012.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯â€œNguyÃªnâ€. 	1
+â€œTá»­uâ€	4	426	\spr\item\questkey\zq_icon_013.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯â€œTá»­uâ€. 	1
+â€œThá»iâ€	4	427	\spr\item\questkey\zq_icon_014.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯â€œThá»iâ€. 	1
+â€œThÃ¡i â€	4	428	\spr\item\questkey\zq_icon_015.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯â€œThÃ¡i â€. 	1
+"VÅ©â€ 	4	429	\spr\item\questkey\zq_icon_016.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯"VÅ© â€. 	1
+"Táº¡iâ€ 	4	430	\spr\item\questkey\zq_icon_017.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯"Táº¡iâ€. 	1
+"NhÃ¢nâ€ 	4	431	\spr\item\questkey\zq_icon_018.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯"NhÃ¢nâ€. 	1
+"TÆ°â€ 	4	432	\spr\item\questkey\zq_icon_019.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯"TÆ°â€. 	1
+"QuyÃªnâ€ 	4	433	\spr\item\questkey\zq_icon_020.spr	378	1	1	Má»™t máº£nh giáº¥y xÃ© tá»« má»™t bÃ i thÆ¡ Ä‘Ã£ táº£n láº¡c kháº¯p nÆ¡i, bÃªn trÃªn cÃ³ viáº¿t má»™t chá»¯"QuyÃªnâ€. 	1

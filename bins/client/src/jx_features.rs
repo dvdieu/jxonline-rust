@@ -17,6 +17,7 @@ use crate::hud_ui::{
     clean_asset_path, HudActions, HudBtnAction, InGameUiState, PlayerStats, PotionCatalog,
     SkillCatalog, UiBlocker, GAME_FPS,
 };
+use crate::ui_manager::{UiLayer, UiPointerState, UiSurface, UiSurfaceKind};
 use crate::{Form, Net, Player};
 
 const BG_MODAL: Color = Color::srgba(0.09, 0.07, 0.05, 0.94);
@@ -39,67 +40,216 @@ fn nowrap() -> TextLayout {
 }
 
 // ============================================================================
-// 1. UiWorldMap — Authentic VLTK 1 World Map (`G` or Minimap World-Map button)
+// 1. UiWorldMap — Physical-Coordinate Pure Rust World Map (`G` or Minimap btn)
 // ============================================================================
 
-const WORLD_MAP_W: f32 = 752.0;
-const WORLD_MAP_H: f32 = 576.0;
-const WORLD_MAP_CLOSE_W: f32 = 205.0;
-const WORLD_MAP_CLOSE_H: f32 = 19.0;
-const WORLD_MAP_SPR: &str = r"\Spr\Ui3\小地图\剑侠大地图2.spr";
-const WORLD_MAP_ARROW_SPR: &str = r"\Spr\Ui3\小地图\arrow.spr";
-const WORLD_MAP_CLOSE_SPR: &str = r"\Spr\Ui3\任务记事\任务记事－关闭.spr";
+const WORLD_MAP_CANVAS_W: f32 = 960.0;
+const WORLD_MAP_CANVAS_H: f32 = 560.0;
+const WORLD_MAP_PAD_X: f32 = 16.0;
+const WORLD_MAP_HEADER_H: f32 = 46.0;
+const WORLD_MAP_FOOTER_H: f32 = 42.0;
+const WORLD_MAP_W: f32 = WORLD_MAP_CANVAS_W + WORLD_MAP_PAD_X * 2.0;
+const WORLD_MAP_H: f32 = WORLD_MAP_HEADER_H + WORLD_MAP_CANVAS_H + WORLD_MAP_FOOTER_H + 16.0;
 
-/// Loaded maps plotted at exact `(x, y)` landmark centers on `剑侠大地图2.spr` (`752x576`),
-/// matching `data/server/settings/MapList.ini` (`*_MapPos`).
-pub const WORLD_MAP_NODES: &[(i32, &str, f32, f32)] = &[
+// Physical coordinate bounds matching `settings/maplist.ini` (`*_MapPos=x,y`)
+const MAPPOS_MIN_X: f32 = 35.0;
+const MAPPOS_MAX_X: f32 = 600.0;
+const MAPPOS_MIN_Y: f32 = 160.0;
+const MAPPOS_MAX_Y: f32 = 515.0;
+const CANVAS_MARGIN_X: f32 = 56.0;
+const CANVAS_MARGIN_Y: f32 = 26.0;
+const WORLD_MAP_BOX_H: f32 = 24.0;
+const WORLD_MAP_BOX_GAP: f32 = 4.0;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum WorldMapKind {
+    City,
+    Town,
+    Sect,
+    Field,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct WorldMapNode {
+    pub world_id: i32,
+    pub name: &'static str,
+    /// Exact physical `(x, y)` from `settings/maplist.ini` (`<id>_MapPos=x,y`).
+    pub x: f32,
+    pub y: f32,
+    pub kind: WorldMapKind,
+}
+
+/// Loaded maps placed at their exact physical `(x, y)` coordinates from `maplist.ini`
+/// (`*_MapPos`), scaled onto a clean pure-Rust canvas with automatic overlap separation.
+pub const WORLD_MAP_NODES: &[WorldMapNode] = &[
     // Tây Bắc
-    (131, "Côn Lôn Phái", 72.0, 185.0),
-    (121, "Long Môn Trấn", 174.0, 254.0),
-    (1, "Phượng Tường", 198.0, 309.0),
-    (99, "Vĩnh Lạc Trấn", 222.0, 343.0),
-    (2, "Hoa Sơn", 263.0, 310.0),
-    (7, "Tần Lăng", 253.0, 268.0),
+    WorldMapNode { world_id: 131, name: "Côn Lôn Phái", x: 50.0, y: 164.0, kind: WorldMapKind::Sect },
+    WorldMapNode { world_id: 121, name: "Long Môn Trấn", x: 145.0, y: 233.0, kind: WorldMapKind::Town },
+    WorldMapNode { world_id: 7, name: "Tần Lăng", x: 233.0, y: 244.0, kind: WorldMapKind::Field },
+    WorldMapNode { world_id: 1, name: "Phượng Tường", x: 169.0, y: 287.0, kind: WorldMapKind::City },
+    WorldMapNode { world_id: 2, name: "Hoa Sơn", x: 242.0, y: 291.0, kind: WorldMapKind::Field },
+    WorldMapNode { world_id: 99, name: "Vĩnh Lạc Trấn", x: 194.0, y: 322.0, kind: WorldMapKind::Town },
     // Trung Nguyên
-    (49, "Thiên Nhẫn Giáo", 523.0, 236.0),
-    (37, "Biện Kinh", 454.0, 274.0),
-    (100, "Chu Tiên Trấn", 465.0, 306.0),
-    (103, "Thiếu Lâm Phái", 393.0, 280.0),
-    (90, "Phục Ngưu Sơn", 323.0, 307.0),
-    (78, "Tương Dương", 450.0, 362.0),
-    (81, "Võ Đang Phái", 396.0, 357.0),
-    (115, "Cái Bang", 550.0, 284.0),
-    (80, "Dương Châu", 585.0, 313.0),
-    (92, "Thục Cương Sơn", 516.0, 302.0),
-    (101, "Đạo Hương Thôn", 531.0, 349.0),
+    WorldMapNode { world_id: 49, name: "Thiên Nhẫn Giáo", x: 503.0, y: 214.0, kind: WorldMapKind::Sect },
+    WorldMapNode { world_id: 103, name: "Thiếu Lâm Phái", x: 370.0, y: 259.0, kind: WorldMapKind::Sect },
+    WorldMapNode { world_id: 37, name: "Biện Kinh", x: 424.0, y: 252.0, kind: WorldMapKind::City },
+    WorldMapNode { world_id: 115, name: "Cái Bang", x: 528.0, y: 263.0, kind: WorldMapKind::Sect },
+    WorldMapNode { world_id: 90, name: "Phục Ngưu Sơn", x: 303.0, y: 286.0, kind: WorldMapKind::Field },
+    WorldMapNode { world_id: 100, name: "Chu Tiên Trấn", x: 437.0, y: 285.0, kind: WorldMapKind::Town },
+    WorldMapNode { world_id: 92, name: "Thục Cương Sơn", x: 493.0, y: 282.0, kind: WorldMapKind::Field },
+    WorldMapNode { world_id: 80, name: "Dương Châu", x: 555.0, y: 293.0, kind: WorldMapKind::City },
+    WorldMapNode { world_id: 81, name: "Võ Đang Phái", x: 377.0, y: 335.0, kind: WorldMapKind::Sect },
+    WorldMapNode { world_id: 101, name: "Đạo Hương Thôn", x: 501.0, y: 328.0, kind: WorldMapKind::Town },
+    WorldMapNode { world_id: 78, name: "Tương Dương", x: 421.0, y: 342.0, kind: WorldMapKind::City },
     // Tây Nam
-    (25, "Đường Môn", 178.0, 471.0),
-    (11, "Thành Đô", 175.0, 407.0),
-    (13, "Nga Mi Phái", 58.0, 431.0),
-    (20, "Giang Tân Thôn", 220.0, 435.0),
-    (154, "Thúy Yên Môn", 282.0, 528.0),
-    (162, "Đại Lý Phủ", 219.0, 497.0),
-    (153, "Thạch Cổ Trấn", 227.0, 534.0),
-    // Lưỡng Hồ & Giang Nam
-    (74, "Thần Nông Giá", 364.0, 519.0),
-    (70, "Vũ Lăng Sơn", 343.0, 449.0),
-    (53, "Ba Lăng Huyện", 381.0, 411.0),
-    (59, "Thiên Vương Bang", 446.0, 418.0),
-    (68, "Thanh Loa Đảo", 422.0, 425.0),
-    (54, "Nam Nhạc Trấn", 428.0, 506.0),
-    (56, "Hành Sơn Phái", 448.0, 466.0),
-    (55, "Đào Hoa Nguyên", 290.0, 466.0),
-    (176, "Lâm An Phủ", 574.0, 363.0),
-    (174, "Long Tuyền Thôn", 518.0, 452.0),
-    (183, "Ngũ Độc Giáo", 575.0, 484.0),
+    WorldMapNode { world_id: 11, name: "Thành Đô", x: 145.0, y: 387.0, kind: WorldMapKind::City },
+    WorldMapNode { world_id: 13, name: "Nga Mi Phái", x: 35.0, y: 410.0, kind: WorldMapKind::Sect },
+    WorldMapNode { world_id: 20, name: "Giang Tân Thôn", x: 195.0, y: 416.0, kind: WorldMapKind::Town },
+    WorldMapNode { world_id: 25, name: "Đường Môn", x: 159.0, y: 452.0, kind: WorldMapKind::Sect },
+    WorldMapNode { world_id: 162, name: "Đại Lý Phủ", x: 190.0, y: 476.0, kind: WorldMapKind::City },
+    WorldMapNode { world_id: 154, name: "Thúy Yên Môn", x: 260.0, y: 507.0, kind: WorldMapKind::Sect },
+    WorldMapNode { world_id: 153, name: "Thạch Cổ Trấn", x: 198.0, y: 513.0, kind: WorldMapKind::Town },
+    // Lưỡng Hồ
+    WorldMapNode { world_id: 53, name: "Ba Lăng Huyện", x: 351.0, y: 391.0, kind: WorldMapKind::Town },
+    WorldMapNode { world_id: 59, name: "Thiên Vương Bang", x: 427.0, y: 402.0, kind: WorldMapKind::Sect },
+    WorldMapNode { world_id: 55, name: "Đào Hoa Nguyên", x: 260.0, y: 446.0, kind: WorldMapKind::Field },
+    WorldMapNode { world_id: 70, name: "Vũ Lăng Sơn", x: 324.0, y: 428.0, kind: WorldMapKind::Field },
+    WorldMapNode { world_id: 68, name: "Thanh Loa Đảo", x: 400.0, y: 405.0, kind: WorldMapKind::Field },
+    WorldMapNode { world_id: 56, name: "Hành Sơn Phái", x: 426.0, y: 446.0, kind: WorldMapKind::Field },
+    WorldMapNode { world_id: 74, name: "Thần Nông Giá", x: 342.0, y: 498.0, kind: WorldMapKind::Field },
+    WorldMapNode { world_id: 54, name: "Nam Nhạc Trấn", x: 399.0, y: 486.0, kind: WorldMapKind::Town },
+    // Giang Nam
+    WorldMapNode { world_id: 176, name: "Lâm An Phủ", x: 545.0, y: 342.0, kind: WorldMapKind::City },
+    WorldMapNode { world_id: 179, name: "La Tiêu Sơn", x: 543.0, y: 376.0, kind: WorldMapKind::Field },
+    WorldMapNode { world_id: 195, name: "Nhạn Đãng Sơn", x: 596.0, y: 367.0, kind: WorldMapKind::Field },
+    WorldMapNode { world_id: 193, name: "Vũ Di Sơn", x: 560.0, y: 414.0, kind: WorldMapKind::Field },
+    WorldMapNode { world_id: 174, name: "Long Tuyền Thôn", x: 489.0, y: 431.0, kind: WorldMapKind::Town },
+    WorldMapNode { world_id: 183, name: "Ngũ Độc Giáo", x: 553.0, y: 463.0, kind: WorldMapKind::Sect },
 ];
+
+#[derive(Clone, Copy, Debug)]
+struct PlacedWorldMapBox {
+    node: WorldMapNode,
+    cx: f32,
+    cy: f32,
+    anchor_x: f32,
+    anchor_y: f32,
+    w: f32,
+    h: f32,
+}
+
+fn project_world_map_pos(mx: f32, my: f32) -> (f32, f32) {
+    let tx = (mx - MAPPOS_MIN_X) / (MAPPOS_MAX_X - MAPPOS_MIN_X);
+    let ty = (my - MAPPOS_MIN_Y) / (MAPPOS_MAX_Y - MAPPOS_MIN_Y);
+    (
+        CANVAS_MARGIN_X + tx * (WORLD_MAP_CANVAS_W - 2.0 * CANVAS_MARGIN_X),
+        CANVAS_MARGIN_Y + ty * (WORLD_MAP_CANVAS_H - 2.0 * CANVAS_MARGIN_Y),
+    )
+}
+
+/// Place each landmark box at its projected physical `(x, y)` coordinate and run a
+/// lightweight deterministic AABB separation pass so nearby boxes never overlap while
+/// preserving true geographic distances and relative directions.
+fn resolve_world_map_layout(nodes: &[WorldMapNode]) -> Vec<PlacedWorldMapBox> {
+    let mut boxes: Vec<PlacedWorldMapBox> = nodes
+        .iter()
+        .map(|&node| {
+            let (ax, ay) = project_world_map_pos(node.x, node.y);
+            let w = (node.name.chars().count() as f32 * 6.4 + 14.0).max(58.0);
+            PlacedWorldMapBox {
+                node,
+                cx: ax,
+                cy: ay,
+                anchor_x: ax,
+                anchor_y: ay,
+                w,
+                h: WORLD_MAP_BOX_H,
+            }
+        })
+        .collect();
+
+    for _ in 0..80 {
+        let mut moved = false;
+        for i in 0..boxes.len() {
+            for j in (i + 1)..boxes.len() {
+                let dx = boxes[j].cx - boxes[i].cx;
+                let dy = boxes[j].cy - boxes[i].cy;
+                let ox = (boxes[i].w + boxes[j].w) * 0.5 + WORLD_MAP_BOX_GAP - dx.abs();
+                let oy = (boxes[i].h + boxes[j].h) * 0.5 + WORLD_MAP_BOX_GAP - dy.abs();
+                if ox > 0.0 && oy > 0.0 {
+                    moved = true;
+                    if ox < oy {
+                        let push = ox * 0.52 * if dx >= 0.0 { 1.0 } else { -1.0 };
+                        boxes[i].cx -= push;
+                        boxes[j].cx += push;
+                    } else {
+                        let push = oy * 0.52 * if dy >= 0.0 { 1.0 } else { -1.0 };
+                        boxes[i].cy -= push;
+                        boxes[j].cy += push;
+                    }
+                }
+            }
+        }
+        for b in &mut boxes {
+            b.cx += (b.anchor_x - b.cx) * 0.04;
+            b.cy += (b.anchor_y - b.cy) * 0.04;
+            let hw = b.w * 0.5;
+            let hh = b.h * 0.5;
+            b.cx = b.cx.clamp(hw + 4.0, WORLD_MAP_CANVAS_W - hw - 4.0);
+            b.cy = b.cy.clamp(hh + 4.0, WORLD_MAP_CANVAS_H - hh - 4.0);
+        }
+        if !moved {
+            break;
+        }
+    }
+    boxes
+}
+
+fn world_map_tile_colors(kind: WorldMapKind, is_cur: bool, hot: bool) -> (Color, Color, Color) {
+    if is_cur {
+        return (
+            if hot {
+                Color::srgb(0.14, 0.36, 0.24)
+            } else {
+                Color::srgb(0.10, 0.28, 0.19)
+            },
+            TEXT_JADE,
+            Color::srgb(0.76, 1.0, 0.84),
+        );
+    }
+    let (bg, border, text) = match kind {
+        WorldMapKind::City => (
+            Color::srgb(0.24, 0.17, 0.09),
+            Color::srgb(0.76, 0.58, 0.26),
+            TEXT_GOLD,
+        ),
+        WorldMapKind::Sect => (
+            Color::srgb(0.11, 0.19, 0.27),
+            Color::srgb(0.36, 0.62, 0.78),
+            Color::srgb(0.80, 0.93, 1.0),
+        ),
+        WorldMapKind::Town => (
+            Color::srgb(0.14, 0.21, 0.15),
+            Color::srgb(0.42, 0.62, 0.44),
+            Color::srgb(0.86, 0.95, 0.84),
+        ),
+        WorldMapKind::Field => (
+            Color::srgb(0.18, 0.15, 0.12),
+            Color::srgb(0.46, 0.40, 0.32),
+            TEXT_MAIN,
+        ),
+    };
+    if hot {
+        (Color::srgb(0.32, 0.24, 0.13), Color::srgb(1.0, 0.86, 0.42), Color::WHITE)
+    } else {
+        (bg, border, text)
+    }
+}
 
 #[derive(Resource, Default)]
 pub struct WorldMapState {
     pub open: bool,
     pub current_world: i32,
-    pub arrow_frames: Vec<Handle<Image>>,
-    pub close_frames: Vec<Handle<Image>>,
 }
 
 #[derive(Component)]
@@ -112,44 +262,28 @@ pub struct WorldMapCanvas;
 pub struct WorldMapBtn {
     pub world_id: i32,
     pub name: &'static str,
-    pub x: f32,
-    pub y: f32,
+    pub kind: WorldMapKind,
 }
 
 #[derive(Component)]
-pub struct WorldMapArrow;
+pub struct WorldMapBtnLabel {
+    pub world_id: i32,
+}
 
 #[derive(Component)]
-pub struct WorldMapHoverDot;
-
-#[derive(Component)]
-pub struct WorldMapHoverTip;
-
-#[derive(Component)]
-pub struct WorldMapHoverText;
+pub struct WorldMapStatusText;
 
 #[derive(Component)]
 pub struct WorldMapCloseBtn;
 
 pub fn spawn_world_map_ui(
     commands: &mut Commands,
-    files: &Files,
-    images: &mut Assets<Image>,
+    _files: &Files,
+    _images: &mut Assets<Image>,
     font: Handle<Font>,
-    wm: &mut WorldMapState,
+    _wm: &mut WorldMapState,
 ) {
-    let map_bg = crate::ui::load_spr_frame(files, images, WORLD_MAP_SPR, 0);
-    let arrow_frames: Vec<Handle<Image>> = (0..6)
-        .filter_map(|f| crate::ui::load_spr_frame(files, images, WORLD_MAP_ARROW_SPR, f))
-        .collect();
-    let close_frames: Vec<Handle<Image>> = (0..3)
-        .filter_map(|f| crate::ui::load_spr_frame(files, images, WORLD_MAP_CLOSE_SPR, f))
-        .collect();
-    let first_arrow = arrow_frames.first().cloned();
-    let first_close = close_frames.first().cloned();
-
-    wm.arrow_frames = arrow_frames;
-    wm.close_frames = close_frames;
+    let placed = resolve_world_map_layout(WORLD_MAP_NODES);
 
     commands
         .spawn((
@@ -164,188 +298,199 @@ pub fn spawn_world_map_ui(
                 display: Display::None,
                 ..default()
             },
-            BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.62)),
-            GlobalZIndex(28),
+            BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.65)),
+            GlobalZIndex(UiLayer::MODAL_MAP),
+            UiSurface::new(UiSurfaceKind::WorldMapModal, UiLayer::MODAL_MAP),
             WorldMapOverlay,
         ))
         .with_children(|root| {
-            // Outer antique gold frame so the inner 752x576 map stays pixel-exact
             root.spawn((
                 Node {
-                    padding: UiRect::all(Val::Px(2.0)),
+                    width: Val::Px(WORLD_MAP_W),
+                    height: Val::Px(WORLD_MAP_H),
+                    flex_direction: FlexDirection::Column,
+                    padding: UiRect::axes(Val::Px(WORLD_MAP_PAD_X), Val::Px(8.0)),
                     border: UiRect::all(Val::Px(1.5)),
-                    border_radius: BorderRadius::all(Val::Px(5.0)),
+                    border_radius: BorderRadius::all(Val::Px(6.0)),
                     ..default()
                 },
-                BackgroundColor(Color::srgb(0.10, 0.08, 0.05)),
+                BackgroundColor(Color::srgba(0.08, 0.07, 0.05, 0.96)),
                 BorderColor::all(BORDER_GOLD),
                 UiBlocker,
+                WorldMapCanvas,
             ))
-            .with_children(|frame| {
-                frame
+            .with_children(|canvas| {
+                // Header bar
+                canvas
                     .spawn((
                         Node {
-                            width: Val::Px(WORLD_MAP_W),
-                            height: Val::Px(WORLD_MAP_H),
-                            position_type: PositionType::Relative,
-                            overflow: Overflow::clip(),
+                            width: Val::Percent(100.0),
+                            height: Val::Px(WORLD_MAP_HEADER_H),
+                            justify_content: JustifyContent::SpaceBetween,
+                            align_items: AlignItems::Center,
+                            margin: UiRect::bottom(Val::Px(4.0)),
+                            border: UiRect::bottom(Val::Px(1.0)),
                             ..default()
                         },
-                        BackgroundColor(if map_bg.is_some() {
-                            Color::NONE
-                        } else {
-                            BG_MODAL
-                        }),
-                        WorldMapCanvas,
+                        BorderColor::all(Color::srgba(0.70, 0.56, 0.28, 0.35)),
                     ))
-                    .with_children(|canvas| {
-                        // Authentic 752x576 Vietnamese VLTK world map artwork
-                        if let Some(bg) = map_bg {
-                            canvas.spawn((
-                                ImageNode::new(bg),
-                                Node {
-                                    position_type: PositionType::Absolute,
-                                    left: Val::Px(0.0),
-                                    top: Val::Px(0.0),
-                                    width: Val::Px(WORLD_MAP_W),
-                                    height: Val::Px(WORLD_MAP_H),
-                                    ..default()
-                                },
-                            ));
-                        }
-
-                        // Invisible clickable hotspots centered on each map dot (no boxes over text)
-                        for &(wid, name, px, py) in WORLD_MAP_NODES {
-                            canvas.spawn((
-                                Node {
-                                    position_type: PositionType::Absolute,
-                                    left: Val::Px((px - 16.0).clamp(2.0, WORLD_MAP_W - 34.0)),
-                                    top: Val::Px((py - 16.0).clamp(2.0, WORLD_MAP_H - 34.0)),
-                                    width: Val::Px(32.0),
-                                    height: Val::Px(32.0),
-                                    ..default()
-                                },
-                                WorldMapBtn {
-                                    world_id: wid,
-                                    name,
-                                    x: px,
-                                    y: py,
-                                },
-                            ));
-                        }
-
-                        // Subtle circular highlight dot on hovered node (never covers map labels)
-                        canvas.spawn((
-                            Node {
-                                position_type: PositionType::Absolute,
-                                left: Val::Px(0.0),
-                                top: Val::Px(0.0),
-                                width: Val::Px(10.0),
-                                height: Val::Px(10.0),
-                                border: UiRect::all(Val::Px(1.5)),
-                                border_radius: BorderRadius::all(Val::Px(5.0)),
+                    .with_children(|hdr| {
+                        hdr.spawn((
+                            Text::new("BẢN ĐỒ THẾ GIỚI — SƠN HÀ XÃ TẮC"),
+                            nowrap(),
+                            TextFont {
+                                font: font.clone().into(),
+                                font_size: FontSize::Px(15.0),
                                 ..default()
                             },
-                            BackgroundColor(Color::srgba(1.0, 0.88, 0.34, 0.95)),
-                            BorderColor::all(Color::srgb(0.18, 0.10, 0.04)),
-                            Visibility::Hidden,
-                            WorldMapHoverDot,
+                            TextColor(TEXT_GOLD),
                         ));
+                        hdr.spawn((
+                            Text::new("Thành thị · Môn phái · Thôn trấn · Dã ngoại · [Xanh lá: Đang đứng]"),
+                            nowrap(),
+                            TextFont {
+                                font: font.clone().into(),
+                                font_size: FontSize::Px(11.0),
+                                ..default()
+                            },
+                            TextColor(TEXT_MUTED),
+                        ));
+                    });
 
-                        // Current-location animated arrow (`arrow.spr`, 13x26)
-                        if let Some(ah) = first_arrow {
-                            canvas.spawn((
-                                ImageNode::new(ah),
+                // Physical-coordinate map canvas
+                canvas
+                    .spawn((
+                        Node {
+                            width: Val::Px(WORLD_MAP_CANVAS_W),
+                            height: Val::Px(WORLD_MAP_CANVAS_H),
+                            position_type: PositionType::Relative,
+                            overflow: Overflow::clip(),
+                            border: UiRect::all(Val::Px(1.0)),
+                            border_radius: BorderRadius::all(Val::Px(4.0)),
+                            ..default()
+                        },
+                        BackgroundColor(Color::srgba(0.06, 0.05, 0.04, 0.88)),
+                        BorderColor::all(Color::srgba(0.55, 0.45, 0.26, 0.32)),
+                    ))
+                    .with_children(|area| {
+                        // Subtle geographic region watermarks for instant spatial orientation
+                        let region_marks = [
+                            ("TÂY BẮC", 180.0, 42.0),
+                            ("TRUNG NGUYÊN", 640.0, 26.0),
+                            ("TÂY NAM", 70.0, 325.0),
+                            ("LƯỠNG HỒ", 495.0, 526.0),
+                            ("GIANG NAM", 820.0, 526.0),
+                        ];
+                        for (label, rx, ry) in region_marks {
+                            area.spawn((
                                 Node {
                                     position_type: PositionType::Absolute,
-                                    left: Val::Px(0.0),
-                                    top: Val::Px(0.0),
-                                    width: Val::Px(13.0),
-                                    height: Val::Px(26.0),
+                                    left: Val::Px(rx),
+                                    top: Val::Px(ry),
                                     ..default()
                                 },
-                                Visibility::Hidden,
-                                WorldMapArrow,
+                                Text::new(label),
+                                nowrap(),
+                                TextFont {
+                                    font: font.clone().into(),
+                                    font_size: FontSize::Px(14.0),
+                                    ..default()
+                                },
+                                TextColor(Color::srgba(0.72, 0.62, 0.42, 0.22)),
                             ));
                         }
 
-                        // Compact floating tooltip showing destination name + action hint
-                        canvas
-                            .spawn((
+                        // Rectangular landmark boxes at physical coordinates
+                        for b in &placed {
+                            let (bg, border, text_col) = world_map_tile_colors(b.node.kind, false, false);
+                            area.spawn((
                                 Node {
                                     position_type: PositionType::Absolute,
-                                    left: Val::Px(0.0),
-                                    top: Val::Px(0.0),
-                                    padding: UiRect::axes(Val::Px(9.0), Val::Px(3.5)),
-                                    border: UiRect::all(Val::Px(1.0)),
-                                    border_radius: BorderRadius::all(Val::Px(4.0)),
-                                    display: Display::None,
+                                    left: Val::Px(b.cx - b.w * 0.5),
+                                    top: Val::Px(b.cy - b.h * 0.5),
+                                    width: Val::Px(b.w),
+                                    height: Val::Px(b.h),
+                                    justify_content: JustifyContent::Center,
+                                    align_items: AlignItems::Center,
+                                    padding: UiRect::axes(Val::Px(5.0), Val::Px(1.0)),
+                                    border: UiRect::all(Val::Px(1.2)),
+                                    border_radius: BorderRadius::all(Val::Px(3.0)),
                                     ..default()
                                 },
-                                BackgroundColor(Color::srgba(0.07, 0.05, 0.03, 0.93)),
-                                BorderColor::all(BORDER_GOLD),
-                                WorldMapHoverTip,
+                                BackgroundColor(bg),
+                                BorderColor::all(border),
+                                WorldMapBtn {
+                                    world_id: b.node.world_id,
+                                    name: b.node.name,
+                                    kind: b.node.kind,
+                                },
                             ))
-                            .with_children(|tip| {
-                                tip.spawn((
-                                    Text::new(""),
+                            .with_children(|btn| {
+                                btn.spawn((
+                                    Text::new(b.node.name),
                                     nowrap(),
                                     TextFont {
                                         font: font.clone().into(),
-                                        font_size: FontSize::Px(12.5),
+                                        font_size: FontSize::Px(11.0),
                                         ..default()
                                     },
-                                    TextColor(TEXT_GOLD),
-                                    WorldMapHoverText,
+                                    TextColor(text_col),
+                                    WorldMapBtnLabel {
+                                        world_id: b.node.world_id,
+                                    },
                                 ));
                             });
+                        }
+                    });
 
-                        // Authentic Vietnamese UI3 bottom close button (`205x19`, centered at bottom)
-                        let close_left = (WORLD_MAP_W - WORLD_MAP_CLOSE_W) * 0.5;
-                        if let Some(ch) = first_close {
-                            canvas.spawn((
-                                ImageNode::new(ch),
-                                Node {
-                                    position_type: PositionType::Absolute,
-                                    left: Val::Px(close_left),
-                                    top: Val::Px(553.0),
-                                    width: Val::Px(WORLD_MAP_CLOSE_W),
-                                    height: Val::Px(WORLD_MAP_CLOSE_H),
+                // Footer bar: status + Close button
+                canvas
+                    .spawn(Node {
+                        width: Val::Percent(100.0),
+                        height: Val::Px(WORLD_MAP_FOOTER_H),
+                        justify_content: JustifyContent::SpaceBetween,
+                        align_items: AlignItems::Center,
+                        margin: UiRect::top(Val::Px(4.0)),
+                        ..default()
+                    })
+                    .with_children(|ftr| {
+                        ftr.spawn((
+                            Text::new("Nhấp vào ô địa danh để dịch chuyển nhanh"),
+                            nowrap(),
+                            TextFont {
+                                font: font.clone().into(),
+                                font_size: FontSize::Px(12.5),
+                                ..default()
+                            },
+                            TextColor(TEXT_MUTED),
+                            WorldMapStatusText,
+                        ));
+
+                        ftr.spawn((
+                            Node {
+                                padding: UiRect::axes(Val::Px(18.0), Val::Px(6.0)),
+                                justify_content: JustifyContent::Center,
+                                align_items: AlignItems::Center,
+                                border: UiRect::all(Val::Px(1.0)),
+                                border_radius: BorderRadius::all(Val::Px(4.0)),
+                                ..default()
+                            },
+                            BackgroundColor(Color::srgb(0.34, 0.13, 0.09)),
+                            BorderColor::all(BORDER_GOLD),
+                            WorldMapCloseBtn,
+                        ))
+                        .with_children(|b| {
+                            b.spawn((
+                                Text::new("Đóng [G / Esc]"),
+                                nowrap(),
+                                TextFont {
+                                    font: font.clone().into(),
+                                    font_size: FontSize::Px(12.0),
                                     ..default()
                                 },
-                                WorldMapCloseBtn,
+                                TextColor(TEXT_GOLD),
                             ));
-                        } else {
-                            canvas
-                                .spawn((
-                                    Node {
-                                        position_type: PositionType::Absolute,
-                                        left: Val::Px(close_left),
-                                        top: Val::Px(553.0),
-                                        width: Val::Px(WORLD_MAP_CLOSE_W),
-                                        height: Val::Px(WORLD_MAP_CLOSE_H),
-                                        justify_content: JustifyContent::Center,
-                                        align_items: AlignItems::Center,
-                                        border: UiRect::all(Val::Px(1.0)),
-                                        ..default()
-                                    },
-                                    BackgroundColor(Color::srgb(0.38, 0.14, 0.10)),
-                                    BorderColor::all(BORDER_GOLD),
-                                    WorldMapCloseBtn,
-                                ))
-                                .with_children(|b| {
-                                    b.spawn((
-                                        Text::new("Đóng [G / Esc]"),
-                                        nowrap(),
-                                        TextFont {
-                                            font: font.clone().into(),
-                                            font_size: FontSize::Px(12.0),
-                                            ..default()
-                                        },
-                                        TextColor(TEXT_GOLD),
-                                    ));
-                                });
-                        }
+                        });
                     });
             });
         });
@@ -353,17 +498,7 @@ pub fn spawn_world_map_ui(
 
 #[derive(bevy::ecs::system::SystemParam)]
 pub struct WorldMapQueries<'w, 's> {
-    overlay_q: Query<
-        'w,
-        's,
-        &'static mut Node,
-        (
-            With<WorldMapOverlay>,
-            Without<WorldMapArrow>,
-            Without<WorldMapHoverDot>,
-            Without<WorldMapHoverTip>,
-        ),
-    >,
+    overlay_q: Query<'w, 's, &'static mut Node, With<WorldMapOverlay>>,
     canvas_q: Query<
         'w,
         's,
@@ -376,9 +511,9 @@ pub struct WorldMapQueries<'w, 's> {
         (
             &'static ComputedNode,
             &'static UiGlobalTransform,
-            Option<&'static mut ImageNode>,
+            &'static mut BackgroundColor,
         ),
-        (With<WorldMapCloseBtn>, Without<WorldMapArrow>),
+        (With<WorldMapCloseBtn>, Without<WorldMapBtn>),
     >,
     btns_q: Query<
         'w,
@@ -387,63 +522,37 @@ pub struct WorldMapQueries<'w, 's> {
             &'static WorldMapBtn,
             &'static ComputedNode,
             &'static UiGlobalTransform,
+            &'static mut BackgroundColor,
+            &'static mut BorderColor,
         ),
+        Without<WorldMapCloseBtn>,
     >,
-    hover_dot_q: Query<
+    labels_q: Query<
         'w,
         's,
-        (&'static mut Node, &'static mut Visibility),
-        (
-            With<WorldMapHoverDot>,
-            Without<WorldMapOverlay>,
-            Without<WorldMapArrow>,
-            Without<WorldMapHoverTip>,
-            Without<WorldMapCloseBtn>,
-        ),
+        (&'static WorldMapBtnLabel, &'static mut TextColor),
+        Without<WorldMapStatusText>,
     >,
-    arrow_q: Query<
+    status_q: Query<
         'w,
         's,
-        (
-            &'static mut Node,
-            &'static mut Visibility,
-            &'static mut ImageNode,
-        ),
-        (
-            With<WorldMapArrow>,
-            Without<WorldMapOverlay>,
-            Without<WorldMapHoverDot>,
-            Without<WorldMapHoverTip>,
-            Without<WorldMapCloseBtn>,
-        ),
+        (&'static mut Text, &'static mut TextColor),
+        (With<WorldMapStatusText>, Without<WorldMapBtnLabel>),
     >,
-    tip_q: Query<
-        'w,
-        's,
-        &'static mut Node,
-        (
-            With<WorldMapHoverTip>,
-            Without<WorldMapOverlay>,
-            Without<WorldMapHoverDot>,
-            Without<WorldMapArrow>,
-        ),
-    >,
-    tip_txt_q: Query<'w, 's, (&'static mut Text, &'static mut TextColor), With<WorldMapHoverText>>,
 }
 
 #[allow(clippy::too_many_arguments)]
 pub fn update_world_map(
     f: Res<Form>,
-    time: Res<Time>,
     keys: Res<ButtonInput<KeyCode>>,
     mouse: Res<ButtonInput<MouseButton>>,
-    win: Query<&Window>,
     dialog: Res<DialogState>,
     chat: Res<ChatState>,
     minimap: Res<crate::minimap::MinimapState>,
     net: Res<Net>,
     audio: Res<Audio>,
     mut wm: ResMut<WorldMapState>,
+    mut ui_pointer: ResMut<UiPointerState>,
     mut q: WorldMapQueries,
 ) {
     if !f.in_game {
@@ -452,12 +561,9 @@ pub fn update_world_map(
     if let Some((wid, _, _)) = f.spawn {
         wm.current_world = wid;
     }
-    if !chat.typing && !minimap.blocks_keyboard() && !dialog.open {
+    if !chat.typing && !minimap.blocks_keyboard() && !dialog.open && ui_pointer.active_modal.is_none() {
         if keys.just_pressed(KeyCode::KeyG) {
             wm.open = !wm.open;
-            audio.play_ui(UiSound::WndOpenClose);
-        } else if keys.just_pressed(KeyCode::Escape) && wm.open {
-            wm.open = false;
             audio.play_ui(UiSound::WndOpenClose);
         }
     }
@@ -469,11 +575,11 @@ pub fn update_world_map(
         return;
     }
 
-    let cursor = win.iter().next().and_then(|w| w.physical_cursor_position());
-    let pressed = mouse.pressed(MouseButton::Left);
-    let released = mouse.just_released(MouseButton::Left);
+    let allow_ptr = ui_pointer.allows(UiSurfaceKind::WorldMapModal);
+    let cursor = if allow_ptr { ui_pointer.cursor_phys } else { None };
+    let released = mouse.just_released(MouseButton::Left) && ui_pointer.allows_left(UiSurfaceKind::WorldMapModal);
 
-    // Close if user clicks outside the 752x576 world map canvas
+    // Close if user clicks outside the modal panel
     if released {
         if let Some(pt) = cursor {
             let in_canvas = q
@@ -482,104 +588,86 @@ pub fn update_world_map(
                 .any(|(cn, tf)| cn.size.x > 0.0 && cn.contains_point(*tf, pt));
             if !in_canvas {
                 wm.open = false;
+                ui_pointer.consume_left();
                 audio.play_ui(UiSound::WndOpenClose);
                 return;
             }
         }
     }
 
-    // Authentic UI3 close button states (Up=0, Down=1, Over=2)
-    for (cn, tf, img_opt) in &mut q.close_q {
+    // Close button hover & click
+    for (cn, tf, mut bg) in &mut q.close_q {
         let hot = cursor.is_some_and(|pt| cn.size.x > 0.0 && cn.contains_point(*tf, pt));
-        if let Some(mut img) = img_opt {
-            let fidx = if hot && pressed {
-                1
-            } else if hot {
-                2
-            } else {
-                0
-            };
-            if let Some(h) = wm.close_frames.get(fidx).or_else(|| wm.close_frames.first()) {
-                if img.image != *h {
-                    img.image = h.clone();
-                }
-            }
-        }
+        bg.0 = if hot {
+            Color::srgb(0.50, 0.19, 0.13)
+        } else {
+            Color::srgb(0.34, 0.13, 0.09)
+        };
         if hot && released {
             wm.open = false;
+            ui_pointer.consume_left();
             audio.play_ui(UiSound::WndOpenClose);
             return;
         }
     }
 
-    // Update animated current-location arrow (`arrow.spr`) with a subtle vertical bob
-    let cur_node = WORLD_MAP_NODES.iter().find(|&&(wid, _, _, _)| wid == wm.current_world);
-    let bob = (time.elapsed_secs() * 5.0).sin() * 2.0;
-    for (mut node, mut vis, mut img) in &mut q.arrow_q {
-        if let Some(&(_, _, px, py)) = cur_node {
-            node.left = Val::Px((px - 6.5).clamp(2.0, WORLD_MAP_W - 15.0));
-            node.top = Val::Px((py - 27.0 + bob).clamp(2.0, WORLD_MAP_H - 28.0));
-            if !wm.arrow_frames.is_empty() {
-                let fi = ((time.elapsed_secs() * 8.0) as usize) % wm.arrow_frames.len();
-                let h = &wm.arrow_frames[fi];
-                if img.image != *h {
-                    img.image = h.clone();
-                }
+    // Landmark box hover, highlight current location, and exact click-to-warp
+    let mut hovered: Option<(i32, &'static str, bool)> = None;
+    for (btn, cn, tf, mut bg, mut border) in &mut q.btns_q {
+        let hot = cursor.is_some_and(|pt| cn.size.x > 0.0 && cn.contains_point(*tf, pt));
+        let is_cur = btn.world_id == wm.current_world;
+        let (tile_bg, tile_border, _) = world_map_tile_colors(btn.kind, is_cur, hot);
+        bg.0 = tile_bg;
+        *border = BorderColor::all(tile_border);
+        if hot {
+            hovered = Some((btn.world_id, btn.name, is_cur));
+            if released {
+                let _ = net.tx.send(format!("warp {}", btn.world_id));
+                wm.open = false;
+                ui_pointer.consume_left();
+                audio.play_ui(UiSound::WndOpenClose);
+                return;
             }
-            *vis = Visibility::Inherited;
-        } else {
-            *vis = Visibility::Hidden;
         }
     }
 
-    // Invisible hotspot hover + click-to-warp (pick closest node if hotspots overlap)
-    let mut hovered_node: Option<(&'static str, f32, f32, bool, f32)> = None;
-    for (btn, cn, tf) in &q.btns_q {
-        let Some(pt) = cursor else { continue };
-        if cn.size.x <= 0.0 || !cn.contains_point(*tf, pt) {
-            continue;
-        }
-        let d2 = (pt - tf.translation).length_squared();
-        if hovered_node.is_none_or(|(_, _, _, _, best_d2)| d2 < best_d2) {
-            hovered_node = Some((btn.name, btn.x, btn.y, btn.world_id == wm.current_world, d2));
-        }
-        if released {
-            let _ = net.tx.send(format!("warp {}", btn.world_id));
-            wm.open = false;
-            audio.play_ui(UiSound::WndOpenClose);
-            return;
-        }
+    let hovered_wid = hovered.map(|(wid, _, _)| wid);
+    for (lbl, mut tc) in &mut q.labels_q {
+        let is_cur = lbl.world_id == wm.current_world;
+        let hot = hovered_wid == Some(lbl.world_id);
+        let kind = WORLD_MAP_NODES
+            .iter()
+            .find(|n| n.world_id == lbl.world_id)
+            .map(|n| n.kind)
+            .unwrap_or(WorldMapKind::Field);
+        let (_, _, text_col) = world_map_tile_colors(kind, is_cur, hot);
+        tc.0 = text_col;
     }
 
-    for (mut dot_node, mut dot_vis) in &mut q.hover_dot_q {
-        if let Some((_, px, py, _, _)) = hovered_node {
-            dot_node.left = Val::Px((px - 5.0).clamp(1.0, WORLD_MAP_W - 11.0));
-            dot_node.top = Val::Px((py - 5.0).clamp(1.0, WORLD_MAP_H - 11.0));
-            *dot_vis = Visibility::Inherited;
-        } else {
-            *dot_vis = Visibility::Hidden;
-        }
-    }
-
-    for mut tip_node in &mut q.tip_q {
-        if let Some((name, px, py, is_cur, _)) = hovered_node {
+    for (mut txt, mut tc) in &mut q.status_q {
+        if let Some((wid, name, is_cur)) = hovered {
             let (label, col) = if is_cur {
-                (format!("{name} · Vị trí hiện tại"), TEXT_JADE)
+                (format!("{name} (ID {wid}) · Vị trí hiện tại"), TEXT_JADE)
             } else {
-                (format!("{name} · Nhấp để dịch chuyển"), TEXT_GOLD)
+                (format!("{name} (ID {wid}) · Nhấp để dịch chuyển"), TEXT_GOLD)
             };
-            let est_w = (label.chars().count() as f32 * 6.4 + 20.0).min(250.0);
-            tip_node.display = Display::Flex;
-            tip_node.left = Val::Px((px - est_w * 0.5).clamp(8.0, WORLD_MAP_W - est_w - 8.0));
-            tip_node.top = Val::Px(if py > 56.0 { py - 44.0 } else { py + 16.0 });
-            for (mut t, mut tc) in &mut q.tip_txt_q {
-                if t.0 != label {
-                    t.0 = label.clone();
-                }
-                tc.0 = col;
+            if txt.0 != label {
+                txt.0 = label;
             }
+            tc.0 = col;
         } else {
-            tip_node.display = Display::None;
+            let cur_name = WORLD_MAP_NODES
+                .iter()
+                .find(|n| n.world_id == wm.current_world)
+                .map(|n| n.name);
+            let label = match cur_name {
+                Some(n) => format!("Đang đứng tại: {n} · Nhấp vào ô địa danh để dịch chuyển"),
+                None => "Nhấp vào ô địa danh để dịch chuyển nhanh".to_string(),
+            };
+            if txt.0 != label {
+                txt.0 = label;
+            }
+            tc.0 = TEXT_MUTED;
         }
     }
 }
@@ -588,67 +676,390 @@ pub fn update_world_map(
 // 2. UiShop — NPC Shop (`Sale()` in Lua or `B`)
 // ============================================================================
 
-pub const SHOP_GEAR_CATALOG: &[(&str, &str, &str, i32)] = &[
-    ("horse", "Chiến Mã (Xích Thố)", "Trang bị ô Ngựa · Nhấn [H] để lên/xuống ngựa", 500),
-    ("gold_set", "Rương Trang Bị Hoàng Kim", "Nhận ngẫu nhiên 1 món An Bang / Định Quốc · Kích hoạt Vòng sáng Hoàng Kim", 10_000),
-    ("weapon", "Vũ khí ngẫu nhiên", "Rèn vũ khí theo cấp hiện tại vào hành trang", 100),
-    ("armor", "Y phục ngẫu nhiên", "May y phục theo cấp hiện tại vào hành trang", 120),
-    ("boot", "Giày ngẫu nhiên", "Chế tác giày tăng tốc chạy vào hành trang", 80),
-    ("belt", "Đai lưng ngẫu nhiên", "Chế tác đai lưng vào hành trang", 80),
-    ("ring", "Nhẫn ngẫu nhiên", "Chế tác nhẫn ngũ hành vào hành trang", 150),
-];
+const SHOP_PAGE_SIZE: usize = 8;
 
-const SHOP_TABS: &[&str] = &["Thuốc Đỏ", "Thuốc Xanh", "Bình Vàng & Thể lực", "Trang bị"];
+#[derive(Clone, Debug)]
+pub struct ShopEntryView {
+    pub buy_key: String,
+    pub name: String,
+    pub subtitle: String,
+    pub price: i32,
+    pub icon_spr: Option<String>,
+    pub stackable: bool,
+}
+
+#[derive(Resource, Default)]
+pub struct ShopCatalog {
+    /// `shop_id` (1-based line in `settings/buysell.txt`) -> entries resolved from `goods.txt` + `settings/item/*.txt`
+    pub shops: std::collections::HashMap<i32, Vec<ShopEntryView>>,
+}
+
+fn series_label_vi(series: u8) -> &'static str {
+    match series {
+        0 => "Hệ Kim",
+        1 => "Hệ Mộc",
+        2 => "Hệ Thủy",
+        3 => "Hệ Hỏa",
+        4 => "Hệ Thổ",
+        _ => "",
+    }
+}
+
+impl ShopCatalog {
+    pub fn load(files: &Files, potions: &PotionCatalog) -> Self {
+        let mut shops = std::collections::HashMap::new();
+        let Some(bs_txt) = files.text("settings/buysell.txt") else {
+            return Self { shops };
+        };
+        let Some(g_txt) = files.text("settings/goods.txt") else {
+            return Self { shops };
+        };
+
+        // Load equipment tables (`genre = 0`) keyed by `(detail, particular, level)`.
+        // Value: `(name_raw, price, icon_spr, req_level)`
+        let mut equips: HashMap<(u8, u8, i32), (String, i32, String, i32)> = HashMap::new();
+        const EQUIP_FILES: &[(&str, u8)] = &[
+            ("settings/item/meleeweapon.txt", 0),
+            ("settings/item/rangeweapon.txt", 1),
+            ("settings/item/armor.txt", 2),
+            ("settings/item/ring.txt", 3),
+            ("settings/item/amulet.txt", 4),
+            ("settings/item/boot.txt", 5),
+            ("settings/item/belt.txt", 6),
+            ("settings/item/helm.txt", 7),
+            ("settings/item/cuff.txt", 8),
+            ("settings/item/pendant.txt", 9),
+            ("settings/item/horse.txt", 10),
+        ];
+        for &(path, default_detail) in EQUIP_FILES {
+            let Some(txt) = files.text(path) else { continue };
+            let mut it = txt.lines();
+            let Some(hdr_line) = it.next() else { continue };
+            let hdr: Vec<&str> = hdr_line.trim_end_matches('\r').split('\t').map(str::trim).collect();
+            let col = |name: &str| hdr.iter().position(|h| h.eq_ignore_ascii_case(name));
+            let c_name = col("名称");
+            let c_det = col("具体类别");
+            let c_part = col("详细类别");
+            let c_icon = col("动画文件名");
+            let c_price = col("价格");
+            let c_lv = col("等级");
+            let req_cols: Vec<(Option<usize>, Option<usize>)> = (1..=6)
+                .map(|i| (col(&format!("需求属性{i}类型")), col(&format!("需求属性{i}数值"))))
+                .collect();
+            for raw in it {
+                let line = raw.trim_end_matches('\r');
+                if line.trim().is_empty() {
+                    continue;
+                }
+                let cells: Vec<&str> = line.split('\t').collect();
+                let name = c_name
+                    .and_then(|i| cells.get(i))
+                    .map(|s| s.trim().to_string())
+                    .unwrap_or_default();
+                if name.is_empty() {
+                    continue;
+                }
+                let detail = c_det
+                    .and_then(|i| cells.get(i))
+                    .and_then(|s| s.trim().parse::<u8>().ok())
+                    .unwrap_or(default_detail);
+                let particular = c_part
+                    .and_then(|i| cells.get(i))
+                    .and_then(|s| s.trim().parse::<u8>().ok())
+                    .unwrap_or(0);
+                let level = c_lv
+                    .and_then(|i| cells.get(i))
+                    .and_then(|s| s.trim().parse::<i32>().ok())
+                    .unwrap_or(1);
+                let price = c_price
+                    .and_then(|i| cells.get(i))
+                    .and_then(|s| s.trim().parse::<i32>().ok())
+                    .unwrap_or(100)
+                    .max(1);
+                let icon = c_icon
+                    .and_then(|i| cells.get(i))
+                    .map(|s| s.trim().to_string())
+                    .unwrap_or_default();
+                let mut req_lv = if level <= 1 { 1 } else { (level - 1) * 7 };
+                for &(ct, cv) in &req_cols {
+                    let ty = ct
+                        .and_then(|i| cells.get(i))
+                        .and_then(|s| s.trim().parse::<i32>().ok())
+                        .unwrap_or(0);
+                    if ty == 36 {
+                        if let Some(v) = cv
+                            .and_then(|i| cells.get(i))
+                            .and_then(|s| s.trim().parse::<i32>().ok())
+                        {
+                            req_lv = v.max(1);
+                        }
+                    }
+                }
+                equips
+                    .entry((detail, particular, level))
+                    .or_insert((name, price, icon, req_lv));
+            }
+        }
+
+        // Load simple items (`TownPortal.txt` genre=5, `questkey.txt` genre=4) keyed by `(genre, detail)`.
+        let mut simples: HashMap<(u8, u8), (String, i32, String, String)> = HashMap::new();
+        for &(path, def_genre, def_price) in &[
+            ("settings/item/TownPortal.txt", 5u8, 500i32),
+            ("settings/item/questkey.txt", 4u8, 100i32),
+        ] {
+            let Some(txt) = files.text(path) else { continue };
+            let mut it = txt.lines();
+            let Some(hdr_line) = it.next() else { continue };
+            let hdr: Vec<&str> = hdr_line.trim_end_matches('\r').split('\t').map(str::trim).collect();
+            let col = |name: &str| hdr.iter().position(|h| h.eq_ignore_ascii_case(name));
+            let c_name = col("名称");
+            let c_genre = col("道具种类");
+            let c_det = col("具体类别");
+            let c_icon = col("动画文件名");
+            let c_price = col("价格");
+            let c_desc = col("说明文字");
+            for raw in it {
+                let line = raw.trim_end_matches('\r');
+                if line.trim().is_empty() {
+                    continue;
+                }
+                let cells: Vec<&str> = line.split('\t').collect();
+                let name = c_name
+                    .and_then(|i| cells.get(i))
+                    .map(|s| s.trim().to_string())
+                    .unwrap_or_default();
+                if name.is_empty() {
+                    continue;
+                }
+                let genre = c_genre
+                    .and_then(|i| cells.get(i))
+                    .and_then(|s| s.trim().parse::<u8>().ok())
+                    .unwrap_or(def_genre);
+                let detail = c_det
+                    .and_then(|i| cells.get(i))
+                    .and_then(|s| s.trim().parse::<u8>().ok())
+                    .unwrap_or(0);
+                let price = c_price
+                    .and_then(|i| cells.get(i))
+                    .and_then(|s| s.trim().parse::<i32>().ok())
+                    .unwrap_or(def_price)
+                    .max(1);
+                let icon = c_icon
+                    .and_then(|i| cells.get(i))
+                    .map(|s| s.trim().to_string())
+                    .unwrap_or_default();
+                let desc = c_desc
+                    .and_then(|i| cells.get(i))
+                    .map(|s| s.trim().to_string())
+                    .unwrap_or_default();
+                simples
+                    .entry((genre, detail))
+                    .or_insert((name, price, icon, desc));
+            }
+        }
+
+        // `goods.txt`: 1-based item index -> (genre, detail, particular, series, level)
+        let mut goods_rows: Vec<(u8, u8, u8, u8, i32)> = vec![(0, 0, 0, 0, 0)];
+        for raw in g_txt.lines().skip(1) {
+            let line = raw.trim_end_matches('\r');
+            if line.trim().is_empty() {
+                continue;
+            }
+            let cols: Vec<&str> = line.split('\t').map(str::trim).collect();
+            let g = cols.first().and_then(|s| s.parse::<u8>().ok()).unwrap_or(0);
+            let d = cols.get(1).and_then(|s| s.parse::<u8>().ok()).unwrap_or(0);
+            let p = cols.get(2).and_then(|s| s.parse::<u8>().ok()).unwrap_or(0);
+            let s = cols.get(3).and_then(|s| s.parse::<u8>().ok()).unwrap_or(0);
+            let lv = cols.get(4).and_then(|s| s.parse::<i32>().ok()).unwrap_or(1);
+            goods_rows.push((g, d, p, s, lv));
+        }
+
+        // `buysell.txt`: row 0 is header; each subsequent row defines a shop (`shop_id` = 1-based data row index)
+        let mut shop_idx: i32 = 0;
+        for raw in bs_txt.lines().skip(1) {
+            let line = raw.trim_end_matches('\r');
+            if line.trim().is_empty() {
+                continue;
+            }
+            shop_idx += 1;
+            let mut entries = Vec::new();
+            for cell in line.split('\t') {
+                let Ok(g_id) = cell.trim().parse::<usize>() else {
+                    continue;
+                };
+                let Some(&(genre, detail, part, series, level)) = goods_rows.get(g_id) else {
+                    continue;
+                };
+                let buy_key = format!("good_{g_id}");
+                match genre {
+                    1 => {
+                        if let Some(pot) = potions.0.get(&(detail, level)) {
+                            entries.push(ShopEntryView {
+                                buy_key,
+                                name: crate::vi::item_name(&pot.name),
+                                subtitle: pot.effect_summary(),
+                                price: pot.price,
+                                icon_spr: Some(pot.icon.clone()),
+                                stackable: true,
+                            });
+                        }
+                    }
+                    0 => {
+                        if let Some((raw_name, price, icon, req_lv)) =
+                            equips.get(&(detail, part, level))
+                        {
+                            let s_lbl = series_label_vi(series);
+                            let subtitle = if s_lbl.is_empty() {
+                                format!("Cấp {level} · Yêu cầu cấp {req_lv}")
+                            } else {
+                                format!("Cấp {level} · {s_lbl} · Yêu cầu cấp {req_lv}")
+                            };
+                            entries.push(ShopEntryView {
+                                buy_key,
+                                name: crate::vi::item_name(raw_name),
+                                subtitle,
+                                price: *price,
+                                icon_spr: (!icon.is_empty()).then(|| icon.clone()),
+                                stackable: false,
+                            });
+                        }
+                    }
+                    4 | 5 => {
+                        if let Some((raw_name, price, icon, _desc)) =
+                            simples.get(&(genre, detail)).or_else(|| simples.get(&(genre, 0)))
+                        {
+                            let subtitle = if genre == 5 {
+                                "Dùng để hồi thành tức thì".to_string()
+                            } else {
+                                "Vật phẩm tạp hóa".to_string()
+                            };
+                            entries.push(ShopEntryView {
+                                buy_key,
+                                name: crate::vi::item_name(raw_name),
+                                subtitle,
+                                price: *price,
+                                icon_spr: (!icon.is_empty()).then(|| icon.clone()),
+                                stackable: true,
+                            });
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            if !entries.is_empty() {
+                shops.insert(shop_idx, entries);
+            }
+        }
+
+        Self { shops }
+    }
+}
 
 #[derive(Resource, Default)]
 pub struct ShopState {
     pub open: bool,
     pub shop_id: i32,
-    pub tab: usize,
+    pub loaded_shop_id: i32,
+    pub loaded_qty: u16,
+    pub loaded_page: usize,
+    pub loaded_sell_mode: bool,
+    pub loaded_bag_sig: u64,
+    pub qty: u16,
+    pub page: usize,
+    pub sell_mode: bool,
 }
 
 #[derive(Component)]
 pub struct ShopOverlay;
 
 #[derive(Component)]
+pub struct ShopTitleText;
+
+#[derive(Component)]
 pub struct ShopCashText;
 
 #[derive(Component)]
-pub struct ShopTabBtn(pub usize);
+pub struct ShopItemsContainer;
 
 #[derive(Component)]
-pub struct ShopTabPage(pub usize);
+pub struct ShopModeBtn(pub bool);
+
+#[derive(Component)]
+pub struct ShopQtyStepBtn(pub i32);
+
+#[derive(Component)]
+pub struct ShopQtyPresetBtn(pub u16);
+
+#[derive(Component)]
+pub struct ShopPageBtn(pub i32);
+
+#[derive(Component)]
+pub struct ShopQtyLabel;
 
 #[derive(Component)]
 pub struct ShopBuyBtn {
     pub key: String,
-    pub qty: u16,
+    pub stackable: bool,
 }
+
+#[derive(Component)]
+pub struct ShopSellBtn(pub u32);
+
+#[derive(Component)]
+pub struct ShopSellWhiteBtn;
 
 #[derive(Component)]
 pub struct ShopCloseBtn;
 
 #[derive(bevy::ecs::system::SystemParam)]
 pub struct ShopInputParams<'w> {
-    dialog: Res<'w, DialogState>,
     chat: ResMut<'w, ChatState>,
-    minimap: Res<'w, crate::minimap::MinimapState>,
     actions: ResMut<'w, HudActions>,
     shop: ResMut<'w, ShopState>,
+    inv: Res<'w, crate::inv_ui::InventoryState>,
+    catalog: Res<'w, ShopCatalog>,
+    files: Res<'w, Files>,
+    images: ResMut<'w, Assets<Image>>,
+    font: Res<'w, crate::CjkFont>,
 }
 
-fn spawn_potion_shop_row(
+fn bag_signature(bag: &[crate::inv_ui::ClientItem]) -> u64 {
+    let mut h: u64 = bag.len() as u64;
+    for it in bag {
+        h = h.wrapping_mul(31).wrapping_add(it.uid as u64);
+        h = h.wrapping_mul(31).wrapping_add(it.count as u64);
+    }
+    h
+}
+
+fn shop_heading_for_id(shop_id: i32) -> String {
+    match shop_id {
+        12 => "Hiệu Thuốc Phượng Tường".to_string(),
+        20 => "Tiệm Tạp Hóa Phượng Tường".to_string(),
+        id if id > 0 => format!("Cửa Hàng (Sale {id})"),
+        _ => "Cửa Hàng".to_string(),
+    }
+}
+
+fn spawn_shop_entry_row(
     page: &mut ChildSpawnerCommands,
     files: &Files,
     images: &mut Assets<Image>,
     font: &Handle<Font>,
-    detail: u8,
-    level: i32,
-    pot: &crate::hud_ui::ClientPotionDef,
+    entry: &ShopEntryView,
+    qty: u16,
 ) {
-    let pot_icon = crate::ui::load_spr_frame(files, images, &pot.icon, 0);
-    let summary = pot.effect_summary();
-    let buy_key = format!("pot_{detail}_{level}");
+    let icon = entry
+        .icon_spr
+        .as_deref()
+        .and_then(|spr| crate::ui::load_spr_frame(files, images, spr, 0));
+    let eff_qty = if entry.stackable { qty.clamp(1, 20) } else { 1 };
+    let total = entry.price.saturating_mul(eff_qty as i32);
+    let btn_label = if entry.stackable {
+        format!("Mua x{eff_qty} ({total}l)")
+    } else {
+        format!("Mua ({total}l)")
+    };
     page.spawn((
         Node {
             width: Val::Percent(100.0),
@@ -672,7 +1083,7 @@ fn spawn_potion_shop_row(
             ..default()
         })
         .with_children(|left| {
-            if let Some(h) = pot_icon {
+            if let Some(h) = icon {
                 left.spawn((
                     ImageNode::new(h),
                     Node {
@@ -689,7 +1100,7 @@ fn spawn_potion_shop_row(
             })
             .with_children(|col| {
                 col.spawn((
-                    Text::new(format!("{} ({}l)", pot.name, pot.price)),
+                    Text::new(format!("{} ({}l)", entry.name, entry.price)),
                     nowrap(),
                     TextFont {
                         font: font.clone().into(),
@@ -698,54 +1109,549 @@ fn spawn_potion_shop_row(
                     },
                     TextColor(TEXT_MAIN),
                 ));
+                if !entry.subtitle.is_empty() {
+                    col.spawn((
+                        Text::new(entry.subtitle.clone()),
+                        nowrap(),
+                        TextFont {
+                            font: font.clone().into(),
+                            font_size: FontSize::Px(10.0),
+                            ..default()
+                        },
+                        TextColor(TEXT_MUTED),
+                    ));
+                }
+            });
+        });
+        row.spawn((
+            Node {
+                padding: UiRect::axes(Val::Px(9.0), Val::Px(5.0)),
+                border: UiRect::all(Val::Px(1.0)),
+                border_radius: BorderRadius::all(Val::Px(4.0)),
+                ..default()
+            },
+            BackgroundColor(BG_BTN),
+            BorderColor::all(BORDER_GOLD),
+            ShopBuyBtn {
+                key: entry.buy_key.clone(),
+                stackable: entry.stackable,
+            },
+        ))
+        .with_children(|b| {
+            b.spawn((
+                Text::new(btn_label),
+                nowrap(),
+                TextFont {
+                    font: font.clone().into(),
+                    font_size: FontSize::Px(11.0),
+                    ..default()
+                },
+                TextColor(TEXT_GOLD),
+            ));
+        });
+    });
+}
+
+fn spawn_sell_entry_row(
+    page: &mut ChildSpawnerCommands,
+    files: &Files,
+    images: &mut Assets<Image>,
+    font: &Handle<Font>,
+    it: &crate::inv_ui::ClientItem,
+) {
+    let icon = (!it.icon.is_empty())
+        .then(|| crate::ui::load_spr_frame(files, images, &it.icon, 0))
+        .flatten();
+    let sell_val = it.sell_price();
+    let title = if it.count > 1 {
+        format!("{} x{}", it.name, it.count)
+    } else if it.quality >= 2 {
+        format!("[Hoàng Kim] {} (Cấp {})", it.name, it.level)
+    } else if it.genre == 0 {
+        format!("{} (Cấp {})", it.name, it.level)
+    } else {
+        it.name.clone()
+    };
+    let name_color = if it.quality >= 2 {
+        Color::srgb(1.0, 0.86, 0.22)
+    } else if it.quality > 0 {
+        Color::srgb(0.45, 0.82, 1.0)
+    } else if it.genre == 1 || it.genre == 5 {
+        TEXT_JADE
+    } else {
+        TEXT_MAIN
+    };
+    let subtitle = if it.genre == 0 {
+        it.stats_summary()
+    } else if it.genre == 5 {
+        "Thổ Địa Phù · Giá gốc 500l".to_string()
+    } else {
+        format!("Dược phẩm · Giá gốc {}l/bình", it.price)
+    };
+    page.spawn((
+        Node {
+            width: Val::Percent(100.0),
+            padding: UiRect::axes(Val::Px(8.0), Val::Px(5.0)),
+            flex_direction: FlexDirection::Row,
+            justify_content: JustifyContent::SpaceBetween,
+            align_items: AlignItems::Center,
+            column_gap: Val::Px(6.0),
+            border: UiRect::all(Val::Px(1.0)),
+            border_radius: BorderRadius::all(Val::Px(5.0)),
+            ..default()
+        },
+        BackgroundColor(BG_CARD),
+        BorderColor::all(BORDER_DIM),
+    ))
+    .with_children(|row| {
+        row.spawn(Node {
+            flex_direction: FlexDirection::Row,
+            align_items: AlignItems::Center,
+            column_gap: Val::Px(8.0),
+            ..default()
+        })
+        .with_children(|left| {
+            if let Some(h) = icon {
+                left.spawn((
+                    ImageNode::new(h),
+                    Node {
+                        width: Val::Px(26.0),
+                        height: Val::Px(26.0),
+                        ..default()
+                    },
+                ));
+            }
+            left.spawn(Node {
+                flex_direction: FlexDirection::Column,
+                row_gap: Val::Px(1.0),
+                ..default()
+            })
+            .with_children(|col| {
                 col.spawn((
-                    Text::new(summary),
+                    Text::new(title),
                     nowrap(),
                     TextFont {
                         font: font.clone().into(),
-                        font_size: FontSize::Px(10.0),
+                        font_size: FontSize::Px(12.0),
                         ..default()
                     },
-                    TextColor(TEXT_MUTED),
+                    TextColor(name_color),
                 ));
+                if !subtitle.is_empty() {
+                    col.spawn((
+                        Text::new(subtitle),
+                        nowrap(),
+                        TextFont {
+                            font: font.clone().into(),
+                            font_size: FontSize::Px(9.8),
+                            ..default()
+                        },
+                        TextColor(TEXT_MUTED),
+                    ));
+                }
             });
         });
-        row.spawn(Node {
-            flex_direction: FlexDirection::Row,
-            column_gap: Val::Px(4.0),
-            ..default()
-        })
-        .with_children(|btns| {
-            for qty in [1u16, 5u16] {
-                let total = pot.price * qty as i32;
-                btns.spawn((
+        row.spawn((
+            Node {
+                padding: UiRect::axes(Val::Px(9.0), Val::Px(5.0)),
+                border: UiRect::all(Val::Px(1.0)),
+                border_radius: BorderRadius::all(Val::Px(4.0)),
+                ..default()
+            },
+            BackgroundColor(Color::srgba(0.18, 0.28, 0.14, 0.96)),
+            BorderColor::all(BORDER_GOLD),
+            ShopSellBtn(it.uid),
+        ))
+        .with_children(|b| {
+            b.spawn((
+                Text::new(format!("Bán (+{sell_val}l)")),
+                nowrap(),
+                TextFont {
+                    font: font.clone().into(),
+                    font_size: FontSize::Px(11.0),
+                    ..default()
+                },
+                TextColor(TEXT_JADE),
+            ));
+        });
+    });
+}
+
+#[allow(clippy::too_many_arguments)]
+fn rebuild_shop_contents(
+    commands: &mut Commands,
+    container_entity: Entity,
+    shop_id: i32,
+    qty: u16,
+    page_idx: usize,
+    sell_mode: bool,
+    catalog: &ShopCatalog,
+    bag: &[crate::inv_ui::ClientItem],
+    files: &Files,
+    images: &mut Assets<Image>,
+    font: &Handle<Font>,
+) {
+    commands.entity(container_entity).despawn_related::<Children>();
+    let qty = qty.clamp(1, 20);
+    let sellable_items: Vec<&crate::inv_ui::ClientItem> =
+        bag.iter().filter(|it| it.is_sellable()).collect();
+    let sell_count = sellable_items.len();
+
+    commands.entity(container_entity).with_children(|panel| {
+        // Mode switcher: Mua hàng | Bán đồ (N)
+        panel
+            .spawn(Node {
+                width: Val::Percent(100.0),
+                flex_direction: FlexDirection::Row,
+                column_gap: Val::Px(6.0),
+                ..default()
+            })
+            .with_children(|mrow| {
+                for (is_sell, label) in [
+                    (false, "Mua hàng".to_string()),
+                    (true, format!("Bán đồ ({sell_count})")),
+                ] {
+                    let active = sell_mode == is_sell;
+                    mrow.spawn((
+                        Node {
+                            flex_grow: 1.0,
+                            padding: UiRect::axes(Val::Px(8.0), Val::Px(5.0)),
+                            justify_content: JustifyContent::Center,
+                            align_items: AlignItems::Center,
+                            border: UiRect::all(Val::Px(1.0)),
+                            border_radius: BorderRadius::all(Val::Px(4.0)),
+                            ..default()
+                        },
+                        BackgroundColor(if active { BG_BTN_HI } else { BG_BTN }),
+                        BorderColor::all(if active { BORDER_GOLD } else { BORDER_DIM }),
+                        ShopModeBtn(is_sell),
+                    ))
+                    .with_children(|b| {
+                        b.spawn((
+                            Text::new(label),
+                            nowrap(),
+                            TextFont {
+                                font: font.clone().into(),
+                                font_size: FontSize::Px(12.0),
+                                ..default()
+                            },
+                            TextColor(if active { TEXT_GOLD } else { TEXT_MAIN }),
+                        ));
+                    });
+                }
+            });
+
+        let total_pages: usize;
+        let clamped_page: usize;
+
+        if sell_mode {
+            let white_count = sellable_items
+                .iter()
+                .filter(|it| it.genre == 0 && it.quality == 0)
+                .count();
+            let white_total: i32 = sellable_items
+                .iter()
+                .filter(|it| it.genre == 0 && it.quality == 0)
+                .map(|it| it.sell_price())
+                .sum();
+
+            panel
+                .spawn((
                     Node {
-                        padding: UiRect::axes(Val::Px(7.0), Val::Px(4.0)),
+                        width: Val::Percent(100.0),
+                        padding: UiRect::axes(Val::Px(8.0), Val::Px(4.0)),
+                        flex_direction: FlexDirection::Row,
+                        justify_content: JustifyContent::SpaceBetween,
+                        align_items: AlignItems::Center,
                         border: UiRect::all(Val::Px(1.0)),
                         border_radius: BorderRadius::all(Val::Px(4.0)),
                         ..default()
                     },
-                    BackgroundColor(BG_BTN),
-                    BorderColor::all(BORDER_GOLD),
-                    ShopBuyBtn {
-                        key: buy_key.clone(),
-                        qty,
-                    },
+                    BackgroundColor(BG_HEADER),
+                    BorderColor::all(BORDER_DIM),
                 ))
-                .with_children(|b| {
-                    b.spawn((
-                        Text::new(format!("x{qty} ({total}l)")),
+                .with_children(|srow| {
+                    srow.spawn((
+                        Text::new("Giá thu mua: 25% giá gốc (tối thiểu 1l)"),
                         nowrap(),
                         TextFont {
                             font: font.clone().into(),
                             font_size: FontSize::Px(10.5),
                             ..default()
                         },
-                        TextColor(TEXT_GOLD),
+                        TextColor(TEXT_MUTED),
                     ));
+                    if white_count > 0 {
+                        srow.spawn((
+                            Node {
+                                padding: UiRect::axes(Val::Px(8.0), Val::Px(3.0)),
+                                border: UiRect::all(Val::Px(1.0)),
+                                border_radius: BorderRadius::all(Val::Px(4.0)),
+                                ..default()
+                            },
+                            BackgroundColor(Color::srgba(0.32, 0.22, 0.10, 0.96)),
+                            BorderColor::all(BORDER_GOLD),
+                            ShopSellWhiteBtn,
+                        ))
+                        .with_children(|b| {
+                            b.spawn((
+                                Text::new(format!("Bán {white_count} đồ trắng (+{white_total}l)")),
+                                nowrap(),
+                                TextFont {
+                                    font: font.clone().into(),
+                                    font_size: FontSize::Px(10.5),
+                                    ..default()
+                                },
+                                TextColor(TEXT_GOLD),
+                            ));
+                        });
+                    }
                 });
+
+            total_pages = sellable_items.len().div_ceil(SHOP_PAGE_SIZE).max(1);
+            clamped_page = page_idx.min(total_pages - 1);
+            let start = clamped_page * SHOP_PAGE_SIZE;
+            let end = (start + SHOP_PAGE_SIZE).min(sellable_items.len());
+            let visible = if start < end { &sellable_items[start..end] } else { &[] };
+
+            panel
+                .spawn(Node {
+                    width: Val::Percent(100.0),
+                    flex_direction: FlexDirection::Column,
+                    row_gap: Val::Px(5.0),
+                    ..default()
+                })
+                .with_children(|list| {
+                    if visible.is_empty() {
+                        list.spawn((
+                            Text::new("Hành trang không có vật phẩm nào có thể bán."),
+                            nowrap(),
+                            TextFont {
+                                font: font.clone().into(),
+                                font_size: FontSize::Px(12.0),
+                                ..default()
+                            },
+                            TextColor(TEXT_MUTED),
+                        ));
+                    } else {
+                        for it in visible {
+                            spawn_sell_entry_row(list, files, images, font, it);
+                        }
+                    }
+                });
+        } else {
+            let all_entries = catalog.shops.get(&shop_id).cloned().unwrap_or_default();
+            let has_stackable = all_entries.iter().any(|e| e.stackable);
+            total_pages = all_entries.len().div_ceil(SHOP_PAGE_SIZE).max(1);
+            clamped_page = page_idx.min(total_pages - 1);
+            let start = clamped_page * SHOP_PAGE_SIZE;
+            let end = (start + SHOP_PAGE_SIZE).min(all_entries.len());
+            let visible_entries = if start < end {
+                &all_entries[start..end]
+            } else {
+                &[]
+            };
+
+            if has_stackable {
+                panel
+                    .spawn((
+                        Node {
+                            width: Val::Percent(100.0),
+                            padding: UiRect::axes(Val::Px(8.0), Val::Px(4.0)),
+                            flex_direction: FlexDirection::Row,
+                            justify_content: JustifyContent::SpaceBetween,
+                            align_items: AlignItems::Center,
+                            border: UiRect::all(Val::Px(1.0)),
+                            border_radius: BorderRadius::all(Val::Px(4.0)),
+                            ..default()
+                        },
+                        BackgroundColor(BG_HEADER),
+                        BorderColor::all(BORDER_DIM),
+                    ))
+                    .with_children(|qrow| {
+                        qrow.spawn((
+                            Text::new(format!("Số lượng mua: x{qty}")),
+                            nowrap(),
+                            TextFont {
+                                font: font.clone().into(),
+                                font_size: FontSize::Px(11.5),
+                                ..default()
+                            },
+                            TextColor(TEXT_GOLD),
+                            ShopQtyLabel,
+                        ));
+                        qrow.spawn(Node {
+                            flex_direction: FlexDirection::Row,
+                            align_items: AlignItems::Center,
+                            column_gap: Val::Px(4.0),
+                            ..default()
+                        })
+                        .with_children(|ctrl| {
+                            for (delta, lbl) in [(-1i32, "-"), (1i32, "+")] {
+                                ctrl.spawn((
+                                    Node {
+                                        padding: UiRect::axes(Val::Px(8.0), Val::Px(2.0)),
+                                        border: UiRect::all(Val::Px(1.0)),
+                                        border_radius: BorderRadius::all(Val::Px(3.0)),
+                                        ..default()
+                                    },
+                                    BackgroundColor(BG_BTN),
+                                    BorderColor::all(BORDER_GOLD),
+                                    ShopQtyStepBtn(delta),
+                                ))
+                                .with_children(|b| {
+                                    b.spawn((
+                                        Text::new(lbl),
+                                        nowrap(),
+                                        TextFont {
+                                            font: font.clone().into(),
+                                            font_size: FontSize::Px(11.5),
+                                            ..default()
+                                        },
+                                        TextColor(TEXT_MAIN),
+                                    ));
+                                });
+                            }
+                            for preset in [1u16, 5u16, 10u16, 20u16] {
+                                let active = qty == preset;
+                                ctrl.spawn((
+                                    Node {
+                                        padding: UiRect::axes(Val::Px(6.0), Val::Px(2.0)),
+                                        border: UiRect::all(Val::Px(1.0)),
+                                        border_radius: BorderRadius::all(Val::Px(3.0)),
+                                        ..default()
+                                    },
+                                    BackgroundColor(if active { BG_BTN_HI } else { BG_BTN }),
+                                    BorderColor::all(if active { BORDER_GOLD } else { BORDER_DIM }),
+                                    ShopQtyPresetBtn(preset),
+                                ))
+                                .with_children(|b| {
+                                    b.spawn((
+                                        Text::new(format!("{preset}")),
+                                        nowrap(),
+                                        TextFont {
+                                            font: font.clone().into(),
+                                            font_size: FontSize::Px(11.0),
+                                            ..default()
+                                        },
+                                        TextColor(TEXT_GOLD),
+                                    ));
+                                });
+                            }
+                        });
+                    });
             }
-        });
+
+            panel
+                .spawn(Node {
+                    width: Val::Percent(100.0),
+                    flex_direction: FlexDirection::Column,
+                    row_gap: Val::Px(5.0),
+                    ..default()
+                })
+                .with_children(|list| {
+                    if visible_entries.is_empty() {
+                        list.spawn((
+                            Text::new("Không có vật phẩm nào trong quầy này."),
+                            nowrap(),
+                            TextFont {
+                                font: font.clone().into(),
+                                font_size: FontSize::Px(12.0),
+                                ..default()
+                            },
+                            TextColor(TEXT_MUTED),
+                        ));
+                    } else {
+                        for entry in visible_entries {
+                            spawn_shop_entry_row(list, files, images, font, entry, qty);
+                        }
+                    }
+                });
+        }
+
+        if total_pages > 1 {
+            panel
+                .spawn(Node {
+                    width: Val::Percent(100.0),
+                    flex_direction: FlexDirection::Row,
+                    justify_content: JustifyContent::Center,
+                    align_items: AlignItems::Center,
+                    column_gap: Val::Px(12.0),
+                    padding: UiRect::top(Val::Px(2.0)),
+                    ..default()
+                })
+                .with_children(|pager| {
+                    pager
+                        .spawn((
+                            Node {
+                                padding: UiRect::axes(Val::Px(10.0), Val::Px(3.0)),
+                                border: UiRect::all(Val::Px(1.0)),
+                                border_radius: BorderRadius::all(Val::Px(4.0)),
+                                ..default()
+                            },
+                            BackgroundColor(BG_BTN),
+                            BorderColor::all(BORDER_GOLD),
+                            ShopPageBtn(-1),
+                        ))
+                        .with_children(|b| {
+                            b.spawn((
+                                Text::new("◀ Trước"),
+                                nowrap(),
+                                TextFont {
+                                    font: font.clone().into(),
+                                    font_size: FontSize::Px(11.0),
+                                    ..default()
+                                },
+                                TextColor(TEXT_GOLD),
+                            ));
+                        });
+                    pager.spawn((
+                        Text::new(format!("Trang {} / {}", clamped_page + 1, total_pages)),
+                        nowrap(),
+                        TextFont {
+                            font: font.clone().into(),
+                            font_size: FontSize::Px(11.5),
+                            ..default()
+                        },
+                        TextColor(TEXT_MAIN),
+                    ));
+                    pager
+                        .spawn((
+                            Node {
+                                padding: UiRect::axes(Val::Px(10.0), Val::Px(3.0)),
+                                border: UiRect::all(Val::Px(1.0)),
+                                border_radius: BorderRadius::all(Val::Px(4.0)),
+                                ..default()
+                            },
+                            BackgroundColor(BG_BTN),
+                            BorderColor::all(BORDER_GOLD),
+                            ShopPageBtn(1),
+                        ))
+                        .with_children(|b| {
+                            b.spawn((
+                                Text::new("Sau ▶"),
+                                nowrap(),
+                                TextFont {
+                                    font: font.clone().into(),
+                                    font_size: FontSize::Px(11.0),
+                                    ..default()
+                                },
+                                TextColor(TEXT_GOLD),
+                            ));
+                        });
+                });
+        }
+
+        panel.spawn((
+            Text::new("Mẹo: Chuột phải vào vật phẩm trong Hành trang bên phải để bán nhanh!"),
+            nowrap(),
+            TextFont {
+                font: font.clone().into(),
+                font_size: FontSize::Px(10.0),
+                ..default()
+            },
+            TextColor(TEXT_MUTED),
+        ));
     });
 }
 
@@ -753,75 +1659,68 @@ pub fn spawn_shop_ui(
     commands: &mut Commands,
     files: &Files,
     images: &mut Assets<Image>,
-    potions: &PotionCatalog,
     font: Handle<Font>,
 ) {
-    let shop_bg = crate::ui::load_spr_frame(files, images, r"\Spr\Ui3\vltk_vi\shop_panel.spr", 0)
-        .or_else(|| crate::ui::load_spr_frame(files, images, r"\Spr\Ui3\买卖\买卖面板.spr", 0));
+    let _ = (&files, &images);
     commands
         .spawn((
             Node {
                 position_type: PositionType::Absolute,
-                left: Val::Px(0.0),
-                top: Val::Px(0.0),
-                width: Val::Percent(100.0),
-                height: Val::Percent(100.0),
-                justify_content: JustifyContent::Center,
-                align_items: AlignItems::Center,
+                left: Val::Px(14.0),
+                top: Val::Px(52.0),
+                width: Val::Px(510.0),
+                flex_direction: FlexDirection::Column,
+                row_gap: Val::Px(6.0),
+                padding: UiRect::all(Val::Px(12.0)),
+                border: UiRect::all(Val::Px(2.0)),
+                border_radius: BorderRadius::all(Val::Px(8.0)),
                 display: Display::None,
                 ..default()
             },
-            BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.45)),
-            GlobalZIndex(29),
+            BackgroundColor(BG_MODAL),
+            BorderColor::all(BORDER_GOLD),
+            GlobalZIndex(UiLayer::DOCK_LEFT),
+            UiSurface::new(UiSurfaceKind::ShopModal, UiLayer::DOCK_LEFT),
+            UiBlocker,
             ShopOverlay,
         ))
-        .with_children(|root| {
-            let mut panel_ent = root.spawn((
-                Node {
-                    width: Val::Px(540.0),
-                    flex_direction: FlexDirection::Column,
-                    row_gap: Val::Px(6.0),
-                    padding: UiRect::all(Val::Px(12.0)),
-                    border: UiRect::all(Val::Px(2.0)),
-                    border_radius: BorderRadius::all(Val::Px(8.0)),
-                    ..default()
-                },
-                BackgroundColor(BG_MODAL),
-                BorderColor::all(BORDER_GOLD),
-                UiBlocker,
-            ));
-            if let Some(h) = shop_bg {
-                panel_ent.insert(ImageNode::new(h).with_color(Color::srgba(0.65, 0.58, 0.48, 0.96)));
-            }
-            panel_ent.with_children(|panel| {
-                // Header
-                panel
-                    .spawn((
-                        Node {
-                            width: Val::Percent(100.0),
-                            padding: UiRect::axes(Val::Px(10.0), Val::Px(5.0)),
-                            justify_content: JustifyContent::SpaceBetween,
-                            align_items: AlignItems::Center,
-                            border_radius: BorderRadius::all(Val::Px(5.0)),
-                            ..default()
-                        },
-                        BackgroundColor(BG_HEADER),
-                    ))
-                    .with_children(|hdr| {
-                        hdr.spawn((
-                            Text::new("Hiệu Thuốc & Tiệm Tạp Hóa"),
-                            nowrap(),
-                            TextFont { font: font.clone().into(), font_size: FontSize::Px(14.5), ..default() },
-                            TextColor(TEXT_GOLD),
-                        ));
-                        hdr.spawn((
-                            Text::new("Ngân lượng: 500 lượng"),
+        .with_children(|panel| {
+            panel
+                .spawn((
+                    Node {
+                        width: Val::Percent(100.0),
+                        padding: UiRect::axes(Val::Px(10.0), Val::Px(5.0)),
+                        column_gap: Val::Px(12.0),
+                        justify_content: JustifyContent::SpaceBetween,
+                        align_items: AlignItems::Center,
+                        border_radius: BorderRadius::all(Val::Px(5.0)),
+                        ..default()
+                    },
+                    BackgroundColor(BG_HEADER),
+                ))
+                .with_children(|hdr| {
+                    hdr.spawn((
+                        Text::new("Cửa Hàng"),
+                        nowrap(),
+                        TextFont { font: font.clone().into(), font_size: FontSize::Px(14.5), ..default() },
+                        TextColor(TEXT_GOLD),
+                        ShopTitleText,
+                    ));
+                    hdr.spawn(Node {
+                        flex_direction: FlexDirection::Row,
+                        align_items: AlignItems::Center,
+                        column_gap: Val::Px(10.0),
+                        ..default()
+                    })
+                    .with_children(|right| {
+                        right.spawn((
+                            Text::new("Ngân lượng: 0 lượng"),
                             nowrap(),
                             TextFont { font: font.clone().into(), font_size: FontSize::Px(12.0), ..default() },
                             TextColor(TEXT_JADE),
                             ShopCashText,
                         ));
-                        hdr.spawn((
+                        right.spawn((
                             Node {
                                 width: Val::Px(26.0),
                                 height: Val::Px(24.0),
@@ -844,174 +1743,164 @@ pub fn spawn_shop_ui(
                             ));
                         });
                     });
+                });
 
-                // Category tabs
-                panel
-                    .spawn(Node {
-                        width: Val::Percent(100.0),
-                        flex_direction: FlexDirection::Row,
-                        column_gap: Val::Px(5.0),
-                        ..default()
-                    })
-                    .with_children(|trow| {
-                        for (idx, &label) in SHOP_TABS.iter().enumerate() {
-                            trow.spawn((
-                                Node {
-                                    flex_grow: 1.0,
-                                    padding: UiRect::axes(Val::Px(6.0), Val::Px(5.0)),
-                                    justify_content: JustifyContent::Center,
-                                    align_items: AlignItems::Center,
-                                    border: UiRect::all(Val::Px(1.0)),
-                                    border_radius: BorderRadius::all(Val::Px(4.0)),
-                                    ..default()
-                                },
-                                BackgroundColor(if idx == 0 { BG_BTN_HI } else { BG_BTN }),
-                                BorderColor::all(if idx == 0 { BORDER_GOLD } else { BORDER_DIM }),
-                                ShopTabBtn(idx),
-                            ))
-                            .with_children(|tb| {
-                                tb.spawn((
-                                    Text::new(label),
-                                    nowrap(),
-                                    TextFont {
-                                        font: font.clone().into(),
-                                        font_size: FontSize::Px(11.5),
-                                        ..default()
-                                    },
-                                    TextColor(TEXT_GOLD),
-                                ));
-                            });
-                        }
-                    });
-
-                // Pages 0, 1, 2 (Potions) + Page 3 (Gear & Horse)
-                let potion_pages: &[&[(u8, i32)]] = &[
-                    &[(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)],
-                    &[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5)],
-                    &[(2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (3, 1), (3, 4)],
-                ];
-                for (page_idx, entries) in potion_pages.iter().enumerate() {
-                    panel
-                        .spawn((
-                            Node {
-                                width: Val::Percent(100.0),
-                                flex_direction: FlexDirection::Column,
-                                row_gap: Val::Px(5.0),
-                                display: if page_idx == 0 { Display::Flex } else { Display::None },
-                                ..default()
-                            },
-                            ShopTabPage(page_idx),
-                        ))
-                        .with_children(|page| {
-                            for &(d, lv) in *entries {
-                                if let Some(pot) = potions.0.get(&(d, lv)) {
-                                    spawn_potion_shop_row(page, files, images, &font, d, lv, pot);
-                                }
-                            }
-                        });
-                }
-
-                // Page 3: Gear & Horse
-                panel
-                    .spawn((
-                        Node {
-                            width: Val::Percent(100.0),
-                            flex_direction: FlexDirection::Column,
-                            row_gap: Val::Px(5.0),
-                            display: Display::None,
-                            ..default()
-                        },
-                        ShopTabPage(3),
-                    ))
-                    .with_children(|page| {
-                        for &(key, name, desc, price) in SHOP_GEAR_CATALOG {
-                            page.spawn((
-                                Node {
-                                    width: Val::Percent(100.0),
-                                    padding: UiRect::axes(Val::Px(10.0), Val::Px(5.0)),
-                                    flex_direction: FlexDirection::Row,
-                                    justify_content: JustifyContent::SpaceBetween,
-                                    align_items: AlignItems::Center,
-                                    border: UiRect::all(Val::Px(1.0)),
-                                    border_radius: BorderRadius::all(Val::Px(5.0)),
-                                    ..default()
-                                },
-                                BackgroundColor(BG_CARD),
-                                BorderColor::all(BORDER_DIM),
-                            ))
-                            .with_children(|row| {
-                                row.spawn(Node {
-                                    flex_direction: FlexDirection::Column,
-                                    row_gap: Val::Px(2.0),
-                                    ..default()
-                                })
-                                .with_children(|col| {
-                                    col.spawn((
-                                        Text::new(name),
-                                        nowrap(),
-                                        TextFont { font: font.clone().into(), font_size: FontSize::Px(12.5), ..default() },
-                                        TextColor(TEXT_MAIN),
-                                    ));
-                                    col.spawn((
-                                        Text::new(desc),
-                                        nowrap(),
-                                        TextFont { font: font.clone().into(), font_size: FontSize::Px(10.0), ..default() },
-                                        TextColor(TEXT_MUTED),
-                                    ));
-                                });
-                                row.spawn((
-                                    Node {
-                                        padding: UiRect::axes(Val::Px(10.0), Val::Px(5.0)),
-                                        border: UiRect::all(Val::Px(1.0)),
-                                        border_radius: BorderRadius::all(Val::Px(4.0)),
-                                        ..default()
-                                    },
-                                    BackgroundColor(BG_BTN),
-                                    BorderColor::all(BORDER_GOLD),
-                                    ShopBuyBtn {
-                                        key: key.to_string(),
-                                        qty: 1,
-                                    },
-                                ))
-                                .with_children(|b| {
-                                    b.spawn((
-                                        Text::new(format!("Mua ({price}l)")),
-                                        nowrap(),
-                                        TextFont { font: font.clone().into(), font_size: FontSize::Px(11.0), ..default() },
-                                        TextColor(TEXT_GOLD),
-                                    ));
-                                });
-                            });
-                        }
-                    });
-            });
+            panel.spawn((
+                Node {
+                    width: Val::Percent(100.0),
+                    flex_direction: FlexDirection::Column,
+                    row_gap: Val::Px(6.0),
+                    ..default()
+                },
+                ShopItemsContainer,
+            ));
         });
 }
 
+#[derive(bevy::ecs::system::SystemParam)]
+pub struct ShopUiQueries<'w, 's> {
+    overlay_q: Query<'w, 's, &'static mut Node, (With<ShopOverlay>, Without<ShopItemsContainer>)>,
+    container_q: Query<'w, 's, Entity, With<ShopItemsContainer>>,
+    title_q: Query<'w, 's, &'static mut Text, (With<ShopTitleText>, Without<ShopCashText>)>,
+    cash_q: Query<'w, 's, &'static mut Text, (With<ShopCashText>, Without<ShopTitleText>)>,
+    close_q: Query<
+        'w,
+        's,
+        (&'static ComputedNode, &'static UiGlobalTransform),
+        (
+            With<ShopCloseBtn>,
+            Without<ShopModeBtn>,
+            Without<ShopQtyStepBtn>,
+            Without<ShopQtyPresetBtn>,
+            Without<ShopPageBtn>,
+            Without<ShopBuyBtn>,
+            Without<ShopSellBtn>,
+            Without<ShopSellWhiteBtn>,
+        ),
+    >,
+    mode_q: Query<
+        'w,
+        's,
+        (
+            &'static ShopModeBtn,
+            &'static ComputedNode,
+            &'static UiGlobalTransform,
+            &'static mut BackgroundColor,
+            &'static mut BorderColor,
+        ),
+        (
+            Without<ShopCloseBtn>,
+            Without<ShopQtyStepBtn>,
+            Without<ShopQtyPresetBtn>,
+            Without<ShopPageBtn>,
+            Without<ShopBuyBtn>,
+            Without<ShopSellBtn>,
+            Without<ShopSellWhiteBtn>,
+        ),
+    >,
+    step_q: Query<
+        'w,
+        's,
+        (&'static ShopQtyStepBtn, &'static ComputedNode, &'static UiGlobalTransform, &'static mut BackgroundColor),
+        (
+            Without<ShopCloseBtn>,
+            Without<ShopModeBtn>,
+            Without<ShopQtyPresetBtn>,
+            Without<ShopPageBtn>,
+            Without<ShopBuyBtn>,
+            Without<ShopSellBtn>,
+            Without<ShopSellWhiteBtn>,
+        ),
+    >,
+    preset_q: Query<
+        'w,
+        's,
+        (
+            &'static ShopQtyPresetBtn,
+            &'static ComputedNode,
+            &'static UiGlobalTransform,
+            &'static mut BackgroundColor,
+            &'static mut BorderColor,
+        ),
+        (
+            Without<ShopCloseBtn>,
+            Without<ShopModeBtn>,
+            Without<ShopQtyStepBtn>,
+            Without<ShopPageBtn>,
+            Without<ShopBuyBtn>,
+            Without<ShopSellBtn>,
+            Without<ShopSellWhiteBtn>,
+        ),
+    >,
+    page_q: Query<
+        'w,
+        's,
+        (&'static ShopPageBtn, &'static ComputedNode, &'static UiGlobalTransform, &'static mut BackgroundColor),
+        (
+            Without<ShopCloseBtn>,
+            Without<ShopModeBtn>,
+            Without<ShopQtyStepBtn>,
+            Without<ShopQtyPresetBtn>,
+            Without<ShopBuyBtn>,
+            Without<ShopSellBtn>,
+            Without<ShopSellWhiteBtn>,
+        ),
+    >,
+    btns_q: Query<
+        'w,
+        's,
+        (&'static ShopBuyBtn, &'static ComputedNode, &'static UiGlobalTransform, &'static mut BackgroundColor),
+        (
+            Without<ShopCloseBtn>,
+            Without<ShopModeBtn>,
+            Without<ShopQtyStepBtn>,
+            Without<ShopQtyPresetBtn>,
+            Without<ShopPageBtn>,
+            Without<ShopSellBtn>,
+            Without<ShopSellWhiteBtn>,
+        ),
+    >,
+    sell_q: Query<
+        'w,
+        's,
+        (&'static ShopSellBtn, &'static ComputedNode, &'static UiGlobalTransform, &'static mut BackgroundColor),
+        (
+            Without<ShopCloseBtn>,
+            Without<ShopModeBtn>,
+            Without<ShopQtyStepBtn>,
+            Without<ShopQtyPresetBtn>,
+            Without<ShopPageBtn>,
+            Without<ShopBuyBtn>,
+            Without<ShopSellWhiteBtn>,
+        ),
+    >,
+    sell_white_q: Query<
+        'w,
+        's,
+        (&'static ComputedNode, &'static UiGlobalTransform, &'static mut BackgroundColor),
+        (
+            With<ShopSellWhiteBtn>,
+            Without<ShopCloseBtn>,
+            Without<ShopModeBtn>,
+            Without<ShopQtyStepBtn>,
+            Without<ShopQtyPresetBtn>,
+            Without<ShopPageBtn>,
+            Without<ShopBuyBtn>,
+            Without<ShopSellBtn>,
+        ),
+    >,
+}
+
 pub fn update_shop_ui(
+    mut commands: Commands,
     f: Res<Form>,
-    keys: Res<ButtonInput<KeyCode>>,
     mouse: Res<ButtonInput<MouseButton>>,
-    win: Query<&Window>,
     stats: Res<PlayerStats>,
     net: Res<Net>,
     audio: Res<Audio>,
+    mut ui_pointer: ResMut<UiPointerState>,
     mut inp: ShopInputParams,
-    mut overlay_q: Query<&mut Node, (With<ShopOverlay>, Without<ShopTabPage>)>,
-    mut page_q: Query<(&ShopTabPage, &mut Node), Without<ShopOverlay>>,
-    mut cash_q: Query<&mut Text, With<ShopCashText>>,
-    close_q: Query<
-        (&ComputedNode, &UiGlobalTransform),
-        (With<ShopCloseBtn>, Without<ShopTabBtn>, Without<ShopBuyBtn>),
-    >,
-    mut tabs_q: Query<
-        (&ShopTabBtn, &ComputedNode, &UiGlobalTransform, &mut BackgroundColor, &mut BorderColor),
-        (Without<ShopCloseBtn>, Without<ShopBuyBtn>),
-    >,
-    mut btns_q: Query<
-        (&ShopBuyBtn, &ComputedNode, &UiGlobalTransform, &mut BackgroundColor),
-        (Without<ShopCloseBtn>, Without<ShopTabBtn>),
-    >,
+    mut q: ShopUiQueries,
 ) {
     if !f.in_game {
         return;
@@ -1028,32 +1917,41 @@ pub fn update_shop_ui(
             audio.play_ui(UiSound::WndOpenClose);
         }
     }
-    if !inp.chat.typing && !inp.minimap.blocks_keyboard() && !inp.dialog.open {
-        if keys.just_pressed(KeyCode::Escape) && inp.shop.open {
-            inp.shop.open = false;
-            let _ = net.tx.send("shop_close".into());
-            audio.play_ui(UiSound::WndOpenClose);
-        }
-    }
 
-    for mut n in &mut overlay_q {
+    for mut n in &mut q.overlay_q {
         n.display = if inp.shop.open { Display::Flex } else { Display::None };
     }
     if !inp.shop.open {
         return;
     }
 
-    for mut t in &mut cash_q {
+    if inp.shop.qty == 0 {
+        inp.shop.qty = 1;
+    }
+    if inp.shop.loaded_shop_id != inp.shop.shop_id {
+        inp.shop.page = 0;
+        inp.shop.sell_mode = false;
+    }
+
+    let shop_heading = shop_heading_for_id(inp.shop.shop_id);
+    for mut t in &mut q.title_q {
+        if t.0 != shop_heading {
+            t.0 = shop_heading.clone();
+        }
+    }
+    for mut t in &mut q.cash_q {
         t.0 = format!("Ngân lượng: {} lượng", stats.cash);
     }
 
-    let cursor = win.iter().next().and_then(|w| w.physical_cursor_position());
-    let released = mouse.just_released(MouseButton::Left);
+    let allow_ptr = ui_pointer.allows(UiSurfaceKind::ShopModal);
+    let cursor = if allow_ptr { ui_pointer.cursor_phys } else { None };
+    let released = mouse.just_released(MouseButton::Left) && ui_pointer.allows_left(UiSurfaceKind::ShopModal);
 
     if released {
         if let Some(pt) = cursor {
-            if close_q.iter().any(|(cn, tf)| cn.size.x > 0.0 && cn.contains_point(*tf, pt)) {
+            if q.close_q.iter().any(|(cn, tf)| cn.size.x > 0.0 && cn.contains_point(*tf, pt)) {
                 inp.shop.open = false;
+                ui_pointer.consume_left();
                 let _ = net.tx.send("shop_close".into());
                 audio.play_ui(UiSound::WndOpenClose);
                 return;
@@ -1061,36 +1959,151 @@ pub fn update_shop_ui(
         }
     }
 
-    for (tab_btn, cn, tf, mut bg, mut border) in &mut tabs_q {
+    let mut dirty = false;
+    for (mbtn, cn, tf, mut bg, mut border) in &mut q.mode_q {
         let hot = cursor.is_some_and(|pt| cn.size.x > 0.0 && cn.contains_point(*tf, pt));
-        if hot && released && inp.shop.tab != tab_btn.0 {
-            inp.shop.tab = tab_btn.0;
+        if hot && released && inp.shop.sell_mode != mbtn.0 {
+            inp.shop.sell_mode = mbtn.0;
+            inp.shop.page = 0;
+            dirty = true;
+            ui_pointer.consume_left();
             audio.play_ui(UiSound::WndOpenClose);
         }
-        let active = inp.shop.tab == tab_btn.0;
+        let active = inp.shop.sell_mode == mbtn.0;
         bg.0 = if active || hot { BG_BTN_HI } else { BG_BTN };
         *border = BorderColor::all(if active { BORDER_GOLD } else { BORDER_DIM });
     }
 
-    for (page, mut node) in &mut page_q {
-        let want = if page.0 == inp.shop.tab {
-            Display::Flex
-        } else {
-            Display::None
-        };
-        if node.display != want {
-            node.display = want;
-        }
-    }
-
-    for (btn, cn, tf, mut bg) in &mut btns_q {
+    for (step, cn, tf, mut bg) in &mut q.step_q {
         let hot = cursor.is_some_and(|pt| cn.size.x > 0.0 && cn.contains_point(*tf, pt));
         bg.0 = if hot { BG_BTN_HI } else { BG_BTN };
         if hot && released {
-            if btn.qty > 1 {
-                let _ = net.tx.send(format!("buy {} {}", btn.key, btn.qty));
+            let next_qty = (inp.shop.qty as i32 + step.0).clamp(1, 20) as u16;
+            if next_qty != inp.shop.qty {
+                inp.shop.qty = next_qty;
+                dirty = true;
+            }
+            ui_pointer.consume_left();
+            audio.play_ui(UiSound::WndOpenClose);
+        }
+    }
+
+    for (preset, cn, tf, mut bg, mut border) in &mut q.preset_q {
+        let hot = cursor.is_some_and(|pt| cn.size.x > 0.0 && cn.contains_point(*tf, pt));
+        if hot && released && inp.shop.qty != preset.0 {
+            inp.shop.qty = preset.0;
+            dirty = true;
+            ui_pointer.consume_left();
+            audio.play_ui(UiSound::WndOpenClose);
+        }
+        let active = inp.shop.qty == preset.0;
+        bg.0 = if active || hot { BG_BTN_HI } else { BG_BTN };
+        *border = BorderColor::all(if active { BORDER_GOLD } else { BORDER_DIM });
+    }
+
+    let total_pages = if inp.shop.sell_mode {
+        inp.inv
+            .bag
+            .iter()
+            .filter(|i| i.is_sellable())
+            .count()
+            .div_ceil(SHOP_PAGE_SIZE)
+            .max(1)
+    } else {
+        inp.catalog
+            .shops
+            .get(&inp.shop.shop_id)
+            .map(|v| v.len().div_ceil(SHOP_PAGE_SIZE).max(1))
+            .unwrap_or(1)
+    };
+    if inp.shop.page >= total_pages {
+        inp.shop.page = total_pages - 1;
+        dirty = true;
+    }
+    for (pbtn, cn, tf, mut bg) in &mut q.page_q {
+        let hot = cursor.is_some_and(|pt| cn.size.x > 0.0 && cn.contains_point(*tf, pt));
+        bg.0 = if hot { BG_BTN_HI } else { BG_BTN };
+        if hot && released {
+            let next_page = (inp.shop.page as i32 + pbtn.0).clamp(0, total_pages as i32 - 1) as usize;
+            if next_page != inp.shop.page {
+                inp.shop.page = next_page;
+                dirty = true;
+            }
+            ui_pointer.consume_left();
+            audio.play_ui(UiSound::WndOpenClose);
+        }
+    }
+
+    let cur_bag_sig = bag_signature(&inp.inv.bag);
+    let mut rebuilt = false;
+    if inp.shop.loaded_shop_id != inp.shop.shop_id
+        || inp.shop.loaded_qty != inp.shop.qty
+        || inp.shop.loaded_page != inp.shop.page
+        || inp.shop.loaded_sell_mode != inp.shop.sell_mode
+        || inp.shop.loaded_bag_sig != cur_bag_sig
+        || dirty
+    {
+        if let Ok(container_ent) = q.container_q.single() {
+            rebuild_shop_contents(
+                &mut commands,
+                container_ent,
+                inp.shop.shop_id,
+                inp.shop.qty,
+                inp.shop.page,
+                inp.shop.sell_mode,
+                &inp.catalog,
+                &inp.inv.bag,
+                &inp.files,
+                &mut inp.images,
+                &inp.font.0,
+            );
+            inp.shop.loaded_shop_id = inp.shop.shop_id;
+            inp.shop.loaded_qty = inp.shop.qty;
+            inp.shop.loaded_page = inp.shop.page;
+            inp.shop.loaded_sell_mode = inp.shop.sell_mode;
+            inp.shop.loaded_bag_sig = cur_bag_sig;
+            rebuilt = true;
+        }
+    }
+
+    let buy_qty = inp.shop.qty.clamp(1, 20);
+    if !rebuilt {
+        for (btn, cn, tf, mut bg) in &mut q.btns_q {
+            let hot = cursor.is_some_and(|pt| cn.size.x > 0.0 && cn.contains_point(*tf, pt));
+            bg.0 = if hot { BG_BTN_HI } else { BG_BTN };
+            if hot && released {
+                ui_pointer.consume_left();
+                if btn.stackable && buy_qty > 1 {
+                    let _ = net.tx.send(format!("buy {} {}", btn.key, buy_qty));
+                } else {
+                    let _ = net.tx.send(format!("buy {}", btn.key));
+                }
+            }
+        }
+        for (sbtn, cn, tf, mut bg) in &mut q.sell_q {
+            let hot = cursor.is_some_and(|pt| cn.size.x > 0.0 && cn.contains_point(*tf, pt));
+            bg.0 = if hot {
+                Color::srgba(0.28, 0.42, 0.20, 0.98)
             } else {
-                let _ = net.tx.send(format!("buy {}", btn.key));
+                Color::srgba(0.18, 0.28, 0.14, 0.96)
+            };
+            if hot && released {
+                ui_pointer.consume_left();
+                let _ = net.tx.send(format!("sell {}", sbtn.0));
+                audio.play_ui(UiSound::PickPutItem);
+            }
+        }
+        for (cn, tf, mut bg) in &mut q.sell_white_q {
+            let hot = cursor.is_some_and(|pt| cn.size.x > 0.0 && cn.contains_point(*tf, pt));
+            bg.0 = if hot {
+                Color::srgba(0.46, 0.32, 0.14, 0.98)
+            } else {
+                Color::srgba(0.32, 0.22, 0.10, 0.96)
+            };
+            if hot && released {
+                ui_pointer.consume_left();
+                let _ = net.tx.send("sell_white".into());
+                audio.play_ui(UiSound::PickPutItem);
             }
         }
     }
@@ -1200,7 +2213,8 @@ pub fn spawn_chat_ui(commands: &mut Commands, font: Handle<Font>) {
             },
             BackgroundColor(Color::srgba(0.03, 0.03, 0.02, 0.58)),
             BorderColor::all(Color::srgba(0.55, 0.45, 0.25, 0.45)),
-            GlobalZIndex(14),
+            GlobalZIndex(UiLayer::HUD_CHAT),
+            UiSurface::new(UiSurfaceKind::Chat, UiLayer::HUD_CHAT),
         ))
         .with_children(|panel| {
             // Message lines
@@ -1281,13 +2295,15 @@ pub fn update_chat_ui(
     f: Res<Form>,
     mut kb: MessageReader<KeyboardInput>,
     mouse: Res<ButtonInput<MouseButton>>,
-    win: Query<&Window>,
     dialog: Res<DialogState>,
     minimap: Res<crate::minimap::MinimapState>,
     p0: Res<crate::p0_ui::P0State>,
     net: Res<Net>,
     audio: Res<Audio>,
     mut chat: ResMut<ChatState>,
+    mut ui_pointer: ResMut<UiPointerState>,
+    remote: Res<crate::RemotePlayers>,
+    inv: Res<crate::inv_ui::InventoryState>,
     mut tab_q: Query<(&ChatTabBtn, &ComputedNode, &UiGlobalTransform, &mut BackgroundColor)>,
     mut line_q: Query<(&ChatLineSlot, &mut Text, &mut TextColor), Without<ChatInputText>>,
     mut input_box_q: Query<&mut Node, With<ChatInputBox>>,
@@ -1297,14 +2313,20 @@ pub fn update_chat_ui(
         return;
     }
 
-    // Channel tab clicks
-    let cursor = win.iter().next().and_then(|w| w.physical_cursor_position());
+    // Channel tab clicks. Hit-test the tab rectangles directly (no reliance on the
+    // panel-level surface) so tabs remain clickable even if another HUD layer overlaps.
+    let allow_ptr = ui_pointer.active_modal.is_none();
+    let cursor = if allow_ptr { ui_pointer.cursor_phys } else { None };
+    let pressed_now = mouse.just_pressed(MouseButton::Left);
     let released = mouse.just_released(MouseButton::Left);
     for (tab, cn, tf, mut bg) in &mut tab_q {
         let hot = cursor.is_some_and(|pt| cn.size.x > 0.0 && cn.contains_point(*tf, pt));
-        if hot && released {
-            chat.active_channel = tab.0;
-            audio.play_ui(UiSound::OverOutgameBtn);
+        if hot && (pressed_now || released) && cursor.is_some() {
+            if chat.active_channel != tab.0 {
+                chat.active_channel = tab.0;
+                audio.play_ui(UiSound::OverOutgameBtn);
+            }
+            ui_pointer.consume_left();
         }
         bg.0 = if chat.active_channel == tab.0 {
             BG_BTN_HI
@@ -1316,7 +2338,7 @@ pub fn update_chat_ui(
     }
 
     // Enter to toggle chat typing & capture characters (skip while minimap or StoreBox input is active)
-    if !dialog.open && !minimap.blocks_keyboard() && !p0.blocks_keyboard() {
+    if !dialog.open && !minimap.blocks_keyboard() && !p0.blocks_keyboard() && ui_pointer.active_modal.is_none() {
         for ev in kb.read() {
             if !ev.state.is_pressed() {
                 continue;
@@ -1326,21 +2348,79 @@ pub fn update_chat_ui(
                     if chat.typing {
                         let msg = chat.draft.trim().to_string();
                         if !msg.is_empty() {
-                            let ch = CHAT_CHANNELS
-                                .get(chat.active_channel)
-                                .map(|c| c.0)
-                                .unwrap_or("all");
-                            let _ = net.tx.send(format!("say {ch} {msg}"));
+                            if let Some(rest) = msg.strip_prefix('/') {
+                                let mut it = rest.split_whitespace();
+                                let cmd = it.next().unwrap_or("").to_ascii_lowercase();
+                                let target_name = rest.split_once(' ').map(|(_, v)| v.trim().to_string()).unwrap_or_default();
+                                match cmd.as_str() {
+                                    "giup" | "help" => {
+                                        chat.push_sys("Lệnh: /gd <tên> mở giao dịch · /tui xem túi đồ · /dua <uid> [sl] đưa đồ · /lay <uid> lấy lại · /tien <số> đưa tiền · /khoa khóa · /nhan đồng ý · /tu từ chối · /huy hủy");
+                                    }
+                                    "tui" => {
+                                        if inv.bag.is_empty() {
+                                            chat.push_sys("Hành trang trống.");
+                                        } else {
+                                            for it in inv.bag.iter().take(20) {
+                                                chat.push_sys(format!("[{}] {} x{}", it.uid, it.name, it.count));
+                                            }
+                                        }
+                                    }
+                                    "gd" => {
+                                        let found = if let Ok(id) = target_name.parse::<u32>() {
+                                            Some((id, target_name.clone()))
+                                        } else {
+                                            remote.names.iter()
+                                                .find(|(_, n)| n.eq_ignore_ascii_case(&target_name))
+                                                .map(|(id, n)| (*id, n.clone()))
+                                        };
+                                        match found {
+                                            Some((id, name)) => {
+                                                let _ = net.tx.send(format!("trade {id}"));
+                                                chat.push_sys(format!("Đã gửi lời mời giao dịch tới [{name}]."));
+                                            }
+                                            None => chat.push_sys("Không thấy người chơi đó quanh đây. Hãy lại gần và thử lại."),
+                                        }
+                                    }
+                                    "nhan" => { let _ = net.tx.send("trade_accept".into()); }
+                                    "tu" => { let _ = net.tx.send("trade_decline".into()); }
+                                    "huy" => { let _ = net.tx.send("trade_cancel".into()); }
+                                    "khoa" => { let _ = net.tx.send("trade_lock".into()); }
+                                    "tien" => {
+                                        match it.next().and_then(|v| v.parse::<i32>().ok()) {
+                                            Some(n) if n >= 0 => { let _ = net.tx.send(format!("trade_cash {n}")); }
+                                            _ => chat.push_sys("Dùng: /tien <số lượng>"),
+                                        }
+                                    }
+                                    "dua" => {
+                                        match it.next().and_then(|v| v.parse::<u32>().ok()) {
+                                            Some(uid) => {
+                                                let qty = it.next().and_then(|v| v.parse::<u32>().ok()).unwrap_or(1).max(1);
+                                                let _ = net.tx.send(format!("trade_offer {uid} {qty}"));
+                                            }
+                                            None => chat.push_sys("Dùng: /dua <uid> [số lượng]"),
+                                        }
+                                    }
+                                    "lay" => {
+                                        match it.next().and_then(|v| v.parse::<u32>().ok()) {
+                                            Some(uid) => { let _ = net.tx.send(format!("trade_remove {uid}")); }
+                                            None => chat.push_sys("Dùng: /lay <uid>"),
+                                        }
+                                    }
+                                    _ => chat.push_sys("Lệnh không hợp lệ. Gõ /giup để xem hướng dẫn."),
+                                }
+                            } else {
+                                let ch = CHAT_CHANNELS
+                                    .get(chat.active_channel)
+                                    .map(|c| c.0)
+                                    .unwrap_or("all");
+                                let _ = net.tx.send(format!("say {ch} {msg}"));
+                            }
                         }
                         chat.draft.clear();
                         chat.typing = false;
                     } else {
                         chat.typing = true;
                     }
-                }
-                Key::Escape if chat.typing => {
-                    chat.draft.clear();
-                    chat.typing = false;
                 }
                 Key::Backspace if chat.typing => {
                     chat.draft.pop();
@@ -2716,13 +3796,17 @@ pub fn tick_player_buff_effects(
     mut cache: ResMut<crate::AnimCache>,
     mut images: ResMut<Assets<Image>>,
     mut actions: ResMut<HudActions>,
-    player_q: Query<&crate::Player>,
+    player_q: Query<Ref<crate::Player>>,
     mut last_right_aura: Local<Option<u16>>,
     mut effects: Query<(Entity, &mut Transform, &mut Sprite, &mut Visibility, &mut PlayerBuffEffect)>,
 ) {
     let Ok(player) = player_q.single() else {
         return;
     };
+    // New player entity (game entered again after "Thoát game"): re-apply the aura.
+    if player.is_added() {
+        *last_right_aura = None;
+    }
 
     // Authentic VLTK 1 behavior: selecting an Aura skill (`IsAura == 1`) onto the Right-Click slot
     // immediately activates its foot aura under the character!
@@ -2916,32 +4000,49 @@ mod tests {
     }
 
     #[test]
-    fn authentic_world_map_assets_and_long_tuyen_thon_node_load() {
-        assert!(
-            WORLD_MAP_NODES
-                .iter()
-                .any(|&(wid, name, x, y)| wid == 174 && name == "Long Tuyền Thôn" && x > 0.0 && y > 0.0),
-            "Long Tuyền Thôn (174) missing from WORLD_MAP_NODES"
-        );
-        for &(wid, _, x, y) in WORLD_MAP_NODES {
+    fn physical_world_map_layout_is_valid_and_non_overlapping() {
+        for (wid, expected_name) in [
+            (174, "Long Tuyền Thôn"),
+            (179, "La Tiêu Sơn"),
+            (193, "Vũ Di Sơn"),
+            (195, "Nhạn Đãng Sơn"),
+        ] {
             assert!(
-                (0.0..=WORLD_MAP_W).contains(&x) && (0.0..=WORLD_MAP_H).contains(&y),
-                "world {wid} MapPos ({x}, {y}) outside {WORLD_MAP_W}x{WORLD_MAP_H}"
+                WORLD_MAP_NODES
+                    .iter()
+                    .any(|n| n.world_id == wid && n.name == expected_name),
+                "{expected_name} ({wid}) missing from WORLD_MAP_NODES"
             );
         }
-        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/client");
-        if !root.is_dir() {
-            return;
+        let mut seen_ids = std::collections::HashSet::new();
+        for n in WORLD_MAP_NODES {
+            assert!(seen_ids.insert(n.world_id), "duplicate world_id {}", n.world_id);
         }
-        let files = Files::scan(&root);
-        let mut images = Assets::<Image>::default();
-        let bg = crate::ui::load_spr_frame(&files, &mut images, WORLD_MAP_SPR, 0)
-            .expect("authentic Vietnamese VLTK world map SPR missing");
-        let img = images.get(&bg).expect("world map image");
-        assert_eq!((img.width(), img.height()), (WORLD_MAP_W as u32, WORLD_MAP_H as u32));
-        assert!(files.spr(WORLD_MAP_ARROW_SPR).is_some(), "arrow.spr missing");
-        let close_spr = files.spr(WORLD_MAP_CLOSE_SPR).expect("close spr missing");
-        assert_eq!((close_spr.width as f32, close_spr.height as f32), (WORLD_MAP_CLOSE_W, WORLD_MAP_CLOSE_H));
+        let placed = resolve_world_map_layout(WORLD_MAP_NODES);
+        for b in &placed {
+            assert!(
+                b.cx - b.w * 0.5 >= 0.0
+                    && b.cx + b.w * 0.5 <= WORLD_MAP_CANVAS_W
+                    && b.cy - b.h * 0.5 >= 0.0
+                    && b.cy + b.h * 0.5 <= WORLD_MAP_CANVAS_H,
+                "box {} out of canvas bounds",
+                b.node.name
+            );
+        }
+        for i in 0..placed.len() {
+            for j in (i + 1)..placed.len() {
+                let a = &placed[i];
+                let b = &placed[j];
+                let ox = (a.w + b.w) * 0.5 - (a.cx - b.cx).abs();
+                let oy = (a.h + b.h) * 0.5 - (a.cy - b.cy).abs();
+                assert!(
+                    !(ox > 0.0 && oy > 0.0),
+                    "overlap between {} and {} (ox={ox:.1}, oy={oy:.1})",
+                    a.node.name,
+                    b.node.name
+                );
+            }
+        }
     }
 
     #[test]

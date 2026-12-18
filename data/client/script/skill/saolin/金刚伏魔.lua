@@ -17,11 +17,11 @@ return Param1..","..Param2..","..Param3
 end;
 
 function Getphysicsenhance_p(level)
-result = 15+floor(level*1.5)
+result = 30+level*4
 return Param2String(result,0,0)
 end;
 
 function Getskill_cost_v(level)
-result = 5+floor(level/3)
+result = 2+floor(level/5)
 return Param2String(result,0,0)
 end;
